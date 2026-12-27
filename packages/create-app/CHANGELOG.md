@@ -1,5 +1,11 @@
 # @fabric-kit/create-app
 
+## 0.9.0
+
+### Patch Changes
+
+- 5612ab8: The starter app's favicon uses the new mark: light blue weft over a dark warp in light mode, so the weave reads at small sizes.
+
 ## 0.8.0
 
 ### Patch Changes
