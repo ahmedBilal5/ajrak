@@ -2,8 +2,8 @@
  * Colors for the sample brands in the Storybook toolbar, in plain values so both
  * the preview (MUI themes, see themes.ts) and the manager (Storybook's own UI,
  * see sb-themes.ts) can read them. The manager bundle can't import workspace
- * packages, so Fabric's own (slate) values are copied from `@fabric-kit/design-tokens`.
- * Clay is the warm look Fabric's default theme had before 0.7.
+ * packages, so Fabric's own (Ocean) values are copied from `@fabric-kit/design-tokens`.
+ * Clay is the warm look Fabric's default theme had before 0.7; Slate was the default in 0.8.
  *
  * Each brand sets its neutrals too (backgrounds, text, dividers), not only its
  * accent, so a brand changes the whole look, as it would in a real app.
@@ -39,7 +39,42 @@ export interface BrandPalette {
 
 export const BRAND_PALETTES = {
   fabric: {
-    title: "Fabric (slate)",
+    title: "Fabric (ocean)",
+    light: {
+      primary: "#1D5FBF",
+      primaryContrast: "#FFFFFF",
+      secondary: "#0F766E",
+      secondaryContrast: "#FFFFFF",
+      bg: "#F3F6FA",
+      paper: "#FFFFFF",
+      subtle: "#E9EEF5",
+      text: "#1B2430",
+      textSecondary: "#556275",
+      textDisabled: "#97A3B3",
+      divider: "#D9E1EB",
+      selected: "#1D5FBF",
+      dividerLight: "#E6ECF3",
+      borderStrong: "#C3CEDB",
+    },
+    dark: {
+      primary: "#8AB4F8",
+      primaryContrast: "#0B1B33",
+      secondary: "#5EEAD4",
+      secondaryContrast: "#042F2B",
+      bg: "#0D131A",
+      paper: "#17202A",
+      subtle: "#121A23",
+      text: "#E5ECF4",
+      textSecondary: "#A3B0C0",
+      textDisabled: "#667385",
+      divider: "#2D3A49",
+      selected: "#3D74C9",
+      dividerLight: "#243140",
+      borderStrong: "#3A4A5C",
+    },
+  },
+  slate: {
+    title: "Slate (gray)",
     light: {
       primary: "#334155",
       primaryContrast: "#FFFFFF",
@@ -106,41 +141,6 @@ export const BRAND_PALETTES = {
       selected: "#C9553E",
       dividerLight: "#3A332E",
       borderStrong: "#4A423B",
-    },
-  },
-  ocean: {
-    title: "Ocean (blue)",
-    light: {
-      primary: "#1D5FBF",
-      primaryContrast: "#FFFFFF",
-      secondary: "#0F766E",
-      secondaryContrast: "#FFFFFF",
-      bg: "#F3F6FA",
-      paper: "#FFFFFF",
-      subtle: "#E9EEF5",
-      text: "#1B2430",
-      textSecondary: "#556275",
-      textDisabled: "#97A3B3",
-      divider: "#D9E1EB",
-      selected: "#1D5FBF",
-      dividerLight: "#E6ECF3",
-      borderStrong: "#C3CEDB",
-    },
-    dark: {
-      primary: "#8AB4F8",
-      primaryContrast: "#0B1B33",
-      secondary: "#5EEAD4",
-      secondaryContrast: "#042F2B",
-      bg: "#0D131A",
-      paper: "#17202A",
-      subtle: "#121A23",
-      text: "#E5ECF4",
-      textSecondary: "#A3B0C0",
-      textDisabled: "#667385",
-      divider: "#2D3A49",
-      selected: "#3D74C9",
-      dividerLight: "#243140",
-      borderStrong: "#3A4A5C",
     },
   },
   forest: {

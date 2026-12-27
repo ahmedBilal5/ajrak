@@ -52,6 +52,11 @@
   justify-self: start;
 }
 .wordmark__weft {
+  /* Lighter than the accent in light mode, so the weft reads against the dark warp,
+   * as the accent does against the light warp in dark mode. */
+  fill: color-mix(in oklab, var(--color-accent-2) 65%, var(--color-paper));
+}
+:root.dark .wordmark__weft {
   fill: var(--color-accent-2);
 }
 .wordmark__warp {

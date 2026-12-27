@@ -32,6 +32,6 @@ export function docsUrl(id?: string): string {
  * visitors see what changed.
  */
 export const WHATS_NEW = {
-  label: "Slate default",
-  text: "The default theme is now a soft slate: white cards on an off-white page, with a slate primary color. The Theming page shows how to keep 0.7's neutral look.",
+  label: "Ocean default",
+  text: "The default theme is now Ocean: a blue primary color with cool blue-gray neutrals, and a logo whose weave reads in light mode too. Slate, 0.8's default, is now a sample brand.",
 };
