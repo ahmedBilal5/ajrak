@@ -31,10 +31,13 @@ function IconSlot({
     <FabricIconButton
       onClick={onClick}
       data-testid={testId}
-      aria-label={title}
+      aria-label={badge ? `${title} (${badge})` : title}
       sx={{
         ...TOPBAR_ACTION_SX,
-        "&:hover": { bgcolor: "var(--mui-palette-action-hover)" },
+        "&:hover": {
+          bgcolor: "var(--mui-palette-action-hover)",
+          color: "var(--mui-palette-text-primary)",
+        },
       }}
     >
       {children}
@@ -43,25 +46,28 @@ function IconSlot({
 
   let result = content;
 
-  // The design count: a small grey pill inside the button's top-right corner.
+  // The count: a small pill in the brand color, ringed with the bar's color so it
+  // stands clear of the icon.
   if (badge != null && badge > 0) {
     result = (
       <FabricBadge
         badgeContent={badge}
+        max={99}
         sx={(theme) => ({
           "& .MuiBadge-badge": {
             ...textVariantStyle(theme, "uiXxs"),
             fontWeight: fontWeight.semiBold,
-            letterSpacing: "0.5px",
-            top: 0,
-            right: 0,
-            transform: "none",
-            minWidth: 14,
-            height: 14,
-            padding: "1px",
+            top: 4,
+            right: 4,
+            transform: "translate(50%, -50%)",
+            minWidth: 16,
+            height: 16,
+            padding: "0 4px",
             borderRadius: radius.full,
-            bgcolor: "var(--mui-palette-appShell-badgeBg)",
-            color: "var(--mui-palette-text-primary)",
+            bgcolor: "var(--mui-palette-primary-main)",
+            color: "var(--mui-palette-primary-contrastText)",
+            boxShadow: "0 0 0 2px var(--mui-palette-background-paper)",
+            pointerEvents: "none",
           },
         })}
       >
@@ -141,10 +147,10 @@ export const FabricTopBar = React.forwardRef<HTMLDivElement, FabricTopBarProps>(
         sx={{
           boxSizing: "border-box",
           height: TOPBAR_HEIGHT,
-          px: `${spacing.sm}px`,
+          px: `${spacing.md}px`,
+          gap: `${spacing.md}px`,
           bgcolor: "var(--mui-palette-background-paper)",
           borderBottom: "1px solid var(--mui-palette-divider)",
-          boxShadow: "0px 4px 12px -2px rgba(42, 36, 32, 0.08)",
           flexShrink: 0,
           ...sx,
         }}
@@ -158,25 +164,28 @@ export const FabricTopBar = React.forwardRef<HTMLDivElement, FabricTopBarProps>(
           )}
 
           <FabricText
-            textVariant="headingSm"
+            textVariant="uiLg"
             truncate
             sx={{
-              px: `${spacing.lg}px`,
+              px: `${spacing.xs}px`,
+              flexShrink: 0,
+              maxWidth: 280,
+              fontWeight: fontWeight.semiBold,
               color: "var(--mui-palette-text-primary)",
             }}
           >
             {appTitle}
           </FabricText>
 
-          <FabricHide below="md">
-            {renderSearch && (
-              <FabricFlex sx={{ flex: 1, maxWidth: 600, mx: 2 }}>{renderSearch()}</FabricFlex>
-            )}
-          </FabricHide>
+          {renderSearch && (
+            <FabricHide below="md" sx={{ flex: 1, minWidth: 0 }}>
+              <FabricFlex sx={{ maxWidth: 520, mx: "auto" }}>{renderSearch()}</FabricFlex>
+            </FabricHide>
+          )}
         </FabricFlex>
 
         {/* Right section — action icons */}
-        <FabricFlex align="center" gap="sm" sx={{ px: `${spacing.lg}px`, flexShrink: 0 }}>
+        <FabricFlex align="center" gap="xs" sx={{ flexShrink: 0 }}>
           {actions?.map((action) => (
             <IconSlot
               key={action.id}
@@ -214,6 +223,17 @@ export const FabricTopBar = React.forwardRef<HTMLDivElement, FabricTopBarProps>(
             <FabricAppSwitcher items={appSwitcherItems} />
           )}
 
+          {user && (
+            <FabricFlex
+              aria-hidden
+              sx={{
+                width: "1px",
+                height: 24,
+                mx: `${spacing.xs}px`,
+                bgcolor: "var(--mui-palette-divider)",
+              }}
+            />
+          )}
           <FabricUserMenu user={user} onAction={onUserMenuAction} />
         </FabricFlex>
       </FabricFlex>

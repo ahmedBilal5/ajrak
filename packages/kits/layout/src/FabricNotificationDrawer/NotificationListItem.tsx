@@ -1,6 +1,6 @@
 import { FabricAvatar } from "@fabric-kit/components";
+import { fontWeight, spacing } from "@fabric-kit/design-tokens";
 import { FabricFlex, FabricStack, FabricText } from "@fabric-kit/primitives";
-import { radius } from "@fabric-kit/theme";
 import type React from "react";
 import type { NotificationItem } from "../types";
 import { NotificationActions } from "./NotificationActions";
@@ -32,7 +32,7 @@ function formatTimestamp(timestamp: string | Date): string {
   );
 }
 
-/** Single notification row with avatar, sender, content, timestamp, and action buttons. */
+/** Single notification row: the sender's avatar, then the sender and time, the message, and any actions. Unread rows are tinted and marked with a dot. */
 export function NotificationListItem({
   item,
   onItemClick,
@@ -47,101 +47,111 @@ export function NotificationListItem({
   isActionLoading?: boolean;
 }) {
   const senderId = item.sender.id;
+  const openSender =
+    onSenderClick && senderId
+      ? (e: React.MouseEvent) => {
+          e.stopPropagation();
+          onSenderClick(senderId);
+        }
+      : undefined;
   return (
-    <FabricStack
+    <FabricFlex
+      component="li"
+      gap="md"
       onClick={() => onItemClick?.(item)}
       sx={{
-        px: 2.5,
-        py: 1.5,
-        borderRadius: radius.md,
+        position: "relative",
+        px: `${spacing.lg}px`,
+        py: `${spacing.md}px`,
+        borderBottom: "1px solid var(--mui-palette-divider)",
         cursor: onItemClick ? "pointer" : "default",
+        bgcolor: item.isRead
+          ? "transparent"
+          : "rgba(var(--mui-palette-primary-mainChannel) / 0.04)",
         "&:hover": {
           bgcolor: "var(--mui-palette-action-hover)",
         },
       }}
     >
-      {/* Avatar + name row */}
-      <FabricFlex align="center" gap="sm">
-        <FabricFlex sx={{ position: "relative" }}>
-          <FabricAvatar
-            name={item.sender.name}
-            src={item.sender.avatar}
-            size="sm"
-            onClick={
-              onSenderClick && senderId
-                ? (e) => {
-                    e.stopPropagation();
-                    onSenderClick(senderId);
-                  }
-                : undefined
-            }
-            sx={onSenderClick ? { cursor: "pointer" } : undefined}
-          />
-          {/* Unread indicator dot */}
-          {!item.isRead && (
-            <FabricFlex
-              data-testid="unread-indicator"
-              sx={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                width: 8,
-                height: 8,
-                borderRadius: "50%",
-                bgcolor: "var(--mui-palette-error-main)",
-              }}
-            />
-          )}
+      <FabricAvatar
+        name={item.sender.name}
+        src={item.sender.avatar}
+        size="sm"
+        onClick={openSender}
+        sx={{ flexShrink: 0, ...(onSenderClick ? { cursor: "pointer" } : {}) }}
+      />
+
+      <FabricStack sx={{ flex: 1, minWidth: 0 }}>
+        {/* Sender and time on one line */}
+        <FabricFlex align="baseline" gap="sm" sx={{ pr: `${spacing.md}px` }}>
+          <FabricText
+            textVariant="uiMd"
+            truncate
+            sx={{
+              fontWeight: fontWeight.semiBold,
+              color: "var(--mui-palette-text-primary)",
+              "&:hover": onSenderClick ? { color: "var(--mui-palette-primary-main)" } : undefined,
+            }}
+            onClick={openSender}
+          >
+            {item.sender.name}
+          </FabricText>
+          <FabricText
+            component="time"
+            textVariant="bodySm"
+            sx={{ flexShrink: 0, ml: "auto", color: "var(--mui-palette-text-secondary)" }}
+          >
+            {formatTimestamp(item.timestamp)}
+          </FabricText>
         </FabricFlex>
 
+        {/* Content */}
         <FabricText
-          textVariant="uiMd"
+          textVariant="bodyMd"
           sx={{
+            mt: "2px",
             color: "var(--mui-palette-text-primary)",
-            "&:hover": onSenderClick ? { color: "var(--mui-palette-primary-main)" } : undefined,
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            display: "-webkit-box",
+            WebkitLineClamp: 3,
+            WebkitBoxOrient: "vertical",
           }}
-          onClick={
-            onSenderClick && senderId
-              ? (e: React.MouseEvent) => {
-                  e.stopPropagation();
-                  onSenderClick(senderId);
-                }
-              : undefined
-          }
         >
-          {item.sender.name}
+          {item.content}
+          {item.context && ": "}
+          {item.context && (
+            <FabricText
+              component="span"
+              textVariant="uiMd"
+              sx={{ fontWeight: fontWeight.semiBold }}
+            >
+              {item.context}
+            </FabricText>
+          )}
         </FabricText>
-      </FabricFlex>
 
-      {/* Content */}
-      <FabricText
-        textVariant="bodyMd"
-        sx={{
-          mt: 0.5,
-          color: "var(--mui-palette-text-primary)",
-          overflow: "hidden",
-          textOverflow: "ellipsis",
-          display: "-webkit-box",
-          WebkitLineClamp: 3,
-          WebkitBoxOrient: "vertical",
-        }}
-      >
-        {item.content}
-        {item.context && ": "}
-        {item.context && (
-          <FabricText component="span" textVariant="uiMd" sx={{ textTransform: "uppercase" }}>
-            {item.context}
-          </FabricText>
-        )}
-      </FabricText>
+        {/* Action buttons */}
+        <NotificationActions item={item} onAction={onAction} isLoading={isActionLoading} />
+      </FabricStack>
 
-      {/* Timestamp */}
-      <FabricText textVariant="bodySm" sx={{ mt: 0.5, color: "var(--mui-palette-text-secondary)" }}>
-        {formatTimestamp(item.timestamp)}
-      </FabricText>
-
-      {/* Action buttons */}
-      <NotificationActions item={item} onAction={onAction} isLoading={isActionLoading} />
-    </FabricStack>
+      {/* Unread dot */}
+      {!item.isRead && (
+        <FabricFlex
+          data-testid="unread-indicator"
+          role="img"
+          aria-label="Unread"
+          sx={{
+            position: "absolute",
+            top: 20,
+            right: `${spacing.lg}px`,
+            width: 8,
+            height: 8,
+            borderRadius: "50%",
+            bgcolor: "var(--mui-palette-primary-main)",
+          }}
+        />
+      )}
+    </FabricFlex>
   );
 }
