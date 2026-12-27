@@ -1,7 +1,7 @@
 /**
- * The site's appearance: light, dark or system mode, and a sample brand. One setting,
- * saved in localStorage, for the landing page, the docs and every example frame. The
- * frames share the page's origin, so they read the same storage and hear its changes.
+ * The site's appearance: the mode (light, dark, or "system" until someone picks one) and a
+ * sample brand. One setting, saved in localStorage, for the landing page, the docs and
+ * every example frame. The frames share the page's origin, so they read the same storage and hear its changes.
  *
  * `appearance-head.ts` applies the mode and brand before the first paint; keep the two in step.
  */
@@ -27,16 +27,12 @@ export const STORAGE_KEY = APPEARANCE_STORAGE_KEY;
 const CHANGE_EVENT = "fabric-site-appearance";
 const DEFAULT: Appearance = { mode: "system", brand: DEFAULT_BRAND };
 
-export const MODES: { value: Mode; label: string }[] = [
-  { value: "light", label: "Light" },
-  { value: "dark", label: "Dark" },
-  { value: "system", label: "System" },
-];
-
+/** The sample brands, with each one's primary color for its swatch. */
 export const BRANDS = (Object.keys(BRAND_PALETTES) as BrandName[]).map((value) => ({
   value,
-  // "Ocean (blue)" → "Ocean"
+  // "Slate (gray)" → "Slate"
   label: BRAND_PALETTES[value].title.replace(/\s*\(.*\)$/, ""),
+  color: { light: BRAND_PALETTES[value].light.primary, dark: BRAND_PALETTES[value].dark.primary },
 }));
 
 function isMode(value: unknown): value is Mode {
@@ -93,6 +89,20 @@ const darkQuery = () => window.matchMedia("(prefers-color-scheme: dark)");
 /** The scheme a mode shows: "system" follows the operating system. */
 export function resolveScheme(mode: Mode, systemDark: boolean): Scheme {
   return mode === "system" ? (systemDark ? "dark" : "light") : mode;
+}
+
+/**
+ * The mode the light/dark button sets: the opposite of the scheme showing now. When that
+ * is what the system shows anyway, it's "system", so the site follows the system again.
+ */
+export function toggledMode(mode: Mode, systemDark: boolean): Mode {
+  const next: Scheme = resolveScheme(mode, systemDark) === "dark" ? "light" : "dark";
+  return next === (systemDark ? "dark" : "light") ? "system" : next;
+}
+
+/** Switches between light and dark (see `toggledMode`). */
+export function toggleMode() {
+  setAppearance({ mode: toggledMode(snapshot().mode, darkQuery().matches) });
 }
 
 function currentScheme(): Scheme {

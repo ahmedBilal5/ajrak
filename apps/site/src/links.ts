@@ -33,5 +33,5 @@ export function docsUrl(id?: string): string {
  */
 export const WHATS_NEW = {
   label: "Ocean default",
-  text: "The default theme is now Ocean: a blue primary color with cool blue-gray neutrals, and a logo whose weave reads in light mode too. Slate, 0.8's default, is now a sample brand.",
+  text: "The default theme is now Ocean: a blue primary color with cool blue-gray neutrals, and a logo whose weave reads in light mode too. Slate, 0.8's default, is now a sample brand, and the site header has a theme picker and a light/dark button.",
 };
