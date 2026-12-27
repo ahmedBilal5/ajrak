@@ -73,8 +73,8 @@ describe("theme builder", () => {
     const label = checks.find(
       (c) => c.key === "primary" && c.mode === "light" && c.kind === "label",
     );
-    // White on Fabric's slate #334155.
-    expect(label?.ratio).toBeCloseTo(10.35, 1);
+    // White on Fabric's blue #1D5FBF.
+    expect(label?.ratio).toBeCloseTo(6.1, 1);
   });
 
   it("accepts six-digit hex colors only", () => {

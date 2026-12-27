@@ -8,9 +8,9 @@ describe("parseAppearance", () => {
   });
 
   it("reads a saved setting", () => {
-    expect(parseAppearance('{"mode":"dark","brand":"ocean"}')).toEqual({
+    expect(parseAppearance('{"mode":"dark","brand":"slate"}')).toEqual({
       mode: "dark",
-      brand: "ocean",
+      brand: "slate",
     });
   });
 
@@ -52,9 +52,9 @@ describe("APPEARANCE_HEAD_SCRIPT", () => {
   }
 
   it("sets the saved mode and brand", () => {
-    expect(runHead('{"mode":"dark","brand":"ocean"}')).toEqual({
+    expect(runHead('{"mode":"dark","brand":"slate"}')).toEqual({
       classes: ["dark"],
-      brand: "ocean",
+      brand: "slate",
     });
   });
 

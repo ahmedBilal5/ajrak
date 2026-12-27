@@ -19,8 +19,8 @@ const COMBOS = [
   { brand: "fabric", mode: "dark" },
   { brand: "clay", mode: "light" },
   { brand: "clay", mode: "dark" },
-  { brand: "ocean", mode: "light" },
-  { brand: "ocean", mode: "dark" },
+  { brand: "slate", mode: "light" },
+  { brand: "slate", mode: "dark" },
 ];
 // The Clay brand's accents: they should appear only when Clay is active, so anywhere
 // else they are a color hardcoded in a component instead of read from the theme.

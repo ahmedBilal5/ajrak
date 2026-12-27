@@ -27,8 +27,8 @@ function brandOf(name: BrandName): Theme {
  */
 export const BRAND_THEMES: Record<BrandName, { title: string; theme: Theme }> = {
   fabric: { title: BRAND_PALETTES.fabric.title, theme: fabricTheme },
+  slate: { title: BRAND_PALETTES.slate.title, theme: brandOf("slate") },
   clay: { title: BRAND_PALETTES.clay.title, theme: brandOf("clay") },
-  ocean: { title: BRAND_PALETTES.ocean.title, theme: brandOf("ocean") },
   forest: { title: BRAND_PALETTES.forest.title, theme: brandOf("forest") },
 };
 

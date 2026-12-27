@@ -7,12 +7,12 @@ const control = (t: typeof theme, scheme: "light" | "dark") =>
 describe("palette.control", () => {
   it("keeps Fabric's own control colors", () => {
     expect(control(theme, "light")).toEqual({
-      label: "#58677B",
-      labelHover: "#334155",
-      underline: "#CBD5E1",
-      disabled: "#CBD5E1",
+      label: "#556275",
+      labelHover: "#344052",
+      underline: "#BCC7D4",
+      disabled: "#C6D0DC",
     });
-    expect(control(theme, "dark")?.label).toBe("#94A3B8");
+    expect(control(theme, "dark")?.label).toBe("#A3B0C0");
   });
 
   it("derives control colors from a brand's text and divider colors", () => {
@@ -33,7 +33,7 @@ describe("palette.control", () => {
     expect(c?.underline).toBe("rgb(177, 188, 201)");
     expect(c?.disabled).toBe("rgb(191, 200, 213)");
     // The dark scheme was not overridden, so it keeps Fabric's colors.
-    expect(control(brand, "dark")?.label).toBe("#94A3B8");
+    expect(control(brand, "dark")?.label).toBe("#A3B0C0");
   });
 
   it("lets an explicit control color win over the derived one", () => {
