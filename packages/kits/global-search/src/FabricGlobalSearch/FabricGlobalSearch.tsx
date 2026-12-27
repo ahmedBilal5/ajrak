@@ -4,6 +4,7 @@ import {
   FabricCircularProgress,
   FabricTextField,
 } from "@fabric-kit/components";
+import { spacing } from "@fabric-kit/design-tokens";
 import SearchIcon from "@fabric-kit/icons/Search";
 import {
   FabricCenter,
@@ -52,19 +53,31 @@ const ListboxSlot = forwardRef<HTMLUListElement, HTMLAttributes<HTMLElement>>(
     const { totalCount, onViewAll } = useContext(ViewAllContext);
     return (
       <FabricStack sx={{ width: "100%" }}>
-        <List ref={ref} component="ul" {...rest} sx={{ minHeight: 300, width: "100%", p: 0 }}>
+        <List
+          ref={ref}
+          component="ul"
+          {...rest}
+          sx={{ width: "100%", maxHeight: 420, overflowY: "auto", p: `${spacing.xs}px` }}
+        >
           {children}
         </List>
         {onViewAll && (
-          <FabricCenter sx={{ mt: 2 }}>
+          <FabricFlex
+            sx={{
+              px: `${spacing.xs}px`,
+              py: `${spacing.xs}px`,
+              borderTop: "1px solid var(--mui-palette-divider)",
+            }}
+          >
             <FabricButton
               variant="text"
+              size="small"
               onMouseDown={(event) => event.preventDefault()}
               onClick={onViewAll}
             >
               View all results ({totalCount})
             </FabricButton>
-          </FabricCenter>
+          </FabricFlex>
         )}
       </FabricStack>
     );
@@ -78,8 +91,14 @@ const PaperSlot = forwardRef<HTMLDivElement, PaperProps>(function GlobalSearchPa
   return (
     <FabricSurface
       ref={ref}
-      elevation={1}
-      sx={{ width: "100%", p: 3, borderRadius: radius.lg }}
+      elevation={3}
+      sx={{
+        width: "100%",
+        mt: `${spacing.xs}px`,
+        overflow: "hidden",
+        borderRadius: radius.lg,
+        border: "1px solid var(--mui-palette-divider)",
+      }}
       {...surfaceProps}
     />
   );
@@ -104,7 +123,12 @@ function renderHighlightedText(text: unknown, search: string) {
         const key = `${part}-${matchCount}`;
         matchCount += 1;
         return (
-          <FabricText key={key} component="span" textVariant="bodyMd" sx={{ fontWeight: 600 }}>
+          <FabricText
+            key={key}
+            component="mark"
+            textVariant="bodyMd"
+            sx={{ fontWeight: 600, color: "inherit", bgcolor: "transparent" }}
+          >
             {part}
           </FabricText>
         );
@@ -227,13 +251,13 @@ function GlobalSearchImpl<Row extends FabricSearchResultRow>({
         }}
         loading={loading}
         loadingText={
-          <FabricCenter sx={{ minHeight: 220 }}>
-            <FabricCircularProgress size={40} />
+          <FabricCenter sx={{ minHeight: 120 }}>
+            <FabricCircularProgress size={24} />
           </FabricCenter>
         }
         noOptionsText={
           search ? (
-            <FabricCenter sx={{ minHeight: 160 }}>
+            <FabricCenter sx={{ minHeight: 96 }}>
               <FabricText textVariant="bodyMd" color="text.secondary">
                 No results
               </FabricText>
@@ -241,13 +265,26 @@ function GlobalSearchImpl<Row extends FabricSearchResultRow>({
           ) : null
         }
         slots={{ paper: PaperSlot, listbox: ListboxSlot }}
+        sx={{
+          // The paper renders inside the field (disablePortal), so its rows are styled here.
+          "& .MuiAutocomplete-option": {
+            minHeight: 36,
+            px: `${spacing.sm}px`,
+            py: "6px",
+            borderRadius: radius.md,
+          },
+          "& .MuiAutocomplete-option.Mui-focused": {
+            bgcolor: "var(--mui-palette-action-hover)",
+          },
+          "& .MuiAutocomplete-loading, & .MuiAutocomplete-noOptions": { p: 0 },
+        }}
         renderInput={(params) => (
           <FabricTextField
             {...params}
             id="global-search-input"
             placeholder={placeholder}
             variant="standard"
-            height="40px"
+            height="36px"
             slotProps={{
               ...params.slotProps,
               input: {
@@ -265,23 +302,44 @@ function GlobalSearchImpl<Row extends FabricSearchResultRow>({
               if (event.key === "Escape") resetSearch();
             }}
             onBlur={resetSearch}
-            sx={{ px: 1, fontWeight: 400, color: "text.primary" }}
+            sx={{
+              "& .MuiInputBase-root": {
+                height: 36,
+                px: `${spacing.sm}px`,
+                borderRadius: radius.md,
+                bgcolor: "var(--mui-palette-background-default)",
+                border: "1px solid var(--mui-palette-divider)",
+                transition: "border-color 120ms, box-shadow 120ms",
+              },
+              "& .MuiInputBase-root:hover": { borderColor: "var(--mui-palette-text-disabled)" },
+              "& .MuiInputBase-root.Mui-focused": {
+                borderColor: "var(--mui-palette-primary-main)",
+                boxShadow: "0 0 0 1px var(--mui-palette-primary-main)",
+                bgcolor: "var(--mui-palette-background-paper)",
+              },
+              "& .MuiInputAdornment-root .MuiSvgIcon-root": { fontSize: 20 },
+            }}
           />
         )}
         renderGroup={(params: AutocompleteRenderGroupParams) => {
           const entryConfig = config[params.group];
           return (
             <li key={params.key}>
-              <FabricStack sx={{ pb: 1.5, mb: 1.5, borderBottom: 1, borderColor: "divider" }}>
-                <FabricFlex justify="space-between" sx={{ px: 1, pb: 1 }}>
-                  <FabricText textVariant="uiMd" color="text.secondary">
+              <FabricStack sx={{ "& + &": { mt: `${spacing.xs}px` } }}>
+                <FabricFlex
+                  justify="space-between"
+                  sx={{ px: `${spacing.sm}px`, pt: `${spacing.sm}px`, pb: `${spacing.xs}px` }}
+                >
+                  <FabricText textVariant="uiSm" color="text.secondary" sx={{ fontWeight: 600 }}>
                     {entryConfig?.displayLabel ?? params.group}
                   </FabricText>
-                  <FabricText textVariant="uiMd">
+                  <FabricText textVariant="uiSm" color="text.secondary">
                     {countsByType.get(params.group) ?? 0} results
                   </FabricText>
                 </FabricFlex>
-                {params.children}
+                <FabricStack component="ul" sx={{ p: 0, m: 0, listStyle: "none" }}>
+                  {params.children}
+                </FabricStack>
               </FabricStack>
             </li>
           );
@@ -306,7 +364,8 @@ function GlobalSearchImpl<Row extends FabricSearchResultRow>({
               <FabricFlex
                 justify="space-between"
                 align="center"
-                sx={{ width: "100%", px: 1, py: 1, cursor: "pointer" }}
+                gap="md"
+                sx={{ width: "100%", minHeight: 24, cursor: "pointer" }}
                 onClick={() => {
                   entryConfig?.onClickResult(option as Row);
                   resetSearch();
@@ -316,14 +375,14 @@ function GlobalSearchImpl<Row extends FabricSearchResultRow>({
                   {option.image ? (
                     <FabricCenter
                       component="span"
-                      sx={{ width: 32, height: 32, borderRadius: "50%", overflow: "hidden" }}
+                      sx={{ width: 24, height: 24, borderRadius: "50%", overflow: "hidden" }}
                     >
-                      <img src={option.image} alt="" width={32} height={32} />
+                      <img src={option.image} alt="" width={24} height={24} />
                     </FabricCenter>
                   ) : (
                     entryConfig?.icon
                   )}
-                  <FabricText textVariant="bodyMd" truncate sx={{ maxWidth: 200 }}>
+                  <FabricText textVariant="bodyMd" truncate>
                     {renderHighlightedText(option.name, search)}
                   </FabricText>
                 </FabricInline>
@@ -331,7 +390,7 @@ function GlobalSearchImpl<Row extends FabricSearchResultRow>({
                   textVariant="uiMd"
                   color="text.secondary"
                   truncate
-                  sx={{ maxWidth: 200 }}
+                  sx={{ flexShrink: 1, maxWidth: "45%" }}
                 >
                   {renderHighlightedText(option.description, search)}
                 </FabricText>

@@ -4,32 +4,37 @@ import {
   FabricMenu,
   type FabricMenuItem,
 } from "@fabric-kit/components";
-import { controlHeight, iconSize, spacing } from "@fabric-kit/design-tokens";
+import { controlHeight, fontWeight, iconSize, spacing } from "@fabric-kit/design-tokens";
 // Deep imports: the package barrel re-exports every icon.
 import ArrowDropDown from "@fabric-kit/icons/ArrowDropDown";
-import ArrowMenuClose from "@fabric-kit/icons/ArrowMenuClose";
-import ArrowMenuOpen from "@fabric-kit/icons/ArrowMenuOpen";
+import LeftPanelClose from "@fabric-kit/icons/LeftPanelClose";
+import LeftPanelOpen from "@fabric-kit/icons/LeftPanelOpen";
 import { FabricFlex, FabricStack, FabricText } from "@fabric-kit/primitives";
 import { radius, useBreakpoint } from "@fabric-kit/theme";
-import { ButtonBase, type CSSObject, styled, type Theme } from "@mui/material";
+import { ButtonBase, type CSSObject, styled, type Theme, Tooltip } from "@mui/material";
 import React, { useState } from "react";
 import type { FabricSidebarProps, NavigationItem, WorkspaceItem } from "../types";
-import { SIDEBAR_WIDTH_COLLAPSED, SIDEBAR_WIDTH_OPEN } from "../types";
+import { SIDEBAR_WIDTH_COLLAPSED, SIDEBAR_WIDTH_OPEN, TOPBAR_HEIGHT } from "../types";
 
 /* ------------------------------------------------------------------ */
 /*  Global navigation look */
 /* ------------------------------------------------------------------ */
 
 // Theme CSS variables (`palette.appShell.*`), so light / dark mode switch with the theme.
-const appShellColor = (
-  key: "text" | "hover" | "press" | "toggleBg" | "toggleBgHover" | "toggleBgPress",
-) => `var(--mui-palette-appShell-${key})`;
+const appShellColor = (key: "text" | "press") => `var(--mui-palette-appShell-${key})`;
 
 /** Sidebar labels use `uiMd` (13px Medium), shown as written. */
 const ITEM_LABEL_SX = { textTransform: "none" } as const;
 
 /** Sidebar item and toggle icons: 20px. */
 const SIDEBAR_ICON_SIZE = iconSize.lg;
+
+/** Nav rows are 36px tall. */
+const ROW_HEIGHT = 36;
+/** The nav list's inset from the sidebar's edges. */
+const LIST_PADDING = spacing.sm;
+/** Row padding that centers a 24px icon box in the closed rail. */
+const ROW_PADDING = (SIDEBAR_WIDTH_COLLAPSED - 2 * LIST_PADDING - iconSize.xl) / 2;
 
 /* ------------------------------------------------------------------ */
 /*  Styled drawer                                                      */
@@ -199,8 +204,9 @@ function WorkspaceDropdown({
 
 /**
  * Single navigation row — renders as a link when `item.path` is set, plain clickable otherwise.
- * The design: 40px row, 8/16 padding, 16px gap; selected rows get the selected fill and the brand
- * color. The 20px icon sits in a 24px box so the closed rail keeps its width.
+ * A 36px row; the selected row gets the selected fill, the brand color and a semibold label,
+ * and other rows take the hover fill. The 20px icon sits in a 24px box so the closed rail
+ * keeps its width.
  */
 function NavRow({
   item,
@@ -219,7 +225,7 @@ function NavRow({
     <FabricFlex
       data-testid={item.testId}
       align="center"
-      gap="lg"
+      gap="md"
       // Rows without a path act as buttons, so they need a role and keyboard support.
       role={isLink ? undefined : "button"}
       tabIndex={isLink ? undefined : 0}
@@ -238,16 +244,19 @@ function NavRow({
             }
       }
       sx={{
-        height: 40,
-        px: `${spacing.lg}px`,
-        py: `${spacing.sm}px`,
+        height: ROW_HEIGHT,
+        // Centers the 24px icon box in the closed rail.
+        px: `${ROW_PADDING}px`,
         borderRadius: radius.md,
         cursor: "pointer",
         overflow: "hidden",
         color,
         bgcolor: isSelected ? "var(--mui-palette-action-selected)" : "transparent",
         "&:hover": {
-          bgcolor: "var(--mui-palette-action-selected)",
+          bgcolor: isSelected
+            ? "var(--mui-palette-action-selected)"
+            : "var(--mui-palette-action-hover)",
+          color: isSelected ? color : "var(--mui-palette-text-primary)",
         },
         "&:focus-visible": {
           outline: "2px solid var(--mui-palette-primary-main)",
@@ -269,7 +278,16 @@ function NavRow({
         {item.icon}
       </FabricFlex>
       {sidebarOpen && (
-        <FabricText textVariant="uiMd" truncate sx={{ flex: 1, color, ...ITEM_LABEL_SX }}>
+        <FabricText
+          textVariant="uiMd"
+          truncate
+          sx={{
+            flex: 1,
+            color: "inherit",
+            fontWeight: isSelected ? fontWeight.semiBold : undefined,
+            ...ITEM_LABEL_SX,
+          }}
+        >
           {item.label}
         </FabricText>
       )}
@@ -342,11 +360,18 @@ export const FabricSidebar = React.forwardRef<HTMLDivElement, FabricSidebarProps
 
     const sidebarContent = (
       <>
+        {/* Header: as tall as the top bar, so their bottom borders line up. */}
         <FabricStack
           sx={{
-            pt: `${spacing.sm}px`,
+            justifyContent: "center",
+            minHeight: TOPBAR_HEIGHT,
+            boxSizing: "border-box",
+            px: `${spacing.xs}px`,
+            py: `${spacing.xs}px`,
             width: "100%",
             mt: `${bannerOffset}px`,
+            borderBottom: "1px solid var(--mui-palette-divider)",
+            flexShrink: 0,
           }}
         >
           {workspaceItems && workspaceItems.length > 0 ? (
@@ -369,9 +394,9 @@ export const FabricSidebar = React.forwardRef<HTMLDivElement, FabricSidebarProps
           sx={{
             flex: 1,
             overflowY: "auto",
-            p: `${spacing.xs}px`,
+            overflowX: "hidden",
+            p: `${LIST_PADDING}px`,
             gap: "2px",
-            mt: `${spacing.xs}px`,
           }}
         >
           {items.map((item) => (
@@ -385,62 +410,40 @@ export const FabricSidebar = React.forwardRef<HTMLDivElement, FabricSidebarProps
           ))}
         </FabricStack>
 
-        {/* Panel toggle: open shows "Close menu" with arrow_menu_close; closed shows
-            arrow_menu_open in a filled button. */}
-        <FabricStack sx={{ mt: "auto", py: `${spacing.xs}px` }}>
-          {open ? (
+        {/* Collapse toggle: one icon button, lined up with the row icons in both states. */}
+        <FabricFlex
+          sx={{
+            mt: "auto",
+            p: `${LIST_PADDING}px`,
+            borderTop: "1px solid var(--mui-palette-divider)",
+            flexShrink: 0,
+          }}
+        >
+          <Tooltip title={open ? "Collapse sidebar" : "Expand sidebar"} placement="right">
             <FabricIconButton
               onClick={onToggle}
-              aria-label="Close menu"
-              aria-expanded
+              aria-label={open ? "Collapse sidebar" : "Expand sidebar"}
+              aria-expanded={open}
               sx={{
-                alignSelf: "flex-start",
-                // FabricIconButton is a fixed square; this one also has a label.
-                width: "auto",
-                gap: `${spacing.lg}px`,
-                height: 40,
-                px: "20px",
-                py: `${spacing.sm}px`,
+                width: ROW_HEIGHT,
+                height: ROW_HEIGHT,
+                ml: `${ROW_PADDING - (ROW_HEIGHT - iconSize.xl) / 2}px`,
                 borderRadius: radius.md,
-                color: "var(--mui-palette-primary-main)",
-                "&:hover": { bgcolor: "transparent", color: appShellColor("hover") },
-                "&:active": { color: appShellColor("press") },
-              }}
-            >
-              <ArrowMenuClose sx={{ fontSize: SIDEBAR_ICON_SIZE }} />
-              <FabricText
-                textVariant="uiMd"
-                sx={{ color: appShellColor("text"), whiteSpace: "nowrap", ...ITEM_LABEL_SX }}
-              >
-                Close menu
-              </FabricText>
-            </FabricIconButton>
-          ) : (
-            <FabricIconButton
-              onClick={onToggle}
-              aria-label="Open menu"
-              aria-expanded={false}
-              sx={{
-                alignSelf: "center",
-                px: `${spacing.md}px`,
-                py: `${spacing.sm}px`,
-                borderRadius: radius.lg,
-                bgcolor: appShellColor("toggleBg"),
                 color: appShellColor("text"),
                 "&:hover": {
-                  bgcolor: appShellColor("toggleBgHover"),
-                  color: appShellColor("hover"),
-                },
-                "&:active": {
-                  bgcolor: appShellColor("toggleBgPress"),
-                  color: appShellColor("press"),
+                  bgcolor: "var(--mui-palette-action-hover)",
+                  color: "var(--mui-palette-text-primary)",
                 },
               }}
             >
-              <ArrowMenuOpen sx={{ fontSize: SIDEBAR_ICON_SIZE }} />
+              {open ? (
+                <LeftPanelClose sx={{ fontSize: SIDEBAR_ICON_SIZE }} />
+              ) : (
+                <LeftPanelOpen sx={{ fontSize: SIDEBAR_ICON_SIZE }} />
+              )}
             </FabricIconButton>
-          )}
-        </FabricStack>
+          </Tooltip>
+        </FabricFlex>
       </>
     );
 

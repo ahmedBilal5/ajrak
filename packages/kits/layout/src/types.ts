@@ -326,13 +326,13 @@ export const SIDEBAR_WIDTH_COLLAPSED = 66;
 export const TOPBAR_HEIGHT = 56;
 
 /**
- * Top-bar action button (internal, not exported from the package): 8px
- * padding around a 24px icon in the theme `palette.appShell.text` color, 4px radius.
+ * Top-bar action button (internal, not exported from the package): a 36px square with
+ * a 20px icon in the theme `palette.appShell.text` color.
  */
 export const TOPBAR_ACTION_SX = {
-  width: 40,
-  height: 40,
+  width: 36,
+  height: 36,
   borderRadius: radius.md,
   color: "var(--mui-palette-appShell-text)",
-  "& .MuiSvgIcon-root": { fontSize: iconSize.xl },
+  "& .MuiSvgIcon-root": { fontSize: iconSize.lg },
 } as const;
