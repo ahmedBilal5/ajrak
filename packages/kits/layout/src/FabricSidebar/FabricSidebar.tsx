@@ -7,8 +7,8 @@ import {
 import { controlHeight, fontWeight, iconSize, spacing } from "@fabric-kit/design-tokens";
 // Deep imports: the package barrel re-exports every icon.
 import ArrowDropDown from "@fabric-kit/icons/ArrowDropDown";
-import ArrowMenuClose from "@fabric-kit/icons/ArrowMenuClose";
-import ArrowMenuOpen from "@fabric-kit/icons/ArrowMenuOpen";
+import LeftPanelClose from "@fabric-kit/icons/LeftPanelClose";
+import LeftPanelOpen from "@fabric-kit/icons/LeftPanelOpen";
 import { FabricFlex, FabricStack, FabricText } from "@fabric-kit/primitives";
 import { radius, useBreakpoint } from "@fabric-kit/theme";
 import { ButtonBase, type CSSObject, styled, type Theme, Tooltip } from "@mui/material";
@@ -437,9 +437,9 @@ export const FabricSidebar = React.forwardRef<HTMLDivElement, FabricSidebarProps
               }}
             >
               {open ? (
-                <ArrowMenuClose sx={{ fontSize: SIDEBAR_ICON_SIZE }} />
+                <LeftPanelClose sx={{ fontSize: SIDEBAR_ICON_SIZE }} />
               ) : (
-                <ArrowMenuOpen sx={{ fontSize: SIDEBAR_ICON_SIZE }} />
+                <LeftPanelOpen sx={{ fontSize: SIDEBAR_ICON_SIZE }} />
               )}
             </FabricIconButton>
           </Tooltip>
