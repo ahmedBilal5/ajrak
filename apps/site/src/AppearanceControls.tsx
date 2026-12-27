@@ -35,7 +35,13 @@ function ModeToggle() {
       title={label}
       onClick={toggleMode}
     >
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" className="appearance__icon">
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        aria-hidden="true"
+        className="appearance__icon"
+      >
         {scheme === "dark" ? (
           <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" />
         ) : (
@@ -83,7 +89,9 @@ function ThemePicker() {
 
   // Arrow keys move between themes, Home and End jump, Escape closes.
   const onMenuKey = (event: KeyboardEvent<HTMLDivElement>) => {
-    const items = [...(menu.current?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? [])];
+    const items = [
+      ...(menu.current?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? []),
+    ];
     const at = items.indexOf(document.activeElement as HTMLElement);
     const go = (i: number) => items[(i + items.length) % items.length]?.focus();
     if (event.key === "ArrowDown") go(at + 1);
@@ -118,7 +126,13 @@ function ThemePicker() {
       >
         <span className="appearance__swatch" style={{ background: current.color[scheme] }} />
         <span aria-hidden="true">{current.label}</span>
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" className="appearance__icon">
+        <svg
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          aria-hidden="true"
+          className="appearance__icon"
+        >
           <path d="m7 10 5 5 5-5" />
         </svg>
       </button>
@@ -147,7 +161,13 @@ function ThemePicker() {
               <span className="appearance__swatch" style={{ background: b.color[scheme] }} />
               {b.label}
               {b.value === brand && (
-                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" className="appearance__icon appearance__check">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                  className="appearance__icon appearance__check"
+                >
                   <path d="m5 12 5 5 9-10" />
                 </svg>
               )}
