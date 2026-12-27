@@ -1,8 +1,8 @@
-import { AppearanceMenu } from "./AppearanceMenu";
+import { AppearanceControls } from "./AppearanceControls";
 import { docsUrl, EXAMPLE_APP_URL, GITHUB_URL } from "./links";
 import { Search } from "./search/Search";
 
-/** The site's top bar: wordmark, docs search, the main links and the appearance control. Shared by every page. */
+/** The site's top bar: wordmark, docs search, the main links, and the theme and light/dark controls. Shared by every page. */
 export function SiteHeader({ current }: { current?: "docs" }) {
   return (
     <header className="nav">
@@ -19,7 +19,7 @@ export function SiteHeader({ current }: { current?: "docs" }) {
             </a>
             <a href={GITHUB_URL}>GitHub</a>
           </nav>
-          <AppearanceMenu />
+          <AppearanceControls />
         </div>
       </div>
     </header>

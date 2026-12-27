@@ -90,7 +90,7 @@
 
 /* Color modes and brands. The `dark` or `light` class and `data-brand` on <html> are set
  * before the first paint by the head script (appearance-head.ts) and afterwards by the
- * appearance control (src/appearance.ts). Each brand takes its colors from its palette in
+ * appearance controls (src/appearance.ts). Each brand takes its colors from its palette in
  * .storybook/brand-palettes.ts; accents in dark mode are lighter so text and focus rings
  * keep 4.5:1. :root above holds the default brand, Fabric, in light mode. */
 :root.dark {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { APPEARANCE_HEAD_SCRIPT } from "../appearance-head";
-import { parseAppearance, resolveScheme } from "../src/appearance";
+import { parseAppearance, resolveScheme, toggledMode } from "../src/appearance";
 
 describe("parseAppearance", () => {
   it("defaults to system mode and the Fabric brand", () => {
@@ -29,6 +29,23 @@ describe("resolveScheme", () => {
     expect(resolveScheme("system", false)).toBe("light");
     expect(resolveScheme("light", true)).toBe("light");
     expect(resolveScheme("dark", false)).toBe("dark");
+  });
+});
+
+describe("toggledMode", () => {
+  it("switches to the scheme the system isn't showing", () => {
+    expect(toggledMode("system", false)).toBe("dark");
+    expect(toggledMode("system", true)).toBe("light");
+  });
+
+  it("goes back to following the system when the choice matches it", () => {
+    expect(toggledMode("dark", false)).toBe("system");
+    expect(toggledMode("light", true)).toBe("system");
+  });
+
+  it("keeps an explicit choice that differs from the system", () => {
+    expect(toggledMode("dark", true)).toBe("light");
+    expect(toggledMode("light", false)).toBe("dark");
   });
 });
 
