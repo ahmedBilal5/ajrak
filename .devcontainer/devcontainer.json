@@ -1,0 +1,19 @@
+{
+  // Opens Fabric ready to work on in GitHub Codespaces or a local dev container:
+  // Node 22, pnpm from package.json, dependencies installed and packages built.
+  "name": "Fabric",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "corepack enable && corepack install && pnpm install && pnpm build",
+  "forwardPorts": [6007, 5173],
+  "portsAttributes": {
+    "6007": { "label": "Storybook" },
+    "5173": { "label": "Site or admin app" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["biomejs.biome", "unifiedjs.vscode-mdx"],
+      "settings": { "editor.defaultFormatter": "biomejs.biome" }
+    }
+  },
+  "hostRequirements": { "memory": "8gb" }
+}
