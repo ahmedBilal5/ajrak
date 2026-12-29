@@ -2,9 +2,16 @@
 
 Thanks for helping. Bug reports, docs fixes, new stories and new components are all welcome.
 
+## Before you start
+
+- Issues labeled [good first issue](https://github.com/ahmedBilal5/fabric/labels/good%20first%20issue) are small and say when they're done. Start there if you're new.
+- Comment on the issue before you start, so work isn't done twice. For a new component, kit or anything not on the [roadmap](https://github.com/ahmedBilal5/fabric/issues/42), open an issue first and wait for a yes.
+- Typo and docs fixes don't need an issue.
+- Fabric won't take paid MUI X features, code that calls a specific backend, or product-specific names (see "Ground rules" below).
+
 ## Set up
 
-Requires Node 22 and pnpm 9.
+Requires Node 22 and pnpm 9. Or open the repo in GitHub Codespaces (**Code → Codespaces**) or a VS Code dev container: `.devcontainer/` installs and builds everything, so you can skip to `pnpm storybook`.
 
 ```bash
 git clone https://github.com/ahmedBilal5/fabric.git
@@ -50,8 +57,9 @@ Each layer may use the layers above it in that list, never below; `icons` and `h
    pnpm typecheck:stories
    pnpm test
    ```
-4. If the change affects a published package, add a changeset: `pnpm changeset`. Don't edit versions by hand.
-5. Open a pull request.
+4. If the change affects how something looks, the `screenshots` job in CI fails and lists the changed images. Check them, then run `pnpm screenshots:accept` and commit `tests/screenshots/__screenshots__` (see [tests/screenshots/README.md](tests/screenshots/README.md)). Don't take screenshots locally: fonts render differently.
+5. If the change affects a published package, add a changeset: `pnpm changeset`. Don't edit versions by hand.
+6. Open a pull request. A preview of the site, docs, example app and Storybook is built for it and linked in a comment, so reviewers can try the change without checking it out.
 
 ## Adding a package
 
