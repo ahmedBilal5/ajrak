@@ -12,6 +12,8 @@ Screenshots of one story per component, in light and dark mode, compared with th
 
 The `screenshots` job in `.github/workflows/ci.yml` runs on every pull request and push to `main`, after the `check` job. It runs in the Playwright Docker image (`mcr.microsoft.com/playwright`), so fonts and rendering are the same on every run. Screenshots taken anywhere else don't match the ones taken there.
 
+A pixel counts as changed when its color moves more than a small amount (`threshold: 0.02` in `playwright.config.ts`, about 6 steps on a gray). Playwright's default, 0.2, let theme color changes through unnoticed.
+
 The job takes every screenshot again, rewrites the ones that differ, and deletes the ones for stories it no longer captures. If anything changed, it fails, lists the files in the run summary, and uploads the new set as the `screenshots` artifact.
 
 ## Accepting a change

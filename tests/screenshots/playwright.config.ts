@@ -13,7 +13,11 @@ export default defineConfig({
   retries: 0,
   reporter: [["list"], ["html", { outputFolder: "./report", open: "never" }]],
   expect: {
-    toHaveScreenshot: { animations: "disabled", caret: "hide", scale: "css" },
+    // threshold is the color distance (0 to 1) at which a pixel counts as changed.
+    // Playwright's default, 0.2, lets a gray move by about 20 steps unnoticed, which
+    // missed theme color changes. 0.02 catches a move of about 6 steps; rendering in
+    // the Playwright image is stable enough that this doesn't flake.
+    toHaveScreenshot: { animations: "disabled", caret: "hide", scale: "css", threshold: 0.02 },
   },
   use: {
     baseURL: `http://127.0.0.1:${port}`,
