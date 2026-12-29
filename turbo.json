@@ -17,6 +17,11 @@
     },
     "@fabric-kit/icons#typecheck": {
       "dependsOn": ["build"]
+    },
+    "@fabric-kit/site#build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "env": ["SITE_BASE"]
     }
   }
 }
