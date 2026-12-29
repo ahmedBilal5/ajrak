@@ -268,6 +268,13 @@ export interface FabricNotificationDrawerProps {
   onSortByDate?: () => void;
   /** Drawer width. @default 420 on desktop, full-screen on mobile */
   width?: number | string;
+  /**
+   * Render the drawer inside its parent instead of at the end of `document.body`.
+   * Use it to keep the drawer inside a framed preview: the frame needs a `transform`
+   * (or `contain: paint`) so the drawer and its backdrop are placed relative to it.
+   * @default false
+   */
+  disablePortal?: boolean;
   /** Override styles on the drawer content wrapper. */
   sx?: object;
 }

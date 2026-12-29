@@ -36,6 +36,7 @@ export function FabricAppSwitcher({ items }: FabricAppSwitcherProps) {
       </FabricIconButton>
 
       <FabricMenu
+        appMenu
         anchorEl={anchorEl}
         open={open}
         onClose={() => setAnchorEl(null)}

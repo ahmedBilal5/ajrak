@@ -53,7 +53,7 @@ import React, { memo, type ReactNode, useMemo } from "react";
 export interface FabricMenuItem {
   label: ReactNode;
   onClick?: (event: React.MouseEvent<HTMLLIElement>) => void;
-  /** Leading icon or image, centered in a 32px slot (app icon size). */
+  /** Leading icon or image, centered in a 24px slot (32px with `appMenu`). */
   icon?: ReactNode;
   disabled?: boolean;
   /** Active state: highlights the item as the current one. */
@@ -72,14 +72,21 @@ export interface FabricMenuItem {
 export interface FabricMenuProps extends MenuProps {
   /** Declarative item list. When present, `children` is ignored. */
   items?: FabricMenuItem[];
+  /**
+   * Styles the menu for app links with app icons: 40px rows, semi-bold labels, a 32px icon
+   * slot and a 232px minimum width, as in the top bar's app switcher. Without it, the menu
+   * has 36px rows, regular-weight labels and a 24px icon slot.
+   * @default false
+   */
+  appMenu?: boolean;
 }
 
-const DS_PAPER_SX: SxProps<Theme> = {
+const paperSx = (apps: boolean): SxProps<Theme> => ({
   borderRadius: radius.lg,
   boxShadow: shadows.dropdown,
-  minWidth: 232,
+  minWidth: apps ? 232 : 180,
   backgroundImage: "none",
-};
+});
 
 /** Item colors per state (default / hover / press / active) for one color scheme. */
 const itemColors = (isDark: boolean) => {
@@ -106,42 +113,44 @@ const separatorColor = (isDark: boolean) => ({
 });
 
 // No spacing tokens exist for the 2px list inset and 1px item gap.
-const DS_LIST_SX: SxProps<Theme> = (theme) => ({
-  display: "flex",
-  flexDirection: "column",
-  gap: "1px",
-  paddingBlock: "2px",
-  paddingInline: `${spacing.xs}px`,
-  "& .MuiMenuItem-root": {
-    minHeight: "2.5rem",
-    paddingBlock: `${spacing.xs}px`,
-    paddingInline: `${spacing.sm}px`,
-    gap: `${spacing.sm}px`,
-    borderRadius: radius.md,
-    fontFamily: theme.typography.fontFamily,
-    fontSize: fontSize.md,
-    fontWeight: fontWeight.semiBold,
-    lineHeight: "20px",
-    letterSpacing: "0.5px",
-    textTransform: "none",
-    ...itemColors(false),
-  },
-  "& .MuiDivider-root": separatorColor(false),
-  // A flat fill on press, no ripple.
-  "& .MuiTouchRipple-root": { display: "none" },
-  // MUI's ListItemIcon defaults to `min-width: 56px`; Fabric uses a 32px square slot.
-  "& .MuiListItemIcon-root": {
-    minWidth: 0,
-    width: iconSize["3xl"],
-    height: iconSize["3xl"],
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  ...theme.applyStyles("dark", {
-    "& .MuiMenuItem-root": itemColors(true),
-    "& .MuiDivider-root": separatorColor(true),
-  }),
-});
+const listSx =
+  (apps: boolean): SxProps<Theme> =>
+  (theme) => ({
+    display: "flex",
+    flexDirection: "column",
+    gap: "1px",
+    paddingBlock: "2px",
+    paddingInline: `${spacing.xs}px`,
+    "& .MuiMenuItem-root": {
+      minHeight: apps ? "2.5rem" : "2.25rem",
+      paddingBlock: `${spacing.xs}px`,
+      paddingInline: `${spacing.sm}px`,
+      gap: `${spacing.sm}px`,
+      borderRadius: radius.md,
+      fontFamily: theme.typography.fontFamily,
+      fontSize: fontSize.md,
+      fontWeight: apps ? fontWeight.semiBold : fontWeight.regular,
+      lineHeight: "20px",
+      letterSpacing: apps ? "0.5px" : "normal",
+      textTransform: "none",
+      ...itemColors(false),
+    },
+    "& .MuiDivider-root": separatorColor(false),
+    // A flat fill on press, no ripple.
+    "& .MuiTouchRipple-root": { display: "none" },
+    // MUI's ListItemIcon defaults to `min-width: 56px`; Fabric uses a square slot.
+    "& .MuiListItemIcon-root": {
+      minWidth: 0,
+      width: apps ? iconSize["3xl"] : iconSize.xl,
+      height: apps ? iconSize["3xl"] : iconSize.xl,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    ...theme.applyStyles("dark", {
+      "& .MuiMenuItem-root": itemColors(true),
+      "& .MuiDivider-root": separatorColor(true),
+    }),
+  });
 
 /** Appends consumer `sx` after the DS defaults so consumer keys win per property. */
 const mergeSx = (ds: SxProps<Theme>, consumer?: SxProps<Theme>): SxProps<Theme> => [
@@ -152,6 +161,7 @@ const mergeSx = (ds: SxProps<Theme>, consumer?: SxProps<Theme>): SxProps<Theme> 
 function FabricMenuImpl({
   slotProps: consumerSlotProps,
   items,
+  appMenu = false,
   children,
   ...rest
 }: FabricMenuProps) {
@@ -160,10 +170,10 @@ function FabricMenuImpl({
     const consumerList = (consumerSlotProps?.list as { sx?: SxProps<Theme> } | undefined) ?? {};
     return {
       ...consumerSlotProps,
-      paper: { ...consumerPaper, sx: mergeSx(DS_PAPER_SX, consumerPaper.sx) },
-      list: { ...consumerList, sx: mergeSx(DS_LIST_SX, consumerList.sx) },
+      paper: { ...consumerPaper, sx: mergeSx(paperSx(appMenu), consumerPaper.sx) },
+      list: { ...consumerList, sx: mergeSx(listSx(appMenu), consumerList.sx) },
     };
-  }, [consumerSlotProps]);
+  }, [consumerSlotProps, appMenu]);
 
   return (
     <Menu slotProps={mergedSlotProps} {...rest}>
