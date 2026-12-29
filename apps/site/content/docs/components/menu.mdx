@@ -7,7 +7,7 @@ replaces: [components-fabricmenu--overview]
 
 import * as MenuStories from "../../../../../packages/components/src/FabricMenu/FabricMenu.stories";
 
-`FabricMenu` is a list of actions or options that opens beside an element you choose. It's MUI's `Menu` with Fabric's look (8px corners, a dropdown shadow, a 232px minimum width, semi-bold labels) and an `items` prop to describe the items as data. You keep the open state and the element it opens from. For the usual ⋮ button, [FabricMenuButton](?path=/docs/components-fabricmenubutton--overview) does both for you.
+`FabricMenu` is a list of actions or options that opens beside an element you choose. It's MUI's `Menu` with Fabric's look (8px corners, a dropdown shadow, 36px rows, a 180px minimum width) and an `items` prop to describe the items as data. You keep the open state and the element it opens from. For the usual ⋮ button, [FabricMenuButton](?path=/docs/components-fabricmenubutton--overview) does both for you.
 
 ```tsx
 import { FabricButton, FabricMenu } from "@fabric-kit/components";
@@ -39,7 +39,11 @@ function RowActions({ onEdit, onDelete }: { onEdit: () => void; onDelete: () => 
 
 Each item in `items` takes a `label` and `onClick`, and optionally `icon`, `disabled`, `selected`, `checked`, `sx` and `testId`. Choosing an item doesn't close the menu; close it in the handler, as above.
 
-`divideAfter` draws a line after an item, to group items. Icons sit in a 32px slot, which fits app icons.
+`divideAfter` draws a line after an item, to group items. Icons sit in a 24px slot.
+
+## App menus
+
+For a menu of apps with app icons, set `appMenu`: 40px rows, semi-bold labels, a 32px icon slot and a 232px minimum width. The top bar's app switcher uses it.
 
 <Example of={MenuStories.AppShortcuts} />
 

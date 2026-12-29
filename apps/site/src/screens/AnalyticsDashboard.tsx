@@ -319,6 +319,8 @@ function Dashboard() {
       <FabricNotificationDrawer
         open={notificationsOpen}
         onClose={() => setNotificationsOpen(false)}
+        // Stay inside the sheet instead of covering the landing page.
+        disablePortal
         items={notifications}
         onMarkAllRead={() => setNotifications((list) => list.map((n) => ({ ...n, isRead: true })))}
         onItemClick={(item) => {

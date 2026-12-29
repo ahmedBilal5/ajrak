@@ -122,7 +122,7 @@ export const AppShortcuts: Story = {
     docs: {
       description: {
         story:
-          "An app-shortcuts menu: 232px wide, 8px radius, 32px icon slot, " +
+          'An app-shortcuts menu with `appMenu`: 232px wide, 40px rows, 32px icon slot, ' +
           "SemiBold 14/20 labels, and 1px separators (`divideAfter`) between groups.",
       },
     },
@@ -136,18 +136,18 @@ export const AppShortcuts: Story = {
         onClick: onClose,
         divideAfter: true,
       },
-      { label: "Access Studio", icon: <SecurityOutlinedIcon {...appIcon} />, onClick: onClose },
-      { label: "Content Studio", icon: <ViewInArOutlinedIcon {...appIcon} />, onClick: onClose },
-      { label: "Data Studio", icon: <HubOutlinedIcon {...appIcon} />, onClick: onClose },
-      { label: "Workflow", icon: <SwapHorizIcon {...appIcon} />, onClick: onClose },
+      { label: "Analytics", icon: <SecurityOutlinedIcon {...appIcon} />, onClick: onClose },
+      { label: "Billing", icon: <ViewInArOutlinedIcon {...appIcon} />, onClick: onClose },
+      { label: "Customers", icon: <HubOutlinedIcon {...appIcon} />, onClick: onClose },
+      { label: "Inventory", icon: <SwapHorizIcon {...appIcon} />, onClick: onClose },
       {
-        label: "Simple docs",
+        label: "Docs",
         icon: <DescriptionOutlinedIcon {...appIcon} />,
         onClick: onClose,
         divideAfter: true,
       },
-      { label: "Cisco", icon: <HubOutlinedIcon {...appIcon} />, onClick: onClose },
-      { label: "NetApp", icon: <ArchiveIcon {...appIcon} />, onClick: onClose },
+      { label: "Acme Store", icon: <HubOutlinedIcon {...appIcon} />, onClick: onClose },
+      { label: "Northwind", icon: <ArchiveIcon {...appIcon} />, onClick: onClose },
     ];
     return (
       <Box>
@@ -155,6 +155,7 @@ export const AppShortcuts: Story = {
           Open app shortcuts
         </Button>
         <FabricMenu
+          appMenu
           anchorEl={anchorEl}
           open={open}
           onClose={onClose}

@@ -59,11 +59,12 @@ export function FabricNotificationDrawer({
   onSortByUnread,
   onSortByDate,
   width,
+  disablePortal = false,
   sx,
 }: FabricNotificationDrawerProps) {
   const isMobile = useBreakpoint("down", "md");
   const unread = items.filter((item) => !item.isRead).length;
-  const drawerWidth = isMobile ? "100vw" : (width ?? DEFAULT_WIDTH);
+  const drawerWidth = isMobile ? "100%" : (width ?? DEFAULT_WIDTH);
 
   const sortMenuItems: FabricMenuItem[] = [
     ...(onSortByUnread
@@ -93,11 +94,13 @@ export function FabricNotificationDrawer({
       anchor="right"
       open={open}
       onClose={onClose}
+      disablePortal={disablePortal}
       slotProps={{
         paper: {
           sx: {
             width: drawerWidth,
-            maxWidth: "100vw",
+            // 100% of the modal root: the viewport, or the frame with disablePortal.
+            maxWidth: "100%",
             zIndex: zIndex.drawer,
           },
         },
