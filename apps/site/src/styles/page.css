@@ -162,6 +162,10 @@
   .appearance__theme > span[aria-hidden] {
     display: none;
   }
+  /* Phones: the header's search button says "Search". */
+  .finder__more {
+    display: none;
+  }
 }
 .nav__links a {
   color: var(--color-ink-2);
@@ -208,6 +212,11 @@
 .finder__button:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+.finder__label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .finder__key,
 .search__foot kbd {
@@ -352,29 +361,52 @@
     radial-gradient(90% 120% at 0% 30%, var(--color-cotton), transparent 62%), var(--tex-desk);
   padding-bottom: var(--section-gap-s);
 }
-/* What's new: one line above the hero, linking to the roadmap. */
+/* What's new: a pill above the hero, linking to the release notes. */
 .news {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2xs) var(--space-sm);
   margin: 0;
   padding-top: var(--space-xl);
+}
+.news__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: 100%;
+  padding: var(--space-2xs) var(--space-md) var(--space-2xs) var(--space-2xs);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: 999px;
+  background: var(--color-paper);
   color: var(--color-ink-2);
   font-size: var(--text-sm);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: border-color var(--dur-micro) var(--ease-out);
 }
-.news__label {
-  font-weight: 600;
+.news__pill:hover {
+  border-color: var(--color-accent-2);
   color: var(--color-ink);
 }
-.news a {
-  color: var(--color-ink);
-  text-decoration-color: var(--color-accent-2);
-  text-underline-offset: 0.2em;
-}
-.news a:focus-visible {
+.news__pill:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+.news__tag {
+  flex-shrink: 0;
+  padding: 2px var(--space-sm);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-accent-2) 16%, var(--color-paper));
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.news__text {
+  min-width: 0;
+}
+.news__arrow {
+  flex-shrink: 0;
+  color: var(--color-accent-2);
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+.news__pill:hover .news__arrow {
+  transform: translateX(2px);
 }
 .hero__inner {
   display: grid;
@@ -425,6 +457,15 @@
   overflow-x: auto;
   white-space: nowrap;
   font: 400 var(--text-sm) / 1.4 var(--font-outlier);
+}
+/* Phones: wrap the command instead of hiding its end. */
+@media (max-width: 600px) {
+  .cmd__text {
+    white-space: normal;
+  }
+  .cmd__arg {
+    white-space: nowrap;
+  }
 }
 .cmd__copy {
   flex-shrink: 0;

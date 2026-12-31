@@ -11,6 +11,7 @@ import {
   INSTALL_COMMAND,
   NPM_URL,
   ROADMAP_URL,
+  releaseNotesUrl,
   STORY_URL,
   WHATS_NEW,
 } from "./links";
@@ -54,7 +55,11 @@ function InstallCommand({
   const [copied, setCopied] = useState(false);
   return (
     <div className={`cmd cmd--${tone}`}>
-      <code className="cmd__text">{command}</code>
+      <code className="cmd__text">
+        {/* The last word (the package) never breaks, so on phones the line wraps before it. */}
+        {command.slice(0, command.lastIndexOf(" ") + 1)}
+        <span className="cmd__arg">{command.slice(command.lastIndexOf(" ") + 1)}</span>
+      </code>
       <button
         type="button"
         className="cmd__copy"
@@ -236,9 +241,13 @@ export function App() {
           <section className="hero" aria-labelledby="hero-title">
             <div className="container">
               <p className="news">
-                <strong className="news__label">{WHATS_NEW.label}</strong>
-                <span>{WHATS_NEW.text}</span>
-                <a href={ROADMAP_URL}>See the roadmap</a>
+                <a className="news__pill" href={releaseNotesUrl(WHATS_NEW.version)}>
+                  <span className="news__tag">New in {WHATS_NEW.version}</span>
+                  <span className="news__text">{WHATS_NEW.text}</span>
+                  <span className="news__arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
               </p>
             </div>
             <div className="container hero__inner">
@@ -448,6 +457,9 @@ export function App() {
             </li>
             <li>
               <a href={STORY_URL}>The story behind Fabric</a>
+            </li>
+            <li>
+              <a href={ROADMAP_URL}>Roadmap</a>
             </li>
             <li>
               <a href={`${GITHUB_URL}/blob/main/LICENSE`}>License</a>

@@ -4,7 +4,6 @@ import { CREATE_COMMAND, docsUrl, STORYBOOK_URL } from "../links";
 
 /** The docs landing page: how to start, then every section and its pages. */
 export function DocsHome() {
-  const moved = sections.flatMap((s) => s.items).filter((i) => i.local).length;
   return (
     <>
       <h1>Documentation</h1>
@@ -15,11 +14,7 @@ export function DocsHome() {
         an MUI app you already have.
       </p>
       <p className="docs__note">
-        The docs are moving here from Storybook. {moved} pages have moved so far; pages marked{" "}
-        <span aria-hidden="true">↗</span>
-        <span className="visually-hidden">Storybook</span> still open in{" "}
-        <a href={STORYBOOK_URL}>Storybook</a>, which stays the place to try every component with
-        live controls.
+        To try every component with live controls, open <a href={STORYBOOK_URL}>Storybook</a>.
       </p>
       <div className="docs__sections">
         {sections.map((section) => (

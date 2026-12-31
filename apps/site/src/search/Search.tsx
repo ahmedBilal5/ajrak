@@ -99,8 +99,11 @@ export function Search() {
         onClick={open}
         aria-haspopup="dialog"
         aria-keyshortcuts="/ Control+K Meta+K"
+        aria-label="Search the docs"
       >
-        <span>Search the docs</span>
+        <span className="finder__label">
+          Search<span className="finder__more"> the docs</span>
+        </span>
         <span className="finder__key" aria-hidden="true">
           {mac ? "⌘K" : "Ctrl K"}
         </span>
