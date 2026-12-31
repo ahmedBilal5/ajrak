@@ -28,10 +28,15 @@ export function docsUrl(id?: string): string {
 }
 
 /**
- * The "What's new" line under the nav. Update it when a roadmap phase ships, so returning
- * visitors see what changed.
+ * The release pill above the hero. Update it with each minor release: `version` is the
+ * release (it links to that version's release notes) and `text` says what changed in a
+ * few words.
  */
 export const WHATS_NEW = {
-  label: "Ocean default",
-  text: "The default theme is now Ocean: a blue primary color with cool blue-gray neutrals, and a logo whose weave reads in light mode too. Slate, 0.8's default, is now a sample brand, and the site header has a theme picker and a light/dark button.",
+  version: "0.9",
+  text: "Ocean theme and a redesigned app shell",
 };
+
+/** Release notes for every package at a version, e.g. `0.9` (GitHub's release search). */
+export const releaseNotesUrl = (version: string) =>
+  `${GITHUB_URL}/releases?q=${encodeURIComponent(`${version}.0`)}&expanded=true`;
