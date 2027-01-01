@@ -1,5 +1,23 @@
 # @ajrak/layout
 
+## 0.10.0
+
+### Minor Changes
+
+- 9da10ab: `AjrakNotificationDrawer` takes `disablePortal`, to render the drawer inside its parent instead of over the whole page, for example in a framed preview. Its width on small screens is now 100% of the area it opens over instead of `100vw`.
+- d8bc5ab: Fabric is now Ajrak. The packages moved from `@fabric-kit/*` to `@ajrak/*`, and every `Fabric` name is now `Ajrak`: `FabricButton` is `AjrakButton`, `createFabricTheme` is `createAjrakTheme`, and CSS classes and variables that started with `Fabric` or `--fabric-` start with `Ajrak` and `--ajrak-`. The saved light/dark choice moved from `fabric-theme-mode` to `ajrak-theme-mode`. Nothing else changed. See "Moving from Fabric" on the installation page for the commands.
+
+### Patch Changes
+
+- 9da10ab: `AjrakMenu` looks like an ordinary menu by default: 36px rows, regular-weight labels, a 24px icon slot and a 180px minimum width. The previous look, with 40px rows, semi-bold labels and a 32px icon slot for app icons, is now the `appMenu` prop, which the top bar's app switcher uses. To keep the old look on another menu, pass `appMenu`.
+- Updated dependencies [9da10ab]
+- Updated dependencies [d8bc5ab]
+  - @ajrak/components@0.10.0
+  - @ajrak/design-tokens@0.10.0
+  - @ajrak/icons@0.10.0
+  - @ajrak/primitives@0.10.0
+  - @ajrak/theme@0.10.0
+
 ## 0.9.0
 
 ### Minor Changes

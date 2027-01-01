@@ -1,6 +1,6 @@
 {
   "name": "@ajrak/theme",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "MUI theme built from Ajrak design tokens, with light and dark color schemes.",
   "license": "MIT",
   "author": "Ahmed Bilal",

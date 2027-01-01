@@ -1,6 +1,6 @@
 {
   "name": "@ajrak/tree-view",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Ajrak tree view, a styled wrapper around the free MUI X Tree View.",
   "license": "MIT",
   "author": "Ahmed Bilal",

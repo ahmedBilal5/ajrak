@@ -1,6 +1,6 @@
 {
   "name": "@ajrak/global-search",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Command-palette style global search and results view for Ajrak apps. Backend-agnostic.",
   "license": "MIT",
   "author": "Ahmed Bilal",

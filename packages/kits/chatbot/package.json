@@ -1,6 +1,6 @@
 {
   "name": "@ajrak/chatbot",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Floating AI assistant launcher and chat panel for Ajrak apps. Backend-agnostic.",
   "license": "MIT",
   "author": "Ahmed Bilal",

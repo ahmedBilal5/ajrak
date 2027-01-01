@@ -1,6 +1,6 @@
 {
   "name": "@ajrak/primitives",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Layout and text primitives for Ajrak: Flex, Stack, Inline, Grid, Text, Surface.",
   "license": "MIT",
   "author": "Ahmed Bilal",

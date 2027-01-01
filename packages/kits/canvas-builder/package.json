@@ -1,6 +1,6 @@
 {
   "name": "@ajrak/canvas-builder",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Node-based workflow canvas builder for Ajrak apps, built on React Flow.",
   "license": "MIT",
   "author": "Ahmed Bilal",
