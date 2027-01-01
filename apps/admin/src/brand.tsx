@@ -1,7 +1,7 @@
 /**
  * Brand switching for the example app. Each brand is a theme from `createAjrakTheme`,
  * the same API your app uses for its own colors. The palettes are Storybook's sample
- * brands (Ajrak, Ocean, Forest), so the app and the docs match.
+ * brands (Darya, Loha, Anar, Neem), so the app and the docs match.
  */
 
 import { theme as ajrakTheme, createAjrakTheme } from "@ajrak/theme";
@@ -18,7 +18,7 @@ import {
 export type { BrandName };
 
 function buildTheme(name: BrandName): Theme {
-  if (name === "ajrak") return ajrakTheme;
+  if (name === "darya") return ajrakTheme;
   const p = BRAND_PALETTES[name];
   return createAjrakTheme({
     colorSchemes: {

@@ -2,8 +2,8 @@
  * Colors for the sample brands in the Storybook toolbar, in plain values so both
  * the preview (MUI themes, see themes.ts) and the manager (Storybook's own UI,
  * see sb-themes.ts) can read them. The manager bundle can't import workspace
- * packages, so Ajrak's own (Ocean) values are copied from `@ajrak/design-tokens`.
- * Clay is the warm look Ajrak's default theme had before 0.7; Slate was the default in 0.8.
+ * packages, so Ajrak's own (Darya) values are copied from `@ajrak/design-tokens`.
+ * Anar is the warm look Ajrak's default theme had before 0.7; Loha was the default in 0.8.
  *
  * Each brand sets its neutrals too (backgrounds, text, dividers), not only its
  * accent, so a brand changes the whole look, as it would in a real app.
@@ -38,8 +38,8 @@ export interface BrandPalette {
 }
 
 export const BRAND_PALETTES = {
-  ajrak: {
-    title: "Ajrak (ocean)",
+  darya: {
+    title: "Darya (blue)",
     light: {
       primary: "#1D5FBF",
       primaryContrast: "#FFFFFF",
@@ -73,8 +73,8 @@ export const BRAND_PALETTES = {
       borderStrong: "#3A4A5C",
     },
   },
-  slate: {
-    title: "Slate (gray)",
+  loha: {
+    title: "Loha (gray)",
     light: {
       primary: "#334155",
       primaryContrast: "#FFFFFF",
@@ -108,8 +108,8 @@ export const BRAND_PALETTES = {
       borderStrong: "#475569",
     },
   },
-  clay: {
-    title: "Clay (warm)",
+  anar: {
+    title: "Anar (red)",
     light: {
       primary: "#B23E2A",
       primaryContrast: "#FFFFFF",
@@ -143,8 +143,8 @@ export const BRAND_PALETTES = {
       borderStrong: "#4A423B",
     },
   },
-  forest: {
-    title: "Forest (green)",
+  neem: {
+    title: "Neem (green)",
     light: {
       primary: "#2F6B3A",
       primaryContrast: "#FFFFFF",
@@ -182,7 +182,7 @@ export const BRAND_PALETTES = {
 
 export type BrandName = keyof typeof BRAND_PALETTES;
 
-export const DEFAULT_BRAND: BrandName = "ajrak";
+export const DEFAULT_BRAND: BrandName = "darya";
 
 export function isBrand(value: unknown): value is BrandName {
   return typeof value === "string" && value in BRAND_PALETTES;

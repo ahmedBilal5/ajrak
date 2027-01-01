@@ -11,7 +11,7 @@ export const APPEARANCE_STORAGE_KEY = "ajrak-site-appearance";
  */
 export const APPEARANCE_HEAD_SCRIPT = `(() => {
   var mode = "system";
-  var brand = "ajrak";
+  var brand = "darya";
   try {
     var saved = JSON.parse(localStorage.getItem(${JSON.stringify(APPEARANCE_STORAGE_KEY)}) || "{}");
     if (saved.mode === "light" || saved.mode === "dark") mode = saved.mode;

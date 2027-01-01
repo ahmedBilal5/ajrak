@@ -21,15 +21,15 @@ function brandOf(name: BrandName): Theme {
 }
 
 /**
- * Sample brands for the Storybook toolbar. Each one but Ajrak's default is built with `createAjrakTheme`,
+ * Sample brands for the Storybook toolbar. Each one but Darya, Ajrak's default, is built with `createAjrakTheme`,
  * the same API apps use, so switching brands also tests that every component
  * follows the theme instead of Ajrak's built-in colors.
  */
 export const BRAND_THEMES: Record<BrandName, { title: string; theme: Theme }> = {
-  ajrak: { title: BRAND_PALETTES.ajrak.title, theme: ajrakTheme },
-  slate: { title: BRAND_PALETTES.slate.title, theme: brandOf("slate") },
-  clay: { title: BRAND_PALETTES.clay.title, theme: brandOf("clay") },
-  forest: { title: BRAND_PALETTES.forest.title, theme: brandOf("forest") },
+  darya: { title: BRAND_PALETTES.darya.title, theme: ajrakTheme },
+  loha: { title: BRAND_PALETTES.loha.title, theme: brandOf("loha") },
+  anar: { title: BRAND_PALETTES.anar.title, theme: brandOf("anar") },
+  neem: { title: BRAND_PALETTES.neem.title, theme: brandOf("neem") },
 };
 
 export function brandTheme(brand: unknown): Theme {

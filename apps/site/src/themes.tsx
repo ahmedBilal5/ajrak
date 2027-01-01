@@ -8,7 +8,7 @@ const themes = new Map<BrandName, Theme>();
 
 /** Ajrak's theme for a sample brand, built the way an app builds its own. */
 export function brandTheme(brand: BrandName): Theme {
-  if (brand === "ajrak") return ajrakTheme;
+  if (brand === "darya") return ajrakTheme;
   let theme = themes.get(brand);
   if (!theme) {
     const p = BRAND_PALETTES[brand];

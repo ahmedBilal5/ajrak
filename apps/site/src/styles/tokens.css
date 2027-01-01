@@ -123,8 +123,8 @@
   --shadow-card: 0 1px 2px oklch(0% 0 0 / 0.4);
 }
 
-/* Clay: warm grays and paper textures, the site's look before 0.7. */
-:root[data-brand="clay"] {
+/* Anar: warm grays and paper textures, the site's look before 0.7. */
+:root[data-brand="anar"] {
   --color-paper: oklch(97% 0.006 55);
   --color-paper-2: oklch(94.5% 0.007 55);
   --color-paper-3: oklch(91.5% 0.009 55);
@@ -150,7 +150,7 @@
   --deep: 7% 0.01 40;
   --shadow-card: 0 1px 2px oklch(20% 0.01 35 / 0.05);
 }
-:root.dark[data-brand="clay"] {
+:root.dark[data-brand="anar"] {
   --color-paper: oklch(19.5% 0.008 50);
   --color-paper-2: oklch(23.5% 0.009 50);
   --color-paper-3: oklch(27.5% 0.01 50);
@@ -177,7 +177,7 @@
   --shadow-card: 0 1px 2px oklch(0% 0 0 / 0.4);
 }
 
-:root[data-brand="slate"] {
+:root[data-brand="loha"] {
   --color-paper: #F8FAFC;
   --color-paper-2: #F1F5F9;
   --color-paper-3: #E2E8F0;
@@ -203,7 +203,7 @@
   --deep: 7% 0.01 255;
   --shadow-card: 0 1px 2px oklch(20% 0.01 250 / 0.06);
 }
-:root.dark[data-brand="slate"] {
+:root.dark[data-brand="loha"] {
   --color-paper: #0E1117;
   --color-paper-2: #161B22;
   --color-paper-3: #1F2630;
@@ -230,7 +230,7 @@
   --shadow-card: 0 1px 2px oklch(0% 0 0 / 0.4);
 }
 
-:root[data-brand="forest"] {
+:root[data-brand="neem"] {
   --color-paper: #F3F5F0;
   --color-paper-2: #E9EDE5;
   --color-paper-3: #DDE3D8;
@@ -256,7 +256,7 @@
   --deep: 7% 0.01 145;
   --shadow-card: 0 1px 2px oklch(20% 0.01 250 / 0.06);
 }
-:root.dark[data-brand="forest"] {
+:root.dark[data-brand="neem"] {
   --color-paper: #0E1410;
   --color-paper-2: #19221B;
   --color-paper-3: #212C24;

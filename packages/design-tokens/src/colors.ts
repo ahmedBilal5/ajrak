@@ -3,7 +3,7 @@
  * variables, so prefer `var(--mui-palette-*)` in styles and use these values
  * only where a raw color is unavoidable (e.g. canvas drawing, charts).
  *
- * The default is Ocean: a blue primary (`brand.primary`) and teal secondary on cool
+ * The default is Darya: a blue primary (`brand.primary`) and teal secondary on cool
  * blue-gray neutrals, with white cards on a pale blue-gray page. Status colors keep their conventional hues
  * (green success, amber warning, red error, blue info and running). Every token has a dark-scheme counterpart in `dark`.
  */
