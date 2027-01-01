@@ -1,4 +1,4 @@
-import { createFabricTheme, theme as fabricTheme } from "@fabric-kit/theme";
+import { theme as ajrakTheme, createAjrakTheme } from "@ajrak/theme";
 import type { Theme } from "@mui/material/styles";
 import {
   BRAND_PALETTES,
@@ -12,7 +12,7 @@ export { DEFAULT_BRAND };
 
 function brandOf(name: BrandName): Theme {
   const p = BRAND_PALETTES[name];
-  return createFabricTheme({
+  return createAjrakTheme({
     colorSchemes: {
       light: { palette: schemePalette(p.light, "light") },
       dark: { palette: schemePalette(p.dark, "dark") },
@@ -21,17 +21,17 @@ function brandOf(name: BrandName): Theme {
 }
 
 /**
- * Sample brands for the Storybook toolbar. Each one but Fabric's default is built with `createFabricTheme`,
+ * Sample brands for the Storybook toolbar. Each one but Ajrak's default is built with `createAjrakTheme`,
  * the same API apps use, so switching brands also tests that every component
- * follows the theme instead of Fabric's built-in colors.
+ * follows the theme instead of Ajrak's built-in colors.
  */
 export const BRAND_THEMES: Record<BrandName, { title: string; theme: Theme }> = {
-  fabric: { title: BRAND_PALETTES.fabric.title, theme: fabricTheme },
+  ajrak: { title: BRAND_PALETTES.ajrak.title, theme: ajrakTheme },
   slate: { title: BRAND_PALETTES.slate.title, theme: brandOf("slate") },
   clay: { title: BRAND_PALETTES.clay.title, theme: brandOf("clay") },
   forest: { title: BRAND_PALETTES.forest.title, theme: brandOf("forest") },
 };
 
 export function brandTheme(brand: unknown): Theme {
-  return isBrand(brand) ? BRAND_THEMES[brand].theme : fabricTheme;
+  return isBrand(brand) ? BRAND_THEMES[brand].theme : ajrakTheme;
 }

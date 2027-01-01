@@ -1,21 +1,21 @@
-# Contributing to Fabric
+# Contributing to Ajrak
 
 Thanks for helping. Bug reports, docs fixes, new stories and new components are all welcome.
 
 ## Before you start
 
-- Issues labeled [good first issue](https://github.com/ahmedBilal5/fabric/labels/good%20first%20issue) are small and say when they're done. Start there if you're new.
-- Comment on the issue before you start, so work isn't done twice. For a new component, kit or anything not on the [roadmap](https://github.com/ahmedBilal5/fabric/issues/42), open an issue first and wait for a yes.
+- Issues labeled [good first issue](https://github.com/ahmedBilal5/ajrak/labels/good%20first%20issue) are small and say when they're done. Start there if you're new.
+- Comment on the issue before you start, so work isn't done twice. For a new component, kit or anything not on the [roadmap](https://github.com/ahmedBilal5/ajrak/issues/42), open an issue first and wait for a yes.
 - Typo and docs fixes don't need an issue.
-- Fabric won't take paid MUI X features, code that calls a specific backend, or product-specific names (see "Ground rules" below).
+- Ajrak won't take paid MUI X features, code that calls a specific backend, or product-specific names (see "Ground rules" below).
 
 ## Set up
 
 Requires Node 22 and pnpm 9. Or open the repo in GitHub Codespaces (**Code → Codespaces**) or a VS Code dev container: `.devcontainer/` installs and builds everything, so you can skip to `pnpm storybook`.
 
 ```bash
-git clone https://github.com/ahmedBilal5/fabric.git
-cd fabric
+git clone https://github.com/ahmedBilal5/ajrak.git
+cd ajrak
 pnpm install
 pnpm build          # builds every package (Storybook and the site use the built icons)
 pnpm storybook      # stories and component playground at http://localhost:6007
@@ -29,7 +29,7 @@ pnpm admin:dev      # the example admin app
 packages/design-tokens        colors, type, spacing, radii, shadows, motion
 packages/theme                the MUI theme and DesignSystemProvider
 packages/primitives           layout and text primitives
-packages/components           MUI components with Fabric defaults
+packages/components           MUI components with Ajrak defaults
 packages/advanced-components  datagrid, date-picker, tree-view, charts
 packages/forms                React Hook Form and Zod bindings, form layout, wizard
 packages/kits/*               layout, global-search, chatbot, versioning, canvas-builder
@@ -43,12 +43,12 @@ apps/admin                    the example admin app
 docs/                         the roadmap
 ```
 
-Each layer may use the layers above it in that list, never below; `icons` and `hooks` can be used by any layer from primitives up. Kits never depend on each other. [CLAUDE.md](CLAUDE.md) has the full rules and the quality bar for components, and the [contribution guidelines](https://ahmedbilal5.github.io/fabric/docs/foundations/contributing/) cover API design, docs and the review checklist.
+Each layer may use the layers above it in that list, never below; `icons` and `hooks` can be used by any layer from primitives up. Kits never depend on each other. [CLAUDE.md](CLAUDE.md) has the full rules and the quality bar for components, and the [contribution guidelines](https://ahmedbilal5.github.io/ajrak/docs/foundations/contributing/) cover API design, docs and the review checklist.
 
 ## Making a change
 
 1. Branch from `main`.
-2. Make the change with stories and docs. Stories go in Storybook, the workshop, beside the component or in the package's `docs/` folder. Docs pages go on the site, in `apps/site/content/docs/<section>/<page>.mdx`, with live examples from the stories (`<Example of={…} />`) and a generated props table (`<PropsTable of="FabricX" />`). Check the change in Storybook in light and dark mode and at mobile width.
+2. Make the change with stories and docs. Stories go in Storybook, the workshop, beside the component or in the package's `docs/` folder. Docs pages go on the site, in `apps/site/content/docs/<section>/<page>.mdx`, with live examples from the stories (`<Example of={…} />`) and a generated props table (`<PropsTable of="AjrakX" />`). Check the change in Storybook in light and dark mode and at mobile width.
 3. Run the checks:
 
    ```bash
@@ -66,8 +66,8 @@ Each layer may use the layers above it in that list, never below; `icons` and `h
 Contributors add the package and a changeset in their pull request, like any other change, and add its name to the `fixed` group in `.changeset/config.json` so it shares the other packages' version. The maintainer then gets it onto npm, because npm only lets a workflow publish a package that already exists:
 
 1. Merge the pull request, then the "Version packages" pull request. CI publishes the existing packages; the new one fails because npm doesn't know it yet.
-2. Publish its first version by hand from `main`: `pnpm --filter @fabric-kit/<name> publish --access public`.
-3. On npmjs.com, open the package's **Settings → Trusted publisher**, choose GitHub Actions, and enter `ahmedBilal5` / `fabric` / `release.yml`.
+2. Publish its first version by hand from `main`: `pnpm --filter @ajrak/<name> publish --access public`.
+3. On npmjs.com, open the package's **Settings → Trusted publisher**, choose GitHub Actions, and enter `ahmedBilal5` / `ajrak` / `release.yml`.
 4. The connection expires unless CI publishes the package within 2 days, so add the trusted publisher just before a release that includes the package (or add a patch changeset for it).
 
 ## Ground rules

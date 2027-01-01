@@ -1,16 +1,16 @@
 ---
 title: Forms
-description: React Hook Form and Zod bindings for every Fabric input, with sections, rows, a Save bar, an error summary and a wizard.
+description: React Hook Form and Zod bindings for every Ajrak input, with sections, rows, a Save bar, an error summary and a wizard.
 nav: Forms/Introduction/Overview
 replaces: [forms-introduction--overview]
 ---
 
 import * as Stories from "../../../../../packages/forms/docs/Overview.stories";
 
-`@fabric-kit/forms` connects every Fabric input to [React Hook Form](https://react-hook-form.com) and [Zod](https://zod.dev), and lays forms out with consistent spacing, sections and a Save bar.
+`@ajrak/forms` connects every Ajrak input to [React Hook Form](https://react-hook-form.com) and [Zod](https://zod.dev), and lays forms out with consistent spacing, sections and a Save bar.
 
 ```sh
-pnpm add @fabric-kit/forms react-hook-form zod
+pnpm add @ajrak/forms react-hook-form zod
 ```
 
 <Example of={Stories.NewCustomer} />
@@ -19,13 +19,13 @@ pnpm add @fabric-kit/forms react-hook-form zod
 
 | Piece | What it does |
 | --- | --- |
-| `FabricForm` | The `<form>`. Provides the form to every field, lists problems after a failed submit, and shows save errors. |
-| `FabricFormSection` | A titled card of related fields. `layout="split"` puts the heading on the left. |
-| `FabricFormRow` | Short fields side by side; they stack on phones. |
-| `FabricFormActions` | Save and Cancel. `sticky` keeps them on screen and says when there are unsaved changes. |
-| `FabricFormErrorSummary` | The list of problems, each linked to its field. Built into `FabricForm`. |
-| Bindings | `FabricFormTextField`, `FabricFormSelect`, `FabricFormNumberField` and 17 more. See [Bindings](?path=/docs/forms-bindings--overview). |
-| `FabricWizard` | A form split into steps. See [Wizard](?path=/docs/forms-wizard--overview). |
+| `AjrakForm` | The `<form>`. Provides the form to every field, lists problems after a failed submit, and shows save errors. |
+| `AjrakFormSection` | A titled card of related fields. `layout="split"` puts the heading on the left. |
+| `AjrakFormRow` | Short fields side by side; they stack on phones. |
+| `AjrakFormActions` | Save and Cancel. `sticky` keeps them on screen and says when there are unsaved changes. |
+| `AjrakFormErrorSummary` | The list of problems, each linked to its field. Built into `AjrakForm`. |
+| Bindings | `AjrakFormTextField`, `AjrakFormSelect`, `AjrakFormNumberField` and 17 more. See [Bindings](?path=/docs/forms-bindings--overview). |
+| `AjrakWizard` | A form split into steps. See [Wizard](?path=/docs/forms-wizard--overview). |
 | `useUnsavedChanges` | Warns before unsaved changes are lost. |
 
 Whole pages built from these live in Patterns: [Form page](?path=/docs/patterns-form-page--docs) and [Settings page](?path=/docs/patterns-settings-page--docs).
@@ -33,7 +33,7 @@ Whole pages built from these live in Patterns: [Form page](?path=/docs/patterns-
 ## Basic usage
 
 ```tsx
-import { FabricForm, FabricFormActions, FabricFormRow, FabricFormSection, FabricFormTextField, zodResolver } from "@fabric-kit/forms";
+import { AjrakForm, AjrakFormActions, AjrakFormRow, AjrakFormSection, AjrakFormTextField, zodResolver } from "@ajrak/forms";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -51,24 +51,24 @@ export function ContactForm() {
     mode: "onTouched",
   });
   return (
-    <FabricForm form={form} onSubmit={(values) => api.saveContact(values)}>
-      <FabricFormSection title="Contact">
-        <FabricFormRow>
-          <FabricFormTextField<Values> name="firstName" label="First name" />
-          <FabricFormTextField<Values> name="lastName" label="Last name" />
-        </FabricFormRow>
-        <FabricFormTextField<Values> name="email" label="Email" type="email" />
-      </FabricFormSection>
-      <FabricFormActions submitLabel="Save contact" />
-    </FabricForm>
+    <AjrakForm form={form} onSubmit={(values) => api.saveContact(values)}>
+      <AjrakFormSection title="Contact">
+        <AjrakFormRow>
+          <AjrakFormTextField<Values> name="firstName" label="First name" />
+          <AjrakFormTextField<Values> name="lastName" label="Last name" />
+        </AjrakFormRow>
+        <AjrakFormTextField<Values> name="email" label="Email" type="email" />
+      </AjrakFormSection>
+      <AjrakFormActions submitLabel="Save contact" />
+    </AjrakForm>
   );
 }
 ```
 
-- Inside `FabricForm`, fields don't need `control`. Give them the form's type (`<Values>`) so `name` is checked.
+- Inside `AjrakForm`, fields don't need `control`. Give them the form's type (`<Values>`) so `name` is checked.
 - Supply a default for every field: `""`, `false`, `[]` or `null`. It keeps inputs controlled and `reset()` predictable.
 - `mode: "onTouched"` checks a field when the person leaves it, then as they fix it. It's the least noisy choice.
-- Text fields, selects and pickers fill their section or row. Use `FabricFormRow` for short fields.
+- Text fields, selects and pickers fill their section or row. Use `AjrakFormRow` for short fields.
 
 ## Validation and errors
 
@@ -99,10 +99,10 @@ For settings and long forms on wide screens, `layout="split"` puts each section'
 
 ## Validation is React Hook Form's
 
-The bindings render the same Fabric inputs you use elsewhere, so they look the same outside forms. Validation, touched state, resets and field arrays come from React Hook Form: see [Recipes](?path=/docs/forms-recipes--docs) for transforms, field arrays and composite fields.
+The bindings render the same Ajrak inputs you use elsewhere, so they look the same outside forms. Validation, touched state, resets and field arrays come from React Hook Form: see [Recipes](?path=/docs/forms-recipes--docs) for transforms, field arrays and composite fields.
 
 ## API
 
-`FabricForm` renders a `form` element and React Hook Form's `FormProvider`; MUI has no form component.
+`AjrakForm` renders a `form` element and React Hook Form's `FormProvider`; MUI has no form component.
 
-<PropsTable of="FabricForm" />
+<PropsTable of="AjrakForm" />

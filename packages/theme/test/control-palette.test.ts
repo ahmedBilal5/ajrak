@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { createFabricTheme, theme } from "../src";
+import { createAjrakTheme, theme } from "../src";
 
 const control = (t: typeof theme, scheme: "light" | "dark") =>
   t.colorSchemes[scheme]?.palette.control;
 
 describe("palette.control", () => {
-  it("keeps Fabric's own control colors", () => {
+  it("keeps Ajrak's own control colors", () => {
     expect(control(theme, "light")).toEqual({
       label: "#556275",
       labelHover: "#344052",
@@ -16,7 +16,7 @@ describe("palette.control", () => {
   });
 
   it("derives control colors from a brand's text and divider colors", () => {
-    const brand = createFabricTheme({
+    const brand = createAjrakTheme({
       colorSchemes: {
         light: {
           palette: {
@@ -32,12 +32,12 @@ describe("palette.control", () => {
     expect(c?.labelHover).toBe("rgb(50, 61, 75)");
     expect(c?.underline).toBe("rgb(177, 188, 201)");
     expect(c?.disabled).toBe("rgb(191, 200, 213)");
-    // The dark scheme was not overridden, so it keeps Fabric's colors.
+    // The dark scheme was not overridden, so it keeps Ajrak's colors.
     expect(control(brand, "dark")?.label).toBe("#A3B0C0");
   });
 
   it("lets an explicit control color win over the derived one", () => {
-    const brand = createFabricTheme({
+    const brand = createAjrakTheme({
       colorSchemes: {
         light: { palette: { divider: "#D9E1EB", control: { disabled: "#CCCCCC" } } },
       },
@@ -46,7 +46,7 @@ describe("palette.control", () => {
   });
 
   it("leaves control colors alone when only the primary color changes", () => {
-    const brand = createFabricTheme({
+    const brand = createAjrakTheme({
       colorSchemes: { light: { palette: { primary: { main: "#1F6FB2" } } } },
     });
     expect(control(brand, "light")).toEqual(control(theme, "light"));

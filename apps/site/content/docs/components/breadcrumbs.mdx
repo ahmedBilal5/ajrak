@@ -1,18 +1,18 @@
 ---
 title: Breadcrumbs
 description: Where a page sits in the hierarchy, with links to each level above it.
-nav: Components/FabricBreadcrumbs/Overview
-replaces: [components-fabricbreadcrumbs--overview]
+nav: Components/AjrakBreadcrumbs/Overview
+replaces: [components-ajrakbreadcrumbs--overview]
 ---
 
-import * as BreadcrumbsStories from "../../../../../packages/components/src/FabricBreadcrumbs/FabricBreadcrumbs.stories";
+import * as BreadcrumbsStories from "../../../../../packages/components/src/AjrakBreadcrumbs/AjrakBreadcrumbs.stories";
 
-`FabricBreadcrumbs` shows where a page sits in a hierarchy, with a link to each level above it. It's MUI's `Breadcrumbs` with an `items` list in place of children: each item is a link, and the last is the current page. For switching between views on the same level, use [FabricTabs](?path=/docs/components-fabrictabs--overview).
+`AjrakBreadcrumbs` shows where a page sits in a hierarchy, with a link to each level above it. It's MUI's `Breadcrumbs` with an `items` list in place of children: each item is a link, and the last is the current page. For switching between views on the same level, use [AjrakTabs](?path=/docs/components-ajraktabs--overview).
 
 ```tsx
-import { FabricBreadcrumbs } from "@fabric-kit/components";
+import { AjrakBreadcrumbs } from "@ajrak/components";
 
-<FabricBreadcrumbs
+<AjrakBreadcrumbs
   items={[
     { label: "Customers", href: "/customers" },
     { label: "Northwind Traders" },
@@ -34,7 +34,7 @@ The last item is the current page: bold, not a link, and marked `aria-current="p
 
 ## Router links
 
-`LinkComponent` on an item renders it with your router's link component, and `linkProps` passes it props such as `to`. `linkProps` on `FabricBreadcrumbs` goes to every link.
+`LinkComponent` on an item renders it with your router's link component, and `linkProps` passes it props such as `to`. `linkProps` on `AjrakBreadcrumbs` goes to every link.
 
 <Example of={BreadcrumbsStories.CustomLinkComponent} />
 
@@ -71,4 +71,4 @@ Long labels wrap onto the next line when there isn't room.
 
 Built on MUI [`Breadcrumbs`](https://mui.com/material-ui/api/breadcrumbs/); every MUI prop works except `children`, which `items` replaces.
 
-<PropsTable of="FabricBreadcrumbs" />
+<PropsTable of="AjrakBreadcrumbs" />

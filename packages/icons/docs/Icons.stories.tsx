@@ -2,13 +2,13 @@ import type { SvgIconProps } from "@mui/material/SvgIcon";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import Bookmark from "@fabric-kit/icons/Bookmark";
-import { fabricIconLoaders } from "../dist/fabric-icon-loaders.js";
-import { fabricIconCategories } from "../dist/fabric-icons.js";
+import Bookmark from "@ajrak/icons/Bookmark";
+import { ajrakIconLoaders } from "../dist/ajrak-icon-loaders.js";
+import { ajrakIconCategories } from "../dist/ajrak-icons.js";
 
 type IconComponent = React.ComponentType<SvgIconProps>;
 
-const total = Object.values(fabricIconCategories).reduce((n, list) => n + list.length, 0);
+const total = Object.values(ajrakIconCategories).reduce((n, list) => n + list.length, 0);
 const BATCH = 120;
 
 /** True once the element has come within `margin` px of the viewport. */
@@ -71,7 +71,7 @@ const CategorySection = ({ category, names, fontSize, color, copied, onCopy }: C
   const nearSection = useNearViewport(sectionRef, 600);
 
   useEffect(() => {
-    if (nearSection && !icons) fabricIconLoaders[category]().then(setIcons);
+    if (nearSection && !icons) ajrakIconLoaders[category]().then(setIcons);
   }, [nearSection, icons, category]);
 
   // Re-observing after each batch re-fires the callback if the sentinel is still in view.
@@ -132,14 +132,14 @@ const IconGallery = ({ fontSize, color }: GalleryArgs) => {
 
   const groups = useMemo(
     () =>
-      Object.entries(fabricIconCategories)
+      Object.entries(ajrakIconCategories)
         .map(([category, names]) => [category, names.filter((n) => n.toLowerCase().includes(q))] as const)
         .filter(([, names]) => names.length > 0),
     [q],
   );
 
   const copy = (name: string) => {
-    navigator.clipboard.writeText(`import ${name} from "@fabric-kit/icons/${name}";`);
+    navigator.clipboard.writeText(`import ${name} from "@ajrak/icons/${name}";`);
     setCopied(name);
     setTimeout(() => setCopied(""), 1200);
   };

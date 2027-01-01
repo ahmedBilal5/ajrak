@@ -1,48 +1,48 @@
 export type {
-  FabricDashboardGridProps,
-  FabricDashboardItemProps,
-  FabricDashboardPageProps,
-  FabricDashboardSpan,
-} from "./FabricDashboardPage";
+  AjrakDashboardGridProps,
+  AjrakDashboardItemProps,
+  AjrakDashboardPageProps,
+  AjrakDashboardSpan,
+} from "./AjrakDashboardPage";
 export {
+  AjrakDashboardGrid,
+  AjrakDashboardItem,
+  AjrakDashboardPage,
   dashboardItemSizes,
-  FabricDashboardGrid,
-  FabricDashboardItem,
-  FabricDashboardPage,
-} from "./FabricDashboardPage";
-export type { FabricDetailPageProps, FabricDetailSection } from "./FabricDetailPage";
-export { FabricDetailPage } from "./FabricDetailPage";
+} from "./AjrakDashboardPage";
+export type { AjrakDetailPageProps, AjrakDetailSection } from "./AjrakDetailPage";
+export { AjrakDetailPage } from "./AjrakDetailPage";
 export type {
-  FabricFilterBarProps,
-  FabricFilterDef,
-  FabricFilterOption,
-  FabricFilterValues,
-} from "./FabricFilterBar";
-export { FabricFilterBar } from "./FabricFilterBar";
+  AjrakFilterBarProps,
+  AjrakFilterDef,
+  AjrakFilterOption,
+  AjrakFilterValues,
+} from "./AjrakFilterBar";
+export { AjrakFilterBar } from "./AjrakFilterBar";
 export type {
   FilterParams,
   SearchParamsAdapter,
   UseFilterParamsOptions,
-} from "./FabricFilterBar/filterParams";
+} from "./AjrakFilterBar/filterParams";
 export {
   filtersFromSearchParams,
   filtersToSearchParams,
   useFilterParams,
-} from "./FabricFilterBar/filterParams";
-export type { FabricFormPageProps } from "./FabricFormPage";
-export { FabricFormPage } from "./FabricFormPage";
-export type { FabricListPageProps } from "./FabricListPage";
-export { FabricListPage } from "./FabricListPage";
+} from "./AjrakFilterBar/filterParams";
+export type { AjrakFormPageProps } from "./AjrakFormPage";
+export { AjrakFormPage } from "./AjrakFormPage";
+export type { AjrakListPageProps } from "./AjrakListPage";
+export { AjrakListPage } from "./AjrakListPage";
 export type {
-  FabricSettingsGroupProps,
-  FabricSettingsPageProps,
-  FabricSettingsRowProps,
-  FabricSettingsSection,
-} from "./FabricSettingsPage";
+  AjrakSettingsGroupProps,
+  AjrakSettingsPageProps,
+  AjrakSettingsRowProps,
+  AjrakSettingsSection,
+} from "./AjrakSettingsPage";
 export {
-  FabricSettingsGroup,
-  FabricSettingsPage,
-  FabricSettingsRow,
-} from "./FabricSettingsPage";
-export type { FabricSystemPageKind, FabricSystemPageProps } from "./FabricSystemPage";
-export { FabricSystemPage } from "./FabricSystemPage";
+  AjrakSettingsGroup,
+  AjrakSettingsPage,
+  AjrakSettingsRow,
+} from "./AjrakSettingsPage";
+export type { AjrakSystemPageKind, AjrakSystemPageProps } from "./AjrakSystemPage";
+export { AjrakSystemPage } from "./AjrakSystemPage";

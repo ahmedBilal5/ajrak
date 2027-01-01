@@ -1,5 +1,5 @@
-import { FabricButton } from "@fabric-kit/components";
-import { FabricSystemPage } from "@fabric-kit/patterns";
+import { AjrakButton } from "@ajrak/components";
+import { AjrakSystemPage } from "@ajrak/patterns";
 import type { ReactNode } from "react";
 import { href, routePath } from "../routes";
 
@@ -13,23 +13,23 @@ export interface NotFoundPageProps {
 /** For unknown paths, and for records that don't exist. */
 export function NotFoundPage({ title, description, backTo }: NotFoundPageProps) {
   return (
-    <FabricSystemPage
+    <AjrakSystemPage
       kind="not-found"
       title={title}
       description={description}
       actions={
         <>
           {backTo && (
-            <FabricButton variant="contained" href={href(backTo.path)}>
+            <AjrakButton variant="contained" href={href(backTo.path)}>
               {backTo.label}
-            </FabricButton>
+            </AjrakButton>
           )}
-          <FabricButton
+          <AjrakButton
             variant={backTo ? "outlined" : "contained"}
             href={href(routePath({ name: "dashboard" }))}
           >
             Go to the dashboard
-          </FabricButton>
+          </AjrakButton>
         </>
       }
     />

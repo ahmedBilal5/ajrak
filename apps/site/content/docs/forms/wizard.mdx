@@ -7,14 +7,14 @@ replaces: [forms-wizard--overview]
 
 import * as Stories from "../../../../../packages/forms/docs/Wizard.stories";
 
-`FabricWizard` splits one form into steps, with a stepper, Back and Continue, and an optional review step. Use it for setup flows people do once (create a workspace, import data, onboard a customer), where seeing everything at once would overwhelm. For forms people return to and edit, use a single page with sections instead.
+`AjrakWizard` splits one form into steps, with a stepper, Back and Continue, and an optional review step. Use it for setup flows people do once (create a workspace, import data, onboard a customer), where seeing everything at once would overwhelm. For forms people return to and edit, use a single page with sections instead.
 
 <Example of={Stories.Default} />
 
 ```tsx snippet
 const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues, mode: "onTouched" });
 
-<FabricWizard
+<AjrakWizard
   form={form}
   steps={[
     { id: "workspace", label: "Workspace", fields: ["workspace", "url"], content: <WorkspaceFields /> },
@@ -44,7 +44,7 @@ Pass `step` and `onStepChange` to keep the step in the URL, so Back in the brows
 
 ```tsx snippet
 const [step, setStep] = useStepParam(); // your router
-<FabricWizard step={step} onStepChange={setStep} … />
+<AjrakWizard step={step} onStepChange={setStep} … />
 ```
 
 ## Accessibility
@@ -55,6 +55,6 @@ const [step, setStep] = useStepParam(); // your router
 
 ## API
 
-The header is [FabricStepper](?path=/docs/components-fabricstepper--overview) (MUI `Stepper`); the wizard adds validation, navigation and focus handling.
+The header is [AjrakStepper](?path=/docs/components-ajrakstepper--overview) (MUI `Stepper`); the wizard adds validation, navigation and focus handling.
 
-<PropsTable of="FabricWizard" />
+<PropsTable of="AjrakWizard" />

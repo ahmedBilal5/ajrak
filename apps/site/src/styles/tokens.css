@@ -92,7 +92,7 @@
  * before the first paint by the head script (appearance-head.ts) and afterwards by the
  * appearance controls (src/appearance.ts). Each brand takes its colors from its palette in
  * .storybook/brand-palettes.ts; accents in dark mode are lighter so text and focus rings
- * keep 4.5:1. :root above holds the default brand, Fabric, in light mode. */
+ * keep 4.5:1. :root above holds the default brand, Ajrak, in light mode. */
 :root.dark {
   color-scheme: dark;
   --color-error: oklch(72% 0.15 27);

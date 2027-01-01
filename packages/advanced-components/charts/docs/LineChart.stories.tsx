@@ -1,14 +1,14 @@
-import { FabricAreaChart, FabricChartCard, FabricLineChart } from "@fabric-kit/charts";
+import { AjrakAreaChart, AjrakChartCard, AjrakLineChart } from "@ajrak/charts";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 import { churnRate, months, mrrByPlan, newCustomers, usd, weeklyActive, weeks } from "./sampleData";
 
 const meta = {
   title: "Charts/Line and area charts",
-  component: FabricLineChart,
+  component: AjrakLineChart,
   tags: ["test"],
   parameters: { layout: "padded" },
-} satisfies Meta<typeof FabricLineChart>;
+} satisfies Meta<typeof AjrakLineChart>;
 export default meta;
 type Story = StoryObj;
 
@@ -18,60 +18,60 @@ const weekLabel = (d: Date) => d.toLocaleDateString("en-US", { month: "short", d
 /** Dates on the x axis get a time scale. Hover shows the value at each point. */
 export const Default: Story = {
   render: () => (
-    <FabricChartCard title="Weekly active users" description="Last 12 weeks">
-      <FabricLineChart
+    <AjrakChartCard title="Weekly active users" description="Last 12 weeks">
+      <AjrakLineChart
         xAxis={[{ data: weeks, valueFormatter: weekLabel }]}
         series={[{ label: "Active users", data: weeklyActive }]}
       />
-    </FabricChartCard>
+    </AjrakChartCard>
   ),
 };
 
 /** Several lines take the chart palette in order, with a legend. */
 export const MultipleSeries: Story = {
   render: () => (
-    <FabricChartCard title="MRR by plan" description="USD">
-      <FabricLineChart valueFormat={usd} xAxis={[{ data: months }]} series={plans} />
-    </FabricChartCard>
+    <AjrakChartCard title="MRR by plan" description="USD">
+      <AjrakLineChart valueFormat={usd} xAxis={[{ data: months }]} series={plans} />
+    </AjrakChartCard>
   ),
 };
 
-/** `FabricAreaChart` fills under the line with a light wash. */
+/** `AjrakAreaChart` fills under the line with a light wash. */
 export const Area: Story = {
   render: () => (
-    <FabricChartCard title="New customers" description="Per month">
-      <FabricAreaChart xAxis={[{ data: months }]} series={[{ label: "New customers", data: newCustomers }]} />
-    </FabricChartCard>
+    <AjrakChartCard title="New customers" description="Per month">
+      <AjrakAreaChart xAxis={[{ data: months }]} series={[{ label: "New customers", data: newCustomers }]} />
+    </AjrakChartCard>
   ),
 };
 
 /** `stacked` shows parts adding up to the total. */
 export const StackedArea: Story = {
   render: () => (
-    <FabricChartCard title="MRR by plan" description="Stacked, USD">
-      <FabricAreaChart stacked valueFormat={usd} xAxis={[{ data: months }]} series={plans} />
-    </FabricChartCard>
+    <AjrakChartCard title="MRR by plan" description="Stacked, USD">
+      <AjrakAreaChart stacked valueFormat={usd} xAxis={[{ data: months }]} series={plans} />
+    </AjrakChartCard>
   ),
 };
 
 /** `valueFormat` sets tooltips, the table and the axis, here as percentages. */
 export const Percentages: Story = {
   render: () => (
-    <FabricChartCard title="Monthly churn" description="Share of customers who cancelled">
-      <FabricLineChart
+    <AjrakChartCard title="Monthly churn" description="Share of customers who cancelled">
+      <AjrakLineChart
         showMarks
         valueFormat={{ style: "percent", maximumFractionDigits: 1 }}
         xAxis={[{ data: months }]}
         series={[{ label: "Churn", data: churnRate }]}
       />
-    </FabricChartCard>
+    </AjrakChartCard>
   ),
 };
 
 /** Value-axis ticks go compact ("20K") once the axis reaches 10,000. */
 export const CompactTicks: Story = {
   render: () => (
-    <FabricLineChart
+    <AjrakLineChart
       title="MRR, Growth plan"
       valueFormat={usd}
       xAxis={[{ data: months }]}

@@ -1,42 +1,42 @@
 ---
 title: Bundle size
-description: Where a Fabric app's size comes from, and how to keep the first download small.
+description: Where a Ajrak app's size comes from, and how to keep the first download small.
 nav: Foundations/Bundle Size
 ---
 
-A Fabric app is a React and MUI app, so most of its size is React, MUI and the MUI X libraries it uses. This page shows where the size comes from and how to keep the first download small.
+A Ajrak app is a React and MUI app, so most of its size is React, MUI and the MUI X libraries it uses. This page shows where the size comes from and how to keep the first download small.
 
-The starter (`npm create @fabric-kit/app@latest`) follows every step here, so you can copy its setup.
+The starter (`npm create @ajrak/app@latest`) follows every step here, so you can copy its setup.
 
 ## Where the size comes from
 
-Measured on the starter app with Fabric 0.3.0 and Vite 7, minified and gzipped:
+Measured on the starter app with Ajrak 0.3.0 and Vite 7, minified and gzipped:
 
 | Part | Gzipped | Loads |
 | --- | --- | --- |
 | React and React DOM | 46 KB | On every page |
-| MUI core, Emotion and Fabric's theme | 125 KB | On every page |
+| MUI core, Emotion and Ajrak's theme | 125 KB | On every page |
 | App shell and the app's own code | 29 KB | On every page |
-| Charts (`@mui/x-charts`, `@fabric-kit/charts`) | 96 KB | With the first page that has a chart |
-| Data grid (`@mui/x-data-grid`, `@fabric-kit/datagrid`) | 122 KB | With the first page that has a table |
-| Date pickers (`@mui/x-date-pickers`, `@fabric-kit/date-picker`) | 51 KB | With the first page that has a date input |
-| Form bindings (`react-hook-form`, `zod`, `@fabric-kit/forms`) | 43 KB | With the first page that has a form |
+| Charts (`@mui/x-charts`, `@ajrak/charts`) | 96 KB | With the first page that has a chart |
+| Data grid (`@mui/x-data-grid`, `@ajrak/datagrid`) | 122 KB | With the first page that has a table |
+| Date pickers (`@mui/x-date-pickers`, `@ajrak/date-picker`) | 51 KB | With the first page that has a date input |
+| Form bindings (`react-hook-form`, `zod`, `@ajrak/forms`) | 43 KB | With the first page that has a form |
 
 Every page loads the first three rows, about 200 KB. Each page then adds the libraries it uses. The starter's home page is a dashboard with a chart and a date-range picker, so a first visit to it loads about 360 KB. Without page splitting, the whole app downloads on the first visit: about 555 KB.
 
 ## 1. Import what you use
 
-Every Fabric package is published as ES modules and marked `"sideEffects": false`, so bundlers drop the exports you don't import. Importing from a package's root is fine:
+Every Ajrak package is published as ES modules and marked `"sideEffects": false`, so bundlers drop the exports you don't import. Importing from a package's root is fine:
 
 ```tsx
-import { FabricButton, FabricCard } from '@fabric-kit/components';
+import { AjrakButton, AjrakCard } from '@ajrak/components';
 ```
 
 **Icons are the exception.** Import each icon from its own path. The package root re-exports over 3,300 icons, which slows the dev server, although production builds drop the unused ones.
 
 ```tsx nocheck
-import Delete from '@fabric-kit/icons/Delete'; // do
-import { Delete } from '@fabric-kit/icons';    // avoid
+import Delete from '@ajrak/icons/Delete'; // do
+import { Delete } from '@ajrak/icons';    // avoid
 ```
 
 A misspelled icon path is a type error, so you find it before the build does.
@@ -47,7 +47,7 @@ Load each page only when it's opened. With Vite and any router, use `React.lazy`
 
 ```tsx
 import { lazy, Suspense } from 'react';
-import { FabricCircularProgress } from '@fabric-kit/components';
+import { AjrakCircularProgress } from '@ajrak/components';
 
 const DashboardPage = lazy(() =>
   import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage })),
@@ -56,7 +56,7 @@ const CustomersPage = lazy(() =>
   import('./pages/CustomersPage').then((m) => ({ default: m.CustomersPage })),
 );
 
-<Suspense fallback={<FabricCircularProgress aria-label="Loading page" />}>
+<Suspense fallback={<AjrakCircularProgress aria-label="Loading page" />}>
   {route === 'customers' ? <CustomersPage /> : <DashboardPage />}
 </Suspense>
 ```
@@ -73,7 +73,7 @@ Within a page, a chart in a closed tab or a grid in a dialog can load when it's 
 const UsageChart = lazy(() => import('./UsageChart'));
 
 {tab === 'usage' && (
-  <Suspense fallback={<FabricSkeleton variant="card" />}>
+  <Suspense fallback={<AjrakSkeleton variant="card" />}>
     <UsageChart data={usage} />
   </Suspense>
 )}

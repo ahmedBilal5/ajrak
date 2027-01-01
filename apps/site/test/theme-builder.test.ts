@@ -1,4 +1,4 @@
-import { createFabricTheme } from "@fabric-kit/theme";
+import { createAjrakTheme } from "@ajrak/theme";
 import type { Palette, ThemeOptions } from "@mui/material/styles";
 import { describe, expect, it } from "vitest";
 import {
@@ -12,7 +12,7 @@ import {
 
 /** Runs the printed code's object literal and returns the options it passes. */
 function optionsInCode(code: string): ThemeOptions {
-  const start = code.indexOf("createFabricTheme(") + "createFabricTheme(".length;
+  const start = code.indexOf("createAjrakTheme(") + "createAjrakTheme(".length;
   const end = code.lastIndexOf(");");
   return new Function(`return (${code.slice(start, end)});`)() as ThemeOptions;
 }
@@ -28,14 +28,14 @@ const CUSTOM: BuilderState = {
 
 const palettes = (options: ThemeOptions) =>
   (
-    createFabricTheme(options) as unknown as {
+    createAjrakTheme(options) as unknown as {
       colorSchemes: Record<"light" | "dark", { palette: Palette }>;
     }
   ).colorSchemes;
 
 describe("theme builder", () => {
   it.each([
-    ["Fabric's defaults", DEFAULTS],
+    ["Ajrak's defaults", DEFAULTS],
     ["a custom brand, font and radius", CUSTOM],
   ])("prints code that passes the same options as the preview (%s)", (_, state) => {
     const options = builderOptions(state);
@@ -49,13 +49,13 @@ describe("theme builder", () => {
     expect(schemes.dark.palette.primary.main).toBe("#8AB4F8");
     expect(schemes.light.palette.secondary.main).toBe("#0F766E");
     expect(schemes.dark.palette.secondary.main).toBe("#5EEAD4");
-    const typography = createFabricTheme(options).typography;
+    const typography = createAjrakTheme(options).typography;
     expect(typography.fontFamily).toContain("Georgia");
     expect(typography.h2.fontFamily).toContain("Georgia");
-    expect(createFabricTheme(options).shape.borderRadius).toBe(12);
+    expect(createAjrakTheme(options).shape.borderRadius).toBe(12);
   });
 
-  it("leaves out the font and radius when they're Fabric's own", () => {
+  it("leaves out the font and radius when they're Ajrak's own", () => {
     expect(DEFAULTS.radius).toBe(4);
     const options = builderOptions(DEFAULTS);
     expect(options.typography).toBeUndefined();
@@ -73,7 +73,7 @@ describe("theme builder", () => {
     const label = checks.find(
       (c) => c.key === "primary" && c.mode === "light" && c.kind === "label",
     );
-    // White on Fabric's blue #1D5FBF.
+    // White on Ajrak's blue #1D5FBF.
     expect(label?.ratio).toBeCloseTo(6.1, 1);
   });
 

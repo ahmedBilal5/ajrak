@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const SAME_TAB_EVENT = "fabric:local-storage";
+const SAME_TAB_EVENT = "ajrak:local-storage";
 
 export interface UseLocalStorageOptions<T> {
   /** Turns the value into a string. @default JSON.stringify */

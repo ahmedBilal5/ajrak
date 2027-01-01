@@ -1,5 +1,5 @@
 /**
- * `npm create @fabric-kit/app@latest [folder]`
+ * `npm create @ajrak/app@latest [folder]`
  *
  * Asks for a folder when none is given, copies the starter template into it, and
  * prints the next steps for the package manager the user ran it with.
@@ -11,11 +11,11 @@ import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { detectPackageManager, scaffold, toPackageName, validateName } from "./scaffold.js";
 
-const HELP = `Create a React app with Fabric.
+const HELP = `Create a React app with Ajrak.
 
 Usage:
-  npm create @fabric-kit/app@latest [folder]
-  pnpm create @fabric-kit/app [folder]
+  npm create @ajrak/app@latest [folder]
+  pnpm create @ajrak/app [folder]
 
 The folder must be new or empty. Its name becomes the package name.
 
@@ -43,7 +43,7 @@ async function main() {
   const unknown = args.find((a) => a.startsWith("-"));
   if (unknown) throw new Error(`Unknown option ${unknown}. Run with --help to see the options.`);
 
-  const folder = args[0] ?? (await ask("Where should the app go?", "my-fabric-app"));
+  const folder = args[0] ?? (await ask("Where should the app go?", "my-ajrak-app"));
   const targetDir = resolve(process.cwd(), folder);
   const name = toPackageName(basename(targetDir));
   const problem = validateName(name);
@@ -67,7 +67,7 @@ async function main() {
       `  ${pm} install`,
       `  ${run} dev`,
       "",
-      "Docs: https://ahmedbilal5.github.io/fabric/docs/",
+      "Docs: https://ahmedbilal5.github.io/ajrak/docs/",
       "",
     ].join("\n"),
   );

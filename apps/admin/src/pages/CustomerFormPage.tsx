@@ -1,17 +1,17 @@
-import { useToast } from "@fabric-kit/components";
-import { spacing } from "@fabric-kit/design-tokens";
+import { useToast } from "@ajrak/components";
+import { spacing } from "@ajrak/design-tokens";
 import {
-  FabricFormNumberField,
-  FabricFormPhoneField,
-  FabricFormRadioGroup,
-  FabricFormRow,
-  FabricFormSection,
-  FabricFormSelect,
-  FabricFormTextField,
+  AjrakFormNumberField,
+  AjrakFormPhoneField,
+  AjrakFormRadioGroup,
+  AjrakFormRow,
+  AjrakFormSection,
+  AjrakFormSelect,
+  AjrakFormTextField,
   zodResolver,
-} from "@fabric-kit/forms";
-import { FabricFormPage } from "@fabric-kit/patterns";
-import { radius } from "@fabric-kit/theme";
+} from "@ajrak/forms";
+import { AjrakFormPage } from "@ajrak/patterns";
+import { radius } from "@ajrak/theme";
 import Box from "@mui/material/Box";
 import { useRef } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -101,7 +101,7 @@ function CustomerForm({ customer }: { customer?: Customer }) {
   const detail = (id: string) => routePath({ name: "customer", id });
 
   return (
-    <FabricFormPage<CustomerFormInput, unknown, CustomerFormValues>
+    <AjrakFormPage<CustomerFormInput, unknown, CustomerFormValues>
       title={customer ? `Edit ${customer.name}` : "New customer"}
       description={
         customer
@@ -129,14 +129,14 @@ function CustomerForm({ customer }: { customer?: Customer }) {
       aside={<PriceSummary form={form} />}
     >
       <CustomerFields />
-    </FabricFormPage>
+    </AjrakFormPage>
   );
 }
 
 function LoadingForm({ id }: { id: string }) {
   const form = useForm<CustomerFormInput>({ defaultValues: emptyCustomerForm });
   return (
-    <FabricFormPage
+    <AjrakFormPage
       title="Edit customer"
       breadcrumbs={[
         { label: "Customers", href: href(routePath({ name: "customers" })) },
@@ -147,106 +147,106 @@ function LoadingForm({ id }: { id: string }) {
       loading
     >
       <CustomerFields />
-    </FabricFormPage>
+    </AjrakFormPage>
   );
 }
 
 function CustomerFields() {
   return (
     <>
-      <FabricFormSection
+      <AjrakFormSection
         title="Company"
         description="How the customer appears across the app and on invoices."
       >
-        <FabricFormTextField<CustomerFormInput>
+        <AjrakFormTextField<CustomerFormInput>
           name="name"
           label="Company name"
           autoComplete="organization"
         />
-        <FabricFormRow>
-          <FabricFormTextField<CustomerFormInput>
+        <AjrakFormRow>
+          <AjrakFormTextField<CustomerFormInput>
             name="website"
             label="Website"
             type="url"
             placeholder="https://"
             helperText="Optional"
           />
-          <FabricFormSelect<CustomerFormInput>
+          <AjrakFormSelect<CustomerFormInput>
             name="industry"
             label="Industry"
             options={options(INDUSTRIES)}
           />
-        </FabricFormRow>
-        <FabricFormRow>
-          <FabricFormSelect<CustomerFormInput>
+        </AjrakFormRow>
+        <AjrakFormRow>
+          <AjrakFormSelect<CustomerFormInput>
             name="region"
             label="Region"
             options={options(REGIONS)}
           />
-          <FabricFormSelect<CustomerFormInput>
+          <AjrakFormSelect<CustomerFormInput>
             name="owner"
             label="Account owner"
             options={OWNERS.map((o) => ({ value: o, label: o }))}
           />
-        </FabricFormRow>
-      </FabricFormSection>
+        </AjrakFormRow>
+      </AjrakFormSection>
 
-      <FabricFormSection
+      <AjrakFormSection
         title="Plan"
         description="What they pay for. Changes apply from the next invoice."
       >
-        <FabricFormRadioGroup<CustomerFormInput> name="plan" label="Plan" options={PLAN_OPTIONS} />
-        <FabricFormRow>
-          <FabricFormNumberField<CustomerFormInput>
+        <AjrakFormRadioGroup<CustomerFormInput> name="plan" label="Plan" options={PLAN_OPTIONS} />
+        <AjrakFormRow>
+          <AjrakFormNumberField<CustomerFormInput>
             name="seats"
             label="Seats"
             min={1}
             max={1000}
             maximumFractionDigits={0}
           />
-          <FabricFormSelect<CustomerFormInput>
+          <AjrakFormSelect<CustomerFormInput>
             name="status"
             label="Status"
             options={options(STATUSES)}
           />
-        </FabricFormRow>
-      </FabricFormSection>
+        </AjrakFormRow>
+      </AjrakFormSection>
 
-      <FabricFormSection
+      <AjrakFormSection
         title="Primary contact"
         description="We send invoices and renewal reminders to this person."
       >
-        <FabricFormTextField<CustomerFormInput>
+        <AjrakFormTextField<CustomerFormInput>
           name="contact.name"
           label="Contact name"
           autoComplete="name"
         />
-        <FabricFormRow>
-          <FabricFormTextField<CustomerFormInput>
+        <AjrakFormRow>
+          <AjrakFormTextField<CustomerFormInput>
             name="contact.email"
             label="Email"
             type="email"
             autoComplete="email"
           />
-          <FabricFormPhoneField<CustomerFormInput>
+          <AjrakFormPhoneField<CustomerFormInput>
             name="contact.phone"
             label="Phone"
             defaultCountry="US"
             preferredCountries={["US", "GB", "AU"]}
             helperText="Optional"
           />
-        </FabricFormRow>
-      </FabricFormSection>
+        </AjrakFormRow>
+      </AjrakFormSection>
 
-      <FabricFormSection title="Notes" description="Only your team sees these.">
-        <FabricFormTextField<CustomerFormInput>
+      <AjrakFormSection title="Notes" description="Only your team sees these.">
+        <AjrakFormTextField<CustomerFormInput>
           name="notes"
           label="Notes"
           multiline
           minRows={3}
           helperText="Optional. Renewal plans, who to call, anything worth knowing."
         />
-      </FabricFormSection>
+      </AjrakFormSection>
     </>
   );
 }

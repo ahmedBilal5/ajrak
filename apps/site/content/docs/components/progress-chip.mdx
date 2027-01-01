@@ -1,16 +1,16 @@
 ---
 title: Progress chip
 description: A small status chip for saving and syncing: idle, saving, saved or failed.
-nav: Components/FabricProgressChip/Overview
-replaces: [components-fabricprogresschip--overview]
+nav: Components/AjrakProgressChip/Overview
+replaces: [components-ajrakprogresschip--overview]
 ---
 
-import * as ProgressChipStories from "../../../../../packages/components/src/FabricProgressChip/FabricProgressChip.stories";
+import * as ProgressChipStories from "../../../../../packages/components/src/AjrakProgressChip/AjrakProgressChip.stories";
 
-`FabricProgressChip` shows whether something is saving or syncing: "Saving…", "Saved", "Sync failed". It's MUI's `Chip` with a `status` that sets its colors, icon and a short fill animation. For a status that isn't about saving, use [FabricStatus](?path=/docs/components-fabricstatus--overview) or [FabricChip](?path=/docs/components-fabricchip--overview).
+`AjrakProgressChip` shows whether something is saving or syncing: "Saving…", "Saved", "Sync failed". It's MUI's `Chip` with a `status` that sets its colors, icon and a short fill animation. For a status that isn't about saving, use [AjrakStatus](?path=/docs/components-ajrakstatus--overview) or [AjrakChip](?path=/docs/components-ajrakchip--overview).
 
 ```tsx snippet
-<FabricProgressChip status={saving ? "loading" : "success"} label={saving ? "Saving…" : "Saved"} />
+<AjrakProgressChip status={saving ? "loading" : "success"} label={saving ? "Saving…" : "Saved"} />
 ```
 
 <Example of={ProgressChipStories.AllStates} />
@@ -38,6 +38,6 @@ import * as ProgressChipStories from "../../../../../packages/components/src/Fab
 
 ## API
 
-Built on MUI [`Chip`](https://mui.com/material-ui/api/chip/); every MUI prop works except `label`, `icon` and `color`, which `FabricProgressChip` sets.
+Built on MUI [`Chip`](https://mui.com/material-ui/api/chip/); every MUI prop works except `label`, `icon` and `color`, which `AjrakProgressChip` sets.
 
-<PropsTable of="FabricProgressChip" />
+<PropsTable of="AjrakProgressChip" />

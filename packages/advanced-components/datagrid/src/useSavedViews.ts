@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 /** A named set of grid settings: filters, sorting, visible columns and so on. */
-export interface FabricSavedView<T> {
+export interface AjrakSavedView<T> {
   /** Stable, unique id. */
   id: string;
   /** Name shown in the views menu. */
@@ -14,28 +14,28 @@ export interface FabricSavedView<T> {
 
 export interface UseSavedViewsOptions<T> {
   /** Views that ship with the app, such as "All invoices" and "Overdue". At least one. */
-  defaultViews: FabricSavedView<T>[];
+  defaultViews: AjrakSavedView<T>[];
   /** Remember the user's views and the active view in `localStorage` under this key. */
   storageKey?: string;
   /** The user's views to start with, e.g. loaded from your server. Ignored when storage has some. */
-  initialViews?: FabricSavedView<T>[];
+  initialViews?: AjrakSavedView<T>[];
   /** The view to open first. Defaults to the stored one, then the first default view. */
   initialViewId?: string;
   /** Called with the user's views after every change, to save them on your server. */
-  onViewsChange?: (views: FabricSavedView<T>[]) => void;
+  onViewsChange?: (views: AjrakSavedView<T>[]) => void;
 }
 
 export interface SavedViews<T> {
   /** Default views first, then the user's, in creation order. */
-  views: FabricSavedView<T>[];
+  views: AjrakSavedView<T>[];
   /** The view in use. */
-  activeView: FabricSavedView<T>;
+  activeView: AjrakSavedView<T>;
   /** Switches views. Apply `activeView.state` to the grid afterwards. */
   select: (id: string) => void;
   /** Saves `state` into a user view (the active one by default). Built-in views are left alone. */
   update: (state: T, id?: string) => void;
   /** Creates a user view, makes it active and returns it. */
-  create: (name: string, state: T) => FabricSavedView<T>;
+  create: (name: string, state: T) => AjrakSavedView<T>;
   /** Renames a user view. */
   rename: (id: string, name: string) => void;
   /** Deletes a user view. If it was active, the first default view becomes active. */
@@ -45,7 +45,7 @@ export interface SavedViews<T> {
 }
 
 interface Stored<T> {
-  views: FabricSavedView<T>[];
+  views: AjrakSavedView<T>[];
   activeId?: string;
 }
 
@@ -78,7 +78,7 @@ const newId = () => `view-${Date.now().toString(36)}-${(counter++).toString(36)}
 
 /**
  * State for saved grid views: built-in views plus the ones the user saves, renames
- * and deletes. Pair it with `FabricSavedViews` for the menu, and with the grid's
+ * and deletes. Pair it with `AjrakSavedViews` for the menu, and with the grid's
  * `exportState()` / `restoreState()` to read and apply settings.
  *
  * Views live in memory, in `localStorage` (`storageKey`), or on your server
@@ -146,7 +146,7 @@ export function useSavedViews<T>({
   );
 
   const create = useCallback((name: string, state: T) => {
-    const view: FabricSavedView<T> = { id: newId(), name: name.trim(), state };
+    const view: AjrakSavedView<T> = { id: newId(), name: name.trim(), state };
     setStored((s) => ({ views: [...s.views, view], activeId: view.id }));
     return view;
   }, []);

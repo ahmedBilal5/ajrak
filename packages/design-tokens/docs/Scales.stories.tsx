@@ -13,7 +13,7 @@ import {
   shadows,
   spacing,
   zIndex,
-} from "@fabric-kit/design-tokens";
+} from "@ajrak/design-tokens";
 import type React from "react";
 
 const heading: React.CSSProperties = {
@@ -601,7 +601,7 @@ const ScalesPage = () => (
       }}
     >
       Spacing, radii, shadows, sizing, layout, animation, and opacity tokens. Import from{" "}
-      <code style={{ fontSize: 12 }}>@fabric-kit/design-tokens</code>.
+      <code style={{ fontSize: 12 }}>@ajrak/design-tokens</code>.
     </p>
 
     <SpacingSection />

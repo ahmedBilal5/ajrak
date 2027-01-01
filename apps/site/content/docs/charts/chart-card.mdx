@@ -7,17 +7,17 @@ replaces: [charts-chart-card--overview]
 
 import * as Stories from "../../../../../packages/advanced-components/charts/docs/ChartCard.stories";
 
-`FabricChartCard` frames one chart: a title, an optional description and action, and a Chart/Table switch so anyone can read the exact values. Use it for every chart on a dashboard. For a single number, use a [stat card](?path=/docs/charts-stat-card--overview).
+`AjrakChartCard` frames one chart: a title, an optional description and action, and a Chart/Table switch so anyone can read the exact values. Use it for every chart on a dashboard. For a single number, use a [stat card](?path=/docs/charts-stat-card--overview).
 
 <Example of={Stories.Default} />
 
 ```tsx snippet
-<FabricChartCard title="Monthly recurring revenue" description="USD, 2026">
-  <FabricLineChart xAxis={[{ data: months }]} series={[{ label: "MRR", data: mrr }]} area />
-</FabricChartCard>
+<AjrakChartCard title="Monthly recurring revenue" description="USD, 2026">
+  <AjrakLineChart xAxis={[{ data: months }]} series={[{ label: "MRR", data: mrr }]} area />
+</AjrakChartCard>
 ```
 
-A Fabric chart inside the card takes the card's title as its accessible name and follows its switch, so don't repeat the title on the chart.
+A Ajrak chart inside the card takes the card's title as its accessible name and follows its switch, so don't repeat the title on the chart.
 
 ## Action and footer
 
@@ -45,6 +45,6 @@ Pass `loading` to the chart. On the first load it shows "Loading data…"; when 
 
 ## API
 
-MUI X has no chart card. It's a `section` with a heading, and a [FabricToggleButtonGroup](?path=/docs/components-fabrictogglebuttongroup--overview) for the switch.
+MUI X has no chart card. It's a `section` with a heading, and a [AjrakToggleButtonGroup](?path=/docs/components-ajraktogglebuttongroup--overview) for the switch.
 
-<PropsTable of="FabricChartCard" />
+<PropsTable of="AjrakChartCard" />

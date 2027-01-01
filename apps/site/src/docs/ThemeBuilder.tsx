@@ -1,7 +1,7 @@
 /**
  * The theme builder on the Theming page. The reader picks brand colors for light and dark
  * mode, a font and a corner radius; a story of real components previews the theme in both modes, the contrast
- * of each color is computed from the built theme, and the `createFabricTheme` call to copy is
+ * of each color is computed from the built theme, and the `createAjrakTheme` call to copy is
  * printed from the same options the preview uses.
  */
 import type { ThemeOptions } from "@mui/material/styles";
@@ -89,13 +89,13 @@ function Preview({ id, name, mode, options }: PreviewProps) {
   useEffect(() => {
     const send = () =>
       frame.current?.contentWindow?.postMessage(
-        { type: "fabric-example:theme", options: latest.current } satisfies ThemeMessage,
+        { type: "ajrak-example:theme", options: latest.current } satisfies ThemeMessage,
         window.location.origin,
       );
     const onMessage = (event: MessageEvent) => {
       if (event.source !== frame.current?.contentWindow || !isFrameMessage(event.data)) return;
       setHeight(Math.max(event.data.height, 48));
-      if (event.data.type === "fabric-example:ready") {
+      if (event.data.type === "ajrak-example:ready") {
         setReady(true);
         send();
       }
@@ -107,7 +107,7 @@ function Preview({ id, name, mode, options }: PreviewProps) {
   useEffect(() => {
     if (ready)
       frame.current?.contentWindow?.postMessage(
-        { type: "fabric-example:theme", options } satisfies ThemeMessage,
+        { type: "ajrak-example:theme", options } satisfies ThemeMessage,
         window.location.origin,
       );
   }, [ready, options]);
@@ -205,7 +205,7 @@ export function ThemeBuilder({ id, name }: ThemeBuilderProps) {
           </div>
         </div>
         <button type="button" className="theme-builder__reset" onClick={() => setState(DEFAULTS)}>
-          Reset to Fabric's theme
+          Reset to Ajrak's theme
         </button>
       </div>
 

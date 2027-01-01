@@ -1,18 +1,18 @@
 ---
 title: Avatar
 description: A person or entity as a picture or initials, with a color derived from the name.
-nav: Components/FabricAvatar/Overview
-replaces: [components-fabricavatar--overview]
+nav: Components/AjrakAvatar/Overview
+replaces: [components-ajrakavatar--overview]
 ---
 
-import * as AvatarStories from "../../../../../packages/components/src/FabricAvatar/FabricAvatar.stories";
+import * as AvatarStories from "../../../../../packages/components/src/AjrakAvatar/AjrakAvatar.stories";
 
-`FabricAvatar` shows a person or a company as a picture, or as initials when there's no picture. It's MUI's `Avatar` with `name`, which sets the initials, a background color and the `alt` text, and `size` presets. For several people in a row, use [FabricAvatarGroup](?path=/docs/components-fabricavatargroup--overview).
+`AjrakAvatar` shows a person or a company as a picture, or as initials when there's no picture. It's MUI's `Avatar` with `name`, which sets the initials, a background color and the `alt` text, and `size` presets. For several people in a row, use [AjrakAvatarGroup](?path=/docs/components-ajrakavatargroup--overview).
 
 ```tsx
-import { FabricAvatar } from "@fabric-kit/components";
+import { AjrakAvatar } from "@ajrak/components";
 
-<FabricAvatar name="Jane Doe" size="md" />
+<AjrakAvatar name="Jane Doe" size="md" />
 ```
 
 <Example of={AvatarStories.FromName} />
@@ -81,4 +81,4 @@ A prop you set wins over what `name` gives:
 
 Built on MUI [`Avatar`](https://mui.com/material-ui/api/avatar/); every MUI prop works.
 
-<PropsTable of="FabricAvatar" />
+<PropsTable of="AjrakAvatar" />

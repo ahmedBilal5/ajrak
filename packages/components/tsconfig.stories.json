@@ -6,9 +6,9 @@
     "declarationMap": false,
     "rootDir": "src",
     "paths": {
-      "@fabric-kit/design-tokens": ["../design-tokens/src/index.ts"],
-      "@fabric-kit/theme": ["../theme/src/index.ts"],
-      "@fabric-kit/primitives": ["../primitives/src/index.ts"]
+      "@ajrak/design-tokens": ["../design-tokens/src/index.ts"],
+      "@ajrak/theme": ["../theme/src/index.ts"],
+      "@ajrak/primitives": ["../primitives/src/index.ts"]
     }
   },
   "include": ["src/**/*.stories.tsx"],

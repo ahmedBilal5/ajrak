@@ -1,16 +1,16 @@
 ---
 title: Menu button
 description: A button that opens a menu of actions, such as the ⋮ More actions button.
-nav: Components/FabricMenuButton/Overview
-replaces: [components-fabricmenubutton--overview]
+nav: Components/AjrakMenuButton/Overview
+replaces: [components-ajrakmenubutton--overview]
 ---
 
-import * as MenuButtonStories from "../../../../../packages/components/src/FabricMenuButton/FabricMenuButton.stories";
+import * as MenuButtonStories from "../../../../../packages/components/src/AjrakMenuButton/AjrakMenuButton.stories";
 
-`FabricMenuButton` is an icon button that opens a [FabricMenu](?path=/docs/components-fabricmenu--overview), such as the ⋮ "More actions" button on a row or card. It keeps track of whether the menu is open. For a button with a text label and a menu, use [FabricButton](?path=/docs/components-fabricbutton--overview)'s `menu`.
+`AjrakMenuButton` is an icon button that opens a [AjrakMenu](?path=/docs/components-ajrakmenu--overview), such as the ⋮ "More actions" button on a row or card. It keeps track of whether the menu is open. For a button with a text label and a menu, use [AjrakButton](?path=/docs/components-ajrakbutton--overview)'s `menu`.
 
 ```tsx snippet
-<FabricMenuButton
+<AjrakMenuButton
   tooltip="More actions"
   items={[
     { label: "Edit", onClick: edit },
@@ -23,7 +23,7 @@ import * as MenuButtonStories from "../../../../../packages/components/src/Fabri
 
 ## Items
 
-`items` takes the menu's items, as in [FabricMenu](?path=/docs/components-fabricmenu--overview): `label`, `icon`, `onClick`, `disabled`, `selected` and `divideAfter`, which draws a line after the item. Choosing an item closes the menu.
+`items` takes the menu's items, as in [AjrakMenu](?path=/docs/components-ajrakmenu--overview): `label`, `icon`, `onClick`, `disabled`, `selected` and `divideAfter`, which draws a line after the item. Choosing an item closes the menu.
 
 <Example of={MenuButtonStories.WithDividers} />
 
@@ -54,10 +54,10 @@ Pass `open` and `onClose` to open and close the menu from your own state, for ex
 
 - The button has `aria-haspopup`, and while the menu is open, `aria-expanded` and `aria-controls` pointing to it.
 - Name the button with `tooltip` or an `aria-label` that says what it acts on, such as "Actions for Northwind".
-- The menu works as described in [FabricMenu](?path=/docs/components-fabricmenu--overview), and focus returns to the button when it closes.
+- The menu works as described in [AjrakMenu](?path=/docs/components-ajrakmenu--overview), and focus returns to the button when it closes.
 
 ## API
 
-MUI has no menu button. `FabricMenuButton` is an MUI `IconButton` (or your `trigger`) and a `FabricMenu`; it takes `FabricMenu`'s props.
+MUI has no menu button. `AjrakMenuButton` is an MUI `IconButton` (or your `trigger`) and a `AjrakMenu`; it takes `AjrakMenu`'s props.
 
-<PropsTable of="FabricMenuButton" />
+<PropsTable of="AjrakMenuButton" />

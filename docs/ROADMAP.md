@@ -1,8 +1,8 @@
-# Fabric roadmap
+# Ajrak roadmap
 
 Phases 0 to 6 built the components, page patterns, example admin app and docs site. Phases 7 to 10 lead to a 1.0 release: fix what is wrong today, settle the public API, bring the docs in line with the code, and keep up with new MUI versions.
 
-Phases run in order. Items inside a phase can be built in parallel unless the phase says otherwise. Every item is a GitHub issue labelled by phase and size, and the pinned [Roadmap issue (#42)](https://github.com/ahmedBilal5/fabric/issues/42) links them all.
+Phases run in order. Items inside a phase can be built in parallel unless the phase says otherwise. Every item is a GitHub issue labelled by phase and size, and the pinned [Roadmap issue (#42)](https://github.com/ahmedBilal5/ajrak/issues/42) links them all.
 
 This file is the source of truth for scope. Issue state is the source of truth for progress.
 
@@ -18,10 +18,10 @@ This file is the source of truth for scope. Issue state is the source of truth f
 | 5     | Docs site: MDX pages, live examples, generated props tables, search                                                                                                                                          | #52–#55   |
 | 6     | Docs moved from Storybook to the site; Storybook kept as the workshop                                                                                                                                        | #56–#58   |
 | 7     | Fixes: docs corrections, a CI check that compiles the docs code samples, dialog heading, landing screens, settings                                                                                           | #77–#82   |
-| 8     | Public API settled: no MUI re-exports or MUI components under Fabric names, the `Fabric` prefix everywhere, labels as written, API lists in CI, one shared version (0.3.0)                                   | #83–#88   |
+| 8     | Public API settled: no MUI re-exports or MUI components under Ajrak names, the `Ajrak` prefix everywhere, labels as written, API lists in CI, one shared version (0.3.0)                                     | #83–#88   |
 | 9     | Docs: writing rules, site-wide mode and brand, an editing pass over every page, design tokens, icon gallery, responsive demo, theme builder (colors, font, corner radius), Known limitations, version policy | #89–#99   |
 | 10    | MUI compatibility: a weekly build against the next MUI major, an MUI class-name check in CI, screenshot tests of one story per component, an upgrade checklist                                               | #100–#102 |
-| 11    | Neutral default theme with Clay, Ocean and Forest as sample brands; the site follows the brand; a link to the story behind Fabric                                                                            | #154–#156 |
+| 11    | Neutral default theme with Clay, Ocean and Forest as sample brands; the site follows the brand; a link to the story behind Ajrak                                                                             | #154–#156 |
 
 ## 1.0
 
@@ -33,7 +33,7 @@ This file is the source of truth for scope. Issue state is the source of truth f
 - Phase 11 is done: the neutral default theme, a breaking visual change, has shipped.
 - The API lists (#83) have had a final review.
 
-Not required, but worth having first: an app outside this repository built with Fabric. It will find problems the example apps don't.
+Not required, but worth having first: an app outside this repository built with Ajrak. It will find problems the example apps don't.
 
 All packages release as 1.0.0 together (#87). Progress is tracked in #103.
 
@@ -50,7 +50,7 @@ Worth building but not ordered yet. Pick them up when the phases above are done,
 | #38   | Theme extras           | Density setting (compact or comfortable); high-contrast theme. The theme builder moved to Phase 9 (#96).                                                                                                                          |
 | #39   | i18n and accessibility | Translations for built-in strings; right-to-left layout; skip link, live-region announcer, visually hidden text, focus helpers                                                                                                    |
 | #40   | Design handoff         | Tokens exported as CSS variables and JSON; a Figma kit                                                                                                                                                                            |
-| #41   | Quality                | Screenshots of every story, not one per component (see #102); a bundle-size budget; a guide to adopting Fabric in an existing MUI app                                                                                             |
+| #41   | Quality                | Screenshots of every story, not one per component (see #102); a bundle-size budget; a guide to adopting Ajrak in an existing MUI app                                                                                              |
 | #49   | Landing page refresh   | Lazy-loaded screens and split chunks; demos rebuilt from the page patterns, charts and wizard; every package in the table; a docs finder generated from the docs pages; the starter command in the hero                           |
 | #50   | Site-wide              | Links between the site, docs and example app; social preview and Open Graph tags; a 404 page; a what's-new strip                                                                                                                  |
 
@@ -58,7 +58,7 @@ Worth building but not ordered yet. Pick them up when the phases above are done,
 
 An item is done when it ships with all of these:
 
-- Colours, spacing and type from the theme only, so Fabric, Ocean and Forest all apply in light and dark mode
+- Colours, spacing and type from the theme only, so Ajrak, Ocean and Forest all apply in light and dark mode
 - Keyboard and screen-reader support, checked with the Storybook accessibility panel
 - Storybook stories for every variant and a docs page with usage guidance
 - Every statement in the docs matches the code, and the code samples compile
@@ -67,11 +67,11 @@ An item is done when it ships with all of these:
 
 ## Decisions
 
-- **Tracking:** every item is a GitHub issue, labelled by phase and size. The pinned [Roadmap issue](https://github.com/ahmedBilal5/fabric/issues/42) links them all.
-- **Page patterns** go in `@fabric-kit/patterns`, not `@fabric-kit/layout`.
-- **Hooks and formatting helpers** ship as one package, `@fabric-kit/hooks`.
+- **Tracking:** every item is a GitHub issue, labelled by phase and size. The pinned [Roadmap issue](https://github.com/ahmedBilal5/ajrak/issues/42) links them all.
+- **Page patterns** go in `@ajrak/patterns`, not `@ajrak/layout`.
+- **Hooks and formatting helpers** ship as one package, `@ajrak/hooks`.
 - **Docs site:** the docs are built into `apps/site` (MDX, prerendered) rather than a docs framework, so they share the site's design and full control of MUI theming. Storybook stays as the workshop, and its stories are the docs examples.
-- **Exports:** a Fabric package exports only what Fabric defines. Apps import MUI names from MUI (#84, #85).
+- **Exports:** a Ajrak package exports only what Ajrak defines. Apps import MUI names from MUI (#84, #85).
 - **Text case:** components show labels as they are given. None applies CSS capitalisation (#86).
 - **Versions:** all published packages share one version number, from 0.3.0 (#87).
-- **Rich text editor:** still open. Quill was removed when the version-history kit was made generic: it was hard-wired to preview Quill content, so it now takes a preview function and works with any content format. Fabric no longer depends on any editor, so the choice (Tiptap, Lexical or another) is free. Ask the maintainer before picking one.
+- **Rich text editor:** still open. Quill was removed when the version-history kit was made generic: it was hard-wired to preview Quill content, so it now takes a preview function and works with any content format. Ajrak no longer depends on any editor, so the choice (Tiptap, Lexical or another) is free. Ask the maintainer before picking one.

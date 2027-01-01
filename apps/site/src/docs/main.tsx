@@ -16,7 +16,7 @@ const bySlug = Object.fromEntries(
 const slug = slugFromPath(window.location.pathname, import.meta.env.BASE_URL);
 // The prerender writes the <title>; the dev server's shell has none.
 if (!document.title)
-  document.title = pages[slug] ? `${pages[slug].title} · Fabric docs` : "Documentation · Fabric";
+  document.title = pages[slug] ? `${pages[slug].title} · Ajrak docs` : "Documentation · Ajrak";
 
 async function start() {
   const page = bySlug[slug] ? await bySlug[slug]() : undefined;

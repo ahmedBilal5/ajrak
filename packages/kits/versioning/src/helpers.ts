@@ -1,11 +1,11 @@
-import type { FabricVersion, FabricVersionGroup } from "./types";
+import type { AjrakVersion, AjrakVersionGroup } from "./types";
 
 /**
  * Groups versions for the timeline: consecutive drafts collapse into one group,
  * and each published version stands alone. Order is preserved.
  */
-export function groupVersions(versions: readonly FabricVersion[]): FabricVersionGroup[] {
-  const groups: FabricVersionGroup[] = [];
+export function groupVersions(versions: readonly AjrakVersion[]): AjrakVersionGroup[] {
+  const groups: AjrakVersionGroup[] = [];
   for (const version of versions) {
     const last = groups[groups.length - 1];
     if (version.status === "draft" && last?.status === "draft") {

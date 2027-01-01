@@ -1,214 +1,214 @@
 export type {
-  FabricAccordionLeafProps,
-  FabricAccordionLevel,
-  FabricAccordionProps,
-  FabricAccordionVariant,
-} from "./FabricAccordion";
-export { FabricAccordion, FabricAccordionLeaf } from "./FabricAccordion";
+  AjrakAccordionLeafProps,
+  AjrakAccordionLevel,
+  AjrakAccordionProps,
+  AjrakAccordionVariant,
+} from "./AjrakAccordion";
+export { AjrakAccordion, AjrakAccordionLeaf } from "./AjrakAccordion";
 export type {
-  FabricActionBarHeading,
-  FabricActionBarProps,
-} from "./FabricActionBar";
-export { FabricActionBar } from "./FabricActionBar";
+  AjrakActionBarHeading,
+  AjrakActionBarProps,
+} from "./AjrakActionBar";
+export { AjrakActionBar } from "./AjrakActionBar";
 export type {
-  FabricActivityActor,
-  FabricActivityFeedProps,
-  FabricActivityItem,
-} from "./FabricActivityFeed";
-export { FabricActivityFeed } from "./FabricActivityFeed";
+  AjrakActivityActor,
+  AjrakActivityFeedProps,
+  AjrakActivityItem,
+} from "./AjrakActivityFeed";
+export { AjrakActivityFeed } from "./AjrakActivityFeed";
 export type {
-  FabricAlertProps,
-  FabricAlertSubVariant,
-  FabricAlertVariant,
-  FabricInformationBarProps,
-  FabricInformationBarVariant,
-} from "./FabricAlert";
-export { FabricAlert, FabricInformationBar } from "./FabricAlert";
-export type { FabricAutocompleteProps } from "./FabricAutocomplete";
-export { FabricAutocomplete } from "./FabricAutocomplete";
+  AjrakAlertProps,
+  AjrakAlertSubVariant,
+  AjrakAlertVariant,
+  AjrakInformationBarProps,
+  AjrakInformationBarVariant,
+} from "./AjrakAlert";
+export { AjrakAlert, AjrakInformationBar } from "./AjrakAlert";
+export type { AjrakAutocompleteProps } from "./AjrakAutocomplete";
+export { AjrakAutocomplete } from "./AjrakAutocomplete";
 export type {
-  FabricAvatarAppearance,
-  FabricAvatarProps,
-  FabricAvatarSize,
-} from "./FabricAvatar";
-export { FabricAvatar } from "./FabricAvatar";
+  AjrakAvatarAppearance,
+  AjrakAvatarProps,
+  AjrakAvatarSize,
+} from "./AjrakAvatar";
+export { AjrakAvatar } from "./AjrakAvatar";
 export type {
-  FabricAvatarGroupProps,
-  FabricAvatarItem,
-} from "./FabricAvatarGroup";
-export { FabricAvatarGroup } from "./FabricAvatarGroup";
-export type { FabricBadgeProps } from "./FabricBadge";
-export { FabricBadge } from "./FabricBadge";
+  AjrakAvatarGroupProps,
+  AjrakAvatarItem,
+} from "./AjrakAvatarGroup";
+export { AjrakAvatarGroup } from "./AjrakAvatarGroup";
+export type { AjrakBadgeProps } from "./AjrakBadge";
+export { AjrakBadge } from "./AjrakBadge";
 export type {
-  FabricBreadcrumbItem,
-  FabricBreadcrumbsProps,
-} from "./FabricBreadcrumbs";
-export { FabricBreadcrumbs } from "./FabricBreadcrumbs";
-export type { FabricButtonMenuItem, FabricButtonProps } from "./FabricButton";
-// Fabric component layer: MUI components with Fabric defaults and extra features
-export { FabricButton } from "./FabricButton";
-export type { FabricCardProps, FabricCardTint } from "./FabricCard";
-export { FabricCard } from "./FabricCard";
-export type { FabricCardHeaderProps } from "./FabricCard/FabricCardHeader";
-export { FabricCardHeader } from "./FabricCard/FabricCardHeader";
-export type { FabricCardRow, FabricCardRowsProps } from "./FabricCard/FabricCardRows";
-export { FabricCardRows } from "./FabricCard/FabricCardRows";
-export type { FabricCheckboxProps } from "./FabricCheckbox";
-export { FabricCheckbox } from "./FabricCheckbox";
-export type { FabricCheckboxGroupProps } from "./FabricCheckboxGroup";
-export { FabricCheckboxGroup } from "./FabricCheckboxGroup";
-export type { FabricChipProps } from "./FabricChip";
-export { FabricChip } from "./FabricChip";
-export type { FabricCircularProgressProps } from "./FabricCircularProgress";
-export { FabricCircularProgress } from "./FabricCircularProgress";
+  AjrakBreadcrumbItem,
+  AjrakBreadcrumbsProps,
+} from "./AjrakBreadcrumbs";
+export { AjrakBreadcrumbs } from "./AjrakBreadcrumbs";
+export type { AjrakButtonMenuItem, AjrakButtonProps } from "./AjrakButton";
+// Ajrak component layer: MUI components with Ajrak defaults and extra features
+export { AjrakButton } from "./AjrakButton";
+export type { AjrakCardProps, AjrakCardTint } from "./AjrakCard";
+export { AjrakCard } from "./AjrakCard";
+export type { AjrakCardHeaderProps } from "./AjrakCard/AjrakCardHeader";
+export { AjrakCardHeader } from "./AjrakCard/AjrakCardHeader";
+export type { AjrakCardRow, AjrakCardRowsProps } from "./AjrakCard/AjrakCardRows";
+export { AjrakCardRows } from "./AjrakCard/AjrakCardRows";
+export type { AjrakCheckboxProps } from "./AjrakCheckbox";
+export { AjrakCheckbox } from "./AjrakCheckbox";
+export type { AjrakCheckboxGroupProps } from "./AjrakCheckboxGroup";
+export { AjrakCheckboxGroup } from "./AjrakCheckboxGroup";
+export type { AjrakChipProps } from "./AjrakChip";
+export { AjrakChip } from "./AjrakChip";
+export type { AjrakCircularProgressProps } from "./AjrakCircularProgress";
+export { AjrakCircularProgress } from "./AjrakCircularProgress";
 export type {
-  FabricComment,
-  FabricCommentAuthor,
-  FabricCommentComposerProps,
-  FabricCommentsProps,
-  FabricMentionUser,
+  AjrakComment,
+  AjrakCommentAuthor,
+  AjrakCommentComposerProps,
+  AjrakCommentsProps,
+  AjrakMentionUser,
   MentionSegment,
-} from "./FabricComments";
+} from "./AjrakComments";
 export {
+  AjrakCommentComposer,
+  AjrakComments,
   displayToMentions,
-  FabricCommentComposer,
-  FabricComments,
   getMentionedIds,
   mentionsToDisplay,
   parseMentions,
-} from "./FabricComments";
+} from "./AjrakComments";
 export type {
-  FabricConfirmFn,
-  FabricConfirmOptions,
-  FabricConfirmProviderProps,
-} from "./FabricConfirm";
-export { FabricConfirmProvider, useConfirm, useMaybeConfirm } from "./FabricConfirm";
-export type { FabricDialogAction, FabricDialogProps } from "./FabricDialog/FabricDialog";
-export { FabricDialog } from "./FabricDialog/FabricDialog";
-export type { FabricDrawerProps } from "./FabricDrawer";
-export { FabricDrawer } from "./FabricDrawer";
+  AjrakConfirmFn,
+  AjrakConfirmOptions,
+  AjrakConfirmProviderProps,
+} from "./AjrakConfirm";
+export { AjrakConfirmProvider, useConfirm, useMaybeConfirm } from "./AjrakConfirm";
+export type { AjrakDialogAction, AjrakDialogProps } from "./AjrakDialog/AjrakDialog";
+export { AjrakDialog } from "./AjrakDialog/AjrakDialog";
+export type { AjrakDrawerProps } from "./AjrakDrawer";
+export { AjrakDrawer } from "./AjrakDrawer";
 export type {
-  FabricEmptyStateProps,
-  FabricEmptyStateSize,
-  FabricEmptyStateVariant,
-} from "./FabricEmptyState";
-export { FabricEmptyState } from "./FabricEmptyState";
-// Icons are available via '@fabric-kit/icons'
+  AjrakEmptyStateProps,
+  AjrakEmptyStateSize,
+  AjrakEmptyStateVariant,
+} from "./AjrakEmptyState";
+export { AjrakEmptyState } from "./AjrakEmptyState";
+// Icons are available via '@ajrak/icons'
 export type {
-  FabricFileRules,
-  FabricFileUploadProps,
-  FabricRejectedFile,
-  FabricUploadContext,
-  FabricUploadFile,
-  FabricUploadStatus,
+  AjrakFileRules,
+  AjrakFileUploadProps,
+  AjrakRejectedFile,
+  AjrakUploadContext,
+  AjrakUploadFile,
+  AjrakUploadStatus,
   UseFileUploadOptions,
   UseFileUploadResult,
-} from "./FabricFileUpload";
+} from "./AjrakFileUpload";
 export {
+  AjrakFileUpload,
   describeAccept,
-  FabricFileUpload,
   matchesAccept,
   useFileUpload,
   validateFiles,
-} from "./FabricFileUpload";
+} from "./AjrakFileUpload";
 export type {
-  FabricIconButtonColor,
-  FabricIconButtonProps,
-  FabricIconButtonSemanticColor,
-  FabricIconButtonShape,
-  FabricIconButtonVariant,
-} from "./FabricIconButton";
-export { FabricIconButton } from "./FabricIconButton";
-export type { FabricKeyValueItem, FabricKeyValueListProps } from "./FabricKeyValueList";
-export { FabricKeyValueList } from "./FabricKeyValueList";
+  AjrakIconButtonColor,
+  AjrakIconButtonProps,
+  AjrakIconButtonSemanticColor,
+  AjrakIconButtonShape,
+  AjrakIconButtonVariant,
+} from "./AjrakIconButton";
+export { AjrakIconButton } from "./AjrakIconButton";
+export type { AjrakKeyValueItem, AjrakKeyValueListProps } from "./AjrakKeyValueList";
+export { AjrakKeyValueList } from "./AjrakKeyValueList";
 export type {
-  FabricListItem,
-  FabricListItemSimpleProps,
-} from "./FabricListItemSimple";
-export { FabricListItemSimple } from "./FabricListItemSimple";
-export type { FabricMenuItem, FabricMenuProps } from "./FabricMenu";
-export { FabricMenu } from "./FabricMenu";
-export type { FabricMenuButtonProps } from "./FabricMenuButton";
-export { FabricMenuButton } from "./FabricMenuButton";
+  AjrakListItem,
+  AjrakListItemSimpleProps,
+} from "./AjrakListItemSimple";
+export { AjrakListItemSimple } from "./AjrakListItemSimple";
+export type { AjrakMenuItem, AjrakMenuProps } from "./AjrakMenu";
+export { AjrakMenu } from "./AjrakMenu";
+export type { AjrakMenuButtonProps } from "./AjrakMenuButton";
+export { AjrakMenuButton } from "./AjrakMenuButton";
 export type {
-  FabricMeterLevel,
-  FabricMeterProps,
-  FabricMeterThresholds,
-} from "./FabricMeter";
-export { FabricMeter, meterState, meterValueText } from "./FabricMeter";
-export type { FabricNumberFieldProps, FabricNumberFormat } from "./FabricNumberField";
+  AjrakMeterLevel,
+  AjrakMeterProps,
+  AjrakMeterThresholds,
+} from "./AjrakMeter";
+export { AjrakMeter, meterState, meterValueText } from "./AjrakMeter";
+export type { AjrakNumberFieldProps, AjrakNumberFormat } from "./AjrakNumberField";
 export {
+  AjrakNumberField,
   clampNumber,
-  FabricNumberField,
   numberFormatter,
   parseNumberInput,
   stepNumber,
-} from "./FabricNumberField";
-export type { FabricOtpFieldHandle, FabricOtpFieldProps } from "./FabricOtpField";
-export { FabricOtpField } from "./FabricOtpField";
-export type { FabricPaginationProps } from "./FabricPagination";
-export { FabricPagination } from "./FabricPagination";
-export type { FabricPasswordFieldProps, FabricPasswordStrength } from "./FabricPasswordField";
-export { FabricPasswordField, scorePassword } from "./FabricPasswordField";
-export type { FabricPhoneCountry, FabricPhoneFieldProps } from "./FabricPhoneField";
+} from "./AjrakNumberField";
+export type { AjrakOtpFieldHandle, AjrakOtpFieldProps } from "./AjrakOtpField";
+export { AjrakOtpField } from "./AjrakOtpField";
+export type { AjrakPaginationProps } from "./AjrakPagination";
+export { AjrakPagination } from "./AjrakPagination";
+export type { AjrakPasswordFieldProps, AjrakPasswordStrength } from "./AjrakPasswordField";
+export { AjrakPasswordField, scorePassword } from "./AjrakPasswordField";
+export type { AjrakPhoneCountry, AjrakPhoneFieldProps } from "./AjrakPhoneField";
 export {
+  AjrakPhoneField,
   countryFlag,
   countryName,
-  FabricPhoneField,
   isE164,
   PHONE_COUNTRIES,
   parsePhone,
   toE164,
-} from "./FabricPhoneField";
+} from "./AjrakPhoneField";
 export type {
-  FabricProgressChipProps,
-  FabricProgressChipStatus,
-} from "./FabricProgressChip";
-export { FabricProgressChip } from "./FabricProgressChip";
-export type { FabricRadioProps } from "./FabricRadio";
-export { FabricRadio } from "./FabricRadio";
+  AjrakProgressChipProps,
+  AjrakProgressChipStatus,
+} from "./AjrakProgressChip";
+export { AjrakProgressChip } from "./AjrakProgressChip";
+export type { AjrakRadioProps } from "./AjrakRadio";
+export { AjrakRadio } from "./AjrakRadio";
 export type {
-  FabricRadioGroupProps,
+  AjrakRadioGroupProps,
   RadioGroupVariant,
   RadioOption,
-} from "./FabricRadioGroup";
-export { FabricRadioGroup } from "./FabricRadioGroup";
-export type { FabricRelativeTimeProps } from "./FabricRelativeTime";
-export { FabricRelativeTime } from "./FabricRelativeTime";
-export type { FabricSelectProps, SelectOption } from "./FabricSelect";
-export { FabricSelect } from "./FabricSelect";
+} from "./AjrakRadioGroup";
+export { AjrakRadioGroup } from "./AjrakRadioGroup";
+export type { AjrakRelativeTimeProps } from "./AjrakRelativeTime";
+export { AjrakRelativeTime } from "./AjrakRelativeTime";
+export type { AjrakSelectProps, SelectOption } from "./AjrakSelect";
+export { AjrakSelect } from "./AjrakSelect";
 export type {
-  FabricSkeletonProps,
-  FabricSkeletonVariant,
-} from "./FabricSkeleton";
-export { FabricSkeleton } from "./FabricSkeleton";
-export type { FabricSnackbarProps } from "./FabricSnackbar";
-export { FabricSnackbar } from "./FabricSnackbar";
-export type { FabricStatusColor, FabricStatusProps, FabricStatusSize } from "./FabricStatus";
-export { FabricStatus } from "./FabricStatus";
-export type { FabricStepItem, FabricStepperProps } from "./FabricStepper";
-export { FabricStepper } from "./FabricStepper";
-export type { FabricSwitchProps } from "./FabricSwitch";
-export { FabricSwitch } from "./FabricSwitch";
-export type { FabricTabItem, FabricTabsAppearance, FabricTabsProps } from "./FabricTabs";
-export { FabricTabs } from "./FabricTabs";
-export type { FabricTagColor, FabricTagProps, FabricTagVariant } from "./FabricTag";
-export { FabricTag } from "./FabricTag";
-export type { FabricTagInputProps } from "./FabricTagInput";
-export { addTags, FabricTagInput, splitTags } from "./FabricTagInput";
-export type { FabricTextFieldProps } from "./FabricTextField/FabricTextField";
-export { FabricTextField } from "./FabricTextField/FabricTextField";
+  AjrakSkeletonProps,
+  AjrakSkeletonVariant,
+} from "./AjrakSkeleton";
+export { AjrakSkeleton } from "./AjrakSkeleton";
+export type { AjrakSnackbarProps } from "./AjrakSnackbar";
+export { AjrakSnackbar } from "./AjrakSnackbar";
+export type { AjrakStatusColor, AjrakStatusProps, AjrakStatusSize } from "./AjrakStatus";
+export { AjrakStatus } from "./AjrakStatus";
+export type { AjrakStepItem, AjrakStepperProps } from "./AjrakStepper";
+export { AjrakStepper } from "./AjrakStepper";
+export type { AjrakSwitchProps } from "./AjrakSwitch";
+export { AjrakSwitch } from "./AjrakSwitch";
+export type { AjrakTabItem, AjrakTabsAppearance, AjrakTabsProps } from "./AjrakTabs";
+export { AjrakTabs } from "./AjrakTabs";
+export type { AjrakTagColor, AjrakTagProps, AjrakTagVariant } from "./AjrakTag";
+export { AjrakTag } from "./AjrakTag";
+export type { AjrakTagInputProps } from "./AjrakTagInput";
+export { AjrakTagInput, addTags, splitTags } from "./AjrakTagInput";
+export type { AjrakTextFieldProps } from "./AjrakTextField/AjrakTextField";
+export { AjrakTextField } from "./AjrakTextField/AjrakTextField";
 export type {
-  FabricToastAction,
-  FabricToastFn,
-  FabricToastOptions,
-  FabricToastProviderProps,
-} from "./FabricToast";
-export { FabricToastProvider, useToast } from "./FabricToast";
+  AjrakToastAction,
+  AjrakToastFn,
+  AjrakToastOptions,
+  AjrakToastProviderProps,
+} from "./AjrakToast";
+export { AjrakToastProvider, useToast } from "./AjrakToast";
 export type {
-  FabricToggleButtonGroupProps,
-  FabricToggleItem,
-} from "./FabricToggleButtonGroup";
-export { FabricToggleButtonGroup } from "./FabricToggleButtonGroup";
-export type { FabricTooltipProps } from "./FabricTooltip";
-export { FabricTooltip } from "./FabricTooltip";
+  AjrakToggleButtonGroupProps,
+  AjrakToggleItem,
+} from "./AjrakToggleButtonGroup";
+export { AjrakToggleButtonGroup } from "./AjrakToggleButtonGroup";
+export type { AjrakTooltipProps } from "./AjrakTooltip";
+export { AjrakTooltip } from "./AjrakTooltip";

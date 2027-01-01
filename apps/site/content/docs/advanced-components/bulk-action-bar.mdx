@@ -1,28 +1,28 @@
 ---
 title: Bulk action bar
 description: Actions for the rows selected in a data grid, including selection across pages.
-nav: Advanced Components/FabricBulkActionBar/Overview
-replaces: [advanced-components-fabricbulkactionbar--overview]
+nav: Advanced Components/AjrakBulkActionBar/Overview
+replaces: [advanced-components-ajrakbulkactionbar--overview]
 ---
 
-import * as BarStories from "../../../../../packages/advanced-components/datagrid/docs/FabricBulkActionBar.stories";
+import * as BarStories from "../../../../../packages/advanced-components/datagrid/docs/AjrakBulkActionBar.stories";
 
-`FabricBulkActionBar` appears when rows are selected: how many, what you can do with them, "Select all N" and a way to clear the selection. Use it to act on several rows at once: export, archive, delete, change owner. Put actions on one row in the row's menu, and page actions such as "New invoice" in [FabricPageHeader](?path=/docs/kits-layout-fabricpageheader--docs).
+`AjrakBulkActionBar` appears when rows are selected: how many, what you can do with them, "Select all N" and a way to clear the selection. Use it to act on several rows at once: export, archive, delete, change owner. Put actions on one row in the row's menu, and page actions such as "New invoice" in [AjrakPageHeader](?path=/docs/kits-layout-ajrakpageheader--docs).
 
 ```tsx
-import { FabricButton } from '@fabric-kit/components';
-import { emptySelection, FabricBulkActionBar, FabricDatagrid, getSelectedCount } from '@fabric-kit/datagrid';
+import { AjrakButton } from '@ajrak/components';
+import { emptySelection, AjrakBulkActionBar, AjrakDatagrid, getSelectedCount } from '@ajrak/datagrid';
 
 const [selection, setSelection] = useState(emptySelection);
 const count = getSelectedCount(selection, rows.length);
 
-<FabricBulkActionBar
+<AjrakBulkActionBar
   selectedCount={count}
   noun={['invoice', 'invoices']}
   onClearSelection={() => setSelection(emptySelection())}
-  actions={<FabricButton startIcon={<Archive />}>Archive</FabricButton>}
+  actions={<AjrakButton startIcon={<Archive />}>Archive</AjrakButton>}
 />
-<FabricDatagrid
+<AjrakDatagrid
   checkboxSelection
   rowSelectionModel={selection}
   onRowSelectionModelChange={setSelection}
@@ -67,10 +67,10 @@ Actions wrap under the count.
 
 ## Limitations
 
-- **No arrow keys.** A `toolbar` usually has one Tab stop and arrow keys between its items. Here each action is its own Tab stop. Tracked in [#142](https://github.com/ahmedBilal5/fabric/issues/142).
+- **No arrow keys.** A `toolbar` usually has one Tab stop and arrow keys between its items. Here each action is its own Tab stop. Tracked in [#142](https://github.com/ahmedBilal5/ajrak/issues/142).
 
 ## API
 
-MUI X has no bulk action bar in its free tier. It's built from Fabric buttons and [FabricMenuButton](?path=/docs/components-fabricmenubutton--overview).
+MUI X has no bulk action bar in its free tier. It's built from Ajrak buttons and [AjrakMenuButton](?path=/docs/components-ajrakmenubutton--overview).
 
-<PropsTable of="FabricBulkActionBar" />
+<PropsTable of="AjrakBulkActionBar" />

@@ -1,13 +1,13 @@
 import {
-  FabricButton,
-  FabricEmptyState,
-  FabricMeter,
-  FabricStatus,
+  AjrakButton,
+  AjrakEmptyState,
+  AjrakMeter,
+  AjrakStatus,
   useConfirm,
   useToast,
-} from "@fabric-kit/components";
-import Edit from "@fabric-kit/icons/Edit";
-import { FabricDetailPage } from "@fabric-kit/patterns";
+} from "@ajrak/components";
+import Edit from "@ajrak/icons/Edit";
+import { AjrakDetailPage } from "@ajrak/patterns";
 import Box from "@mui/material/Box";
 import { STATUS_LABELS, useProjects } from "../data";
 import { useRouter } from "../router";
@@ -25,13 +25,10 @@ export function ProjectPage({ id }: { id: string }) {
   if (!project) return <NotFoundPage title="We couldn't find that project" />;
 
   return (
-    <FabricDetailPage
+    <AjrakDetailPage
       title={project.name}
       status={
-        <FabricStatus
-          status={STATUS_COLORS[project.status]}
-          label={STATUS_LABELS[project.status]}
-        />
+        <AjrakStatus status={STATUS_COLORS[project.status]} label={STATUS_LABELS[project.status]} />
       }
       meta={`${project.client} · due ${formatDay(project.due)}`}
       breadcrumbs={[
@@ -39,13 +36,13 @@ export function ProjectPage({ id }: { id: string }) {
         { label: project.name },
       ]}
       actions={
-        <FabricButton
+        <AjrakButton
           variant="outlined"
           startIcon={<Edit />}
           href={href(routePath({ name: "project-edit", id }))}
         >
           Edit
-        </FabricButton>
+        </AjrakButton>
       }
       moreActions={[
         {
@@ -78,7 +75,7 @@ export function ProjectPage({ id }: { id: string }) {
           label: "Overview",
           content: (
             <Box sx={{ display: "grid", gap: 3, maxWidth: 560 }}>
-              <FabricMeter
+              <AjrakMeter
                 label="Budget used"
                 value={project.spent}
                 max={project.budget}
@@ -96,7 +93,7 @@ export function ProjectPage({ id }: { id: string }) {
           value: "files",
           label: "Files",
           content: (
-            <FabricEmptyState
+            <AjrakEmptyState
               size="sm"
               title="No files yet"
               description="Briefs, contracts and designs go here."

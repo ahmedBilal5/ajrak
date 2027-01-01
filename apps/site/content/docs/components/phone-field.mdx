@@ -1,16 +1,16 @@
 ---
 title: Phone field
 description: A phone number input with a country picker that stores E.164 numbers.
-nav: Components/FabricPhoneField/Overview
-replaces: [components-fabricphonefield--overview]
+nav: Components/AjrakPhoneField/Overview
+replaces: [components-ajrakphonefield--overview]
 ---
 
-import * as Stories from "../../../../../packages/components/src/FabricPhoneField/FabricPhoneField.stories";
+import * as Stories from "../../../../../packages/components/src/AjrakPhoneField/AjrakPhoneField.stories";
 
-`FabricPhoneField` is a phone number field with a country picker in front. People pick their country and dialing code, then type the number the way they know it.
+`AjrakPhoneField` is a phone number field with a country picker in front. People pick their country and dialing code, then type the number the way they know it.
 
 ```tsx snippet
-<FabricPhoneField label="Mobile number" value={phone} onChange={setPhone} defaultCountry="GB" />
+<AjrakPhoneField label="Mobile number" value={phone} onChange={setPhone} defaultCountry="GB" />
 ```
 
 <Example of={Stories.Default} />
@@ -35,7 +35,7 @@ Country names come from the browser (`Intl.DisplayNames`), in `locale`. `preferr
 
 ## Validation
 
-`isE164(value)` checks the shape (a "+", a country code and 8–15 digits in all). It can't tell whether a number exists or is a mobile: check that on your server, for example with libphonenumber. Fabric doesn't bundle it, to keep the package small.
+`isE164(value)` checks the shape (a "+", a country code and 8–15 digits in all). It can't tell whether a number exists or is a mobile: check that on your server, for example with libphonenumber. Ajrak doesn't bundle it, to keep the package small.
 
 <Example of={Stories.States} />
 
@@ -47,6 +47,6 @@ Country names come from the browser (`Intl.DisplayNames`), in `locale`. `preferr
 
 ## API
 
-Built on [FabricTextField](?path=/docs/components-fabrictextfield--overview) (MUI `TextField`), with an MUI `Select` at the start.
+Built on [AjrakTextField](?path=/docs/components-ajraktextfield--overview) (MUI `TextField`), with an MUI `Select` at the start.
 
-<PropsTable of="FabricPhoneField" />
+<PropsTable of="AjrakPhoneField" />

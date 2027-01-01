@@ -1,4 +1,4 @@
-# @fabric-kit/tree-view
+# @ajrak/tree-view
 
 ## 0.9.0
 

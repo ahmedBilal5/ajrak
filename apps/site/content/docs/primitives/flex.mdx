@@ -1,18 +1,18 @@
 ---
 title: Flex
 description: A flex container with direction, alignment, wrapping and a gap from the spacing scale.
-nav: Primitives/FabricFlex
+nav: Primitives/AjrakFlex
 ---
 
-import * as Stories from "../../../../../packages/primitives/docs/FabricFlex.stories";
+import * as Stories from "../../../../../packages/primitives/docs/AjrakFlex.stories";
 
-`FabricFlex` is the general flex container. Use it when [FabricStack](?path=/docs/primitives-fabricstack--docs) (a column) and [FabricInline](?path=/docs/primitives-fabricinline--docs) (a wrapping row) don't fit.
+`AjrakFlex` is the general flex container. Use it when [AjrakStack](?path=/docs/primitives-ajrakstack--docs) (a column) and [AjrakInline](?path=/docs/primitives-ajrakinline--docs) (a wrapping row) don't fit.
 
 ```tsx snippet
-<FabricFlex direction="row" gap="md" align="center">
-  <FabricAvatar name="Jane Doe" />
-  <FabricText>Jane Doe</FabricText>
-</FabricFlex>
+<AjrakFlex direction="row" gap="md" align="center">
+  <AjrakAvatar name="Jane Doe" />
+  <AjrakText>Jane Doe</AjrakText>
+</AjrakFlex>
 ```
 
 <Example of={Stories.Row} />
@@ -50,6 +50,6 @@ Screen readers and the Tab key follow the order in the code. Don't use `directio
 
 ## API
 
-Built on MUI [`Box`](https://mui.com/material-ui/api/box/), so it takes `sx`. Its gaps come from Fabric's spacing scale.
+Built on MUI [`Box`](https://mui.com/material-ui/api/box/), so it takes `sx`. Its gaps come from Ajrak's spacing scale.
 
-<PropsTable of="primitives/FabricFlex" />
+<PropsTable of="primitives/AjrakFlex" />

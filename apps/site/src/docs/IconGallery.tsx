@@ -1,13 +1,13 @@
 /**
- * The icon gallery on the Icons page: every icon in `@fabric-kit/icons`, grouped by category,
+ * The icon gallery on the Icons page: every icon in `@ajrak/icons`, grouped by category,
  * with search by name. Choosing an icon copies its import line.
  *
  * Keyboard: Tab reaches the search field, then the grid as one stop. In the grid, the arrow
  * keys move between icons, Home and End go to the first and last icon, and Enter or Space
  * copies the import.
  */
-import { fabricIconLoaders } from "@fabric-kit/icons/fabric-icon-loaders";
-import { fabricIconCategories } from "@fabric-kit/icons/fabric-icons";
+import { ajrakIconLoaders } from "@ajrak/icons/ajrak-icon-loaders";
+import { ajrakIconCategories } from "@ajrak/icons/ajrak-icons";
 import type { SvgIconProps } from "@mui/material/SvgIcon";
 import {
   type ComponentType,
@@ -22,11 +22,11 @@ import {
 
 type IconComponent = ComponentType<SvgIconProps>;
 
-const CATEGORIES = Object.entries(fabricIconCategories) as [string, readonly string[]][];
+const CATEGORIES = Object.entries(ajrakIconCategories) as [string, readonly string[]][];
 const TOTAL = CATEGORIES.reduce((n, [, names]) => n + names.length, 0);
 
-/** The import line copied for an icon. Every name has a matching `@fabric-kit/icons/<Name>` path. */
-export const importLine = (name: string) => `import ${name} from "@fabric-kit/icons/${name}";`;
+/** The import line copied for an icon. Every name has a matching `@ajrak/icons/<Name>` path. */
+export const importLine = (name: string) => `import ${name} from "@ajrak/icons/${name}";`;
 
 /** Lowercase letters and digits only, so "add call", "add_call" and "AddCall" all match. */
 const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -77,7 +77,7 @@ function Category({ category, names, tabStop, onCopy, onFocusIcon }: CategoryPro
 
   useEffect(() => {
     if (near && !icons) {
-      fabricIconLoaders[category]().then((module) =>
+      ajrakIconLoaders[category]().then((module) =>
         setIcons(module as Record<string, IconComponent>),
       );
     }

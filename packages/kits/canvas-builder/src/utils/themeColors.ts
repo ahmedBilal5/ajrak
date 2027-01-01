@@ -20,7 +20,7 @@ export type CanvasThemeColors = {
   actionSelected: string;
 };
 
-// Literal CSS variables (Fabric convention): `theme.vars` is not reliably populated, which left the static light palette.
+// Literal CSS variables (Ajrak convention): `theme.vars` is not reliably populated, which left the static light palette.
 const CANVAS_THEME_COLORS: CanvasThemeColors = {
   divider: "var(--mui-palette-divider)",
   textPrimary: "var(--mui-palette-text-primary)",

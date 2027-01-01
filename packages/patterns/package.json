@@ -1,20 +1,20 @@
 {
-  "name": "@fabric-kit/patterns",
+  "name": "@ajrak/patterns",
   "version": "0.9.0",
-  "description": "Whole-page patterns for Fabric apps: list, detail, form, settings, dashboard and system pages (404, 403, 500, maintenance), built from Fabric components and kits.",
+  "description": "Whole-page patterns for Ajrak apps: list, detail, form, settings, dashboard and system pages (404, 403, 500, maintenance), built from Ajrak components and kits.",
   "license": "MIT",
   "author": "Ahmed Bilal",
-  "homepage": "https://ahmedbilal5.github.io/fabric/",
+  "homepage": "https://ahmedbilal5.github.io/ajrak/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ahmedBilal5/fabric.git",
+    "url": "git+https://github.com/ahmedBilal5/ajrak.git",
     "directory": "packages/patterns"
   },
   "bugs": {
-    "url": "https://github.com/ahmedBilal5/fabric/issues"
+    "url": "https://github.com/ahmedBilal5/ajrak/issues"
   },
   "keywords": [
-    "fabric",
+    "ajrak",
     "mui",
     "material-ui",
     "react",
@@ -43,15 +43,15 @@
     "test": "vitest run --config vitest.config.ts"
   },
   "dependencies": {
-    "@fabric-kit/components": "workspace:^",
-    "@fabric-kit/datagrid": "workspace:^",
-    "@fabric-kit/date-picker": "workspace:^",
-    "@fabric-kit/design-tokens": "workspace:^",
-    "@fabric-kit/forms": "workspace:^",
-    "@fabric-kit/icons": "workspace:^",
-    "@fabric-kit/layout": "workspace:^",
-    "@fabric-kit/primitives": "workspace:^",
-    "@fabric-kit/theme": "workspace:^"
+    "@ajrak/components": "workspace:^",
+    "@ajrak/datagrid": "workspace:^",
+    "@ajrak/date-picker": "workspace:^",
+    "@ajrak/design-tokens": "workspace:^",
+    "@ajrak/forms": "workspace:^",
+    "@ajrak/icons": "workspace:^",
+    "@ajrak/layout": "workspace:^",
+    "@ajrak/primitives": "workspace:^",
+    "@ajrak/theme": "workspace:^"
   },
   "peerDependencies": {
     "@emotion/react": "^11.0.0",
@@ -66,7 +66,7 @@
   "devDependencies": {
     "@emotion/react": "^11.0.0",
     "@emotion/styled": "^11.0.0",
-    "@fabric-kit/charts": "workspace:^",
+    "@ajrak/charts": "workspace:^",
     "@mui/material": "^9.0.0",
     "@mui/x-charts": "^9.0.0",
     "@mui/x-data-grid": "^9.0.0",

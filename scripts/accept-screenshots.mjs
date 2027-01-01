@@ -39,7 +39,7 @@ if (!runId) {
   runId = String(latest.databaseId);
 }
 
-const download = mkdtempSync(join(tmpdir(), "fabric-screenshots-"));
+const download = mkdtempSync(join(tmpdir(), "ajrak-screenshots-"));
 try {
   execFileSync("gh", ["run", "download", runId, "--name", "screenshots", "--dir", download], {
     stdio: "inherit",

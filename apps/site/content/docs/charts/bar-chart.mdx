@@ -7,19 +7,19 @@ replaces: [charts-bar-chart--overview]
 
 import * as Stories from "../../../../../packages/advanced-components/charts/docs/BarChart.stories";
 
-`FabricBarChart` compares amounts across categories: months, plans, channels, accounts. It's MUI X `BarChart` with Fabric's colors and defaults, a data table and number formats. For change over time, use a [line chart](?path=/docs/charts-line-and-area-charts--overview); for parts of a whole, a [pie chart](?path=/docs/charts-pie-chart--overview).
+`AjrakBarChart` compares amounts across categories: months, plans, channels, accounts. It's MUI X `BarChart` with Ajrak's colors and defaults, a data table and number formats. For change over time, use a [line chart](?path=/docs/charts-line-and-area-charts--overview); for parts of a whole, a [pie chart](?path=/docs/charts-pie-chart--overview).
 
 <Example of={Stories.Default} />
 
 ```tsx snippet
-<FabricBarChart
+<AjrakBarChart
   title="New customers per month"
   xAxis={[{ data: ["Jan", "Feb", "Mar"] }]}
   series={[{ label: "New customers", data: [42, 51, 57] }]}
 />
 ```
 
-## What Fabric adds
+## What Ajrak adds
 
 - **Colors:** one series takes the brand color; several take the chart palette in order.
 - **Legend:** shown for two or more series, at the top left. One series doesn't need one; the title names it.
@@ -65,4 +65,4 @@ Pass `loading` while data is on its way, and the chart holds its space with a pl
 
 Built on the free MUI X [`BarChart`](https://mui.com/x/api/charts/bar-chart/). It takes the same `series`, `xAxis`, `yAxis` and `dataset` props, and every other MUI X prop works.
 
-<PropsTable of="FabricBarChart" />
+<PropsTable of="AjrakBarChart" />

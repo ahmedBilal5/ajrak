@@ -1,21 +1,33 @@
-export { FabricCanvasBuilder } from "./FabricCanvasBuilder/FabricCanvasBuilder";
+export { AjrakCanvasBuilder } from "./AjrakCanvasBuilder/AjrakCanvasBuilder";
 export type {
-  FabricCanvasEdgeData,
-  FabricCanvasEdgeProps,
-} from "./FabricCanvasBuilder/FabricCanvasEdge";
-export { FabricCanvasEdge } from "./FabricCanvasBuilder/FabricCanvasEdge";
-export type { FabricCanvasHandleProps } from "./FabricCanvasBuilder/FabricCanvasHandle";
-export { FabricCanvasHandle } from "./FabricCanvasBuilder/FabricCanvasHandle";
-export { FabricCanvasNode } from "./FabricCanvasBuilder/FabricCanvasNode";
-export type { FabricCanvasNodeToolbarProps } from "./FabricCanvasBuilder/FabricCanvasNodeToolbar";
-export { FabricCanvasNodeToolbar } from "./FabricCanvasBuilder/FabricCanvasNodeToolbar";
-export { FabricCanvasNodePalette } from "./FabricCanvasWorkspace/FabricCanvasNodePalette";
-export { FabricCanvasNodePalettePanel } from "./FabricCanvasWorkspace/FabricCanvasNodePalettePanel";
-export { FabricCanvasValidationPopover } from "./FabricCanvasWorkspace/FabricCanvasValidationPopover";
-export { FabricCanvasValidationTrigger } from "./FabricCanvasWorkspace/FabricCanvasValidationTrigger";
-export { FabricCanvasValidationWidget } from "./FabricCanvasWorkspace/FabricCanvasValidationWidget";
-export { FabricCanvasWorkspaceTopBar } from "./FabricCanvasWorkspace/FabricCanvasWorkspaceTopBar";
+  AjrakCanvasEdgeData,
+  AjrakCanvasEdgeProps,
+} from "./AjrakCanvasBuilder/AjrakCanvasEdge";
+export { AjrakCanvasEdge } from "./AjrakCanvasBuilder/AjrakCanvasEdge";
+export type { AjrakCanvasHandleProps } from "./AjrakCanvasBuilder/AjrakCanvasHandle";
+export { AjrakCanvasHandle } from "./AjrakCanvasBuilder/AjrakCanvasHandle";
+export { AjrakCanvasNode } from "./AjrakCanvasBuilder/AjrakCanvasNode";
+export type { AjrakCanvasNodeToolbarProps } from "./AjrakCanvasBuilder/AjrakCanvasNodeToolbar";
+export { AjrakCanvasNodeToolbar } from "./AjrakCanvasBuilder/AjrakCanvasNodeToolbar";
+export { AjrakCanvasNodePalette } from "./AjrakCanvasWorkspace/AjrakCanvasNodePalette";
+export { AjrakCanvasNodePalettePanel } from "./AjrakCanvasWorkspace/AjrakCanvasNodePalettePanel";
+export { AjrakCanvasValidationPopover } from "./AjrakCanvasWorkspace/AjrakCanvasValidationPopover";
+export { AjrakCanvasValidationTrigger } from "./AjrakCanvasWorkspace/AjrakCanvasValidationTrigger";
+export { AjrakCanvasValidationWidget } from "./AjrakCanvasWorkspace/AjrakCanvasValidationWidget";
+export { AjrakCanvasWorkspaceTopBar } from "./AjrakCanvasWorkspace/AjrakCanvasWorkspaceTopBar";
 export type {
+  AjrakCanvasBuilderProps,
+  AjrakCanvasEdgeActionHandlers,
+  AjrakCanvasNodeActionHandlers,
+  AjrakCanvasNodePalettePanelProps,
+  AjrakCanvasNodePaletteProps,
+  AjrakCanvasNodeProps,
+  AjrakCanvasNodeStatusMetadata,
+  AjrakCanvasNodeToolbarMetadata,
+  AjrakCanvasValidationPopoverProps,
+  AjrakCanvasValidationTriggerProps,
+  AjrakCanvasValidationWidgetProps,
+  AjrakCanvasWorkspaceTopBarProps,
   CanvasBadgeInfo,
   CanvasBadgePalette,
   CanvasConnectorConfig,
@@ -35,18 +47,6 @@ export type {
   CanvasValidationSeverity,
   CanvasValidationStatus,
   CanvasValidationSummary,
-  FabricCanvasBuilderProps,
-  FabricCanvasEdgeActionHandlers,
-  FabricCanvasNodeActionHandlers,
-  FabricCanvasNodePalettePanelProps,
-  FabricCanvasNodePaletteProps,
-  FabricCanvasNodeProps,
-  FabricCanvasNodeStatusMetadata,
-  FabricCanvasNodeToolbarMetadata,
-  FabricCanvasValidationPopoverProps,
-  FabricCanvasValidationTriggerProps,
-  FabricCanvasValidationWidgetProps,
-  FabricCanvasWorkspaceTopBarProps,
 } from "./types";
 export { BADGE_PALETTES, normalizeBadge } from "./utils/badges";
 export { createsCycle, hasPathToSource } from "./utils/connectionValidation";

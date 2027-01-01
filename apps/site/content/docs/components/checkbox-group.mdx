@@ -1,28 +1,28 @@
 ---
 title: Checkbox group
 description: A labeled set of checkboxes, with shared helper and error text.
-nav: Components/FabricCheckboxGroup/Overview
-replaces: [components-fabriccheckboxgroup--overview]
+nav: Components/AjrakCheckboxGroup/Overview
+replaces: [components-ajrakcheckboxgroup--overview]
 ---
 
-import * as GroupStories from "../../../../../packages/components/src/FabricCheckboxGroup/FabricCheckboxGroup.stories";
+import * as GroupStories from "../../../../../packages/components/src/AjrakCheckboxGroup/AjrakCheckboxGroup.stories";
 
-`FabricCheckboxGroup` gives several checkboxes that answer one question a shared label and helper text. It puts MUI's `FormControl`, `FormLabel`, `FormGroup` and `FormHelperText` together and connects them for screen readers. For one choice from a set, use [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview).
+`AjrakCheckboxGroup` gives several checkboxes that answer one question a shared label and helper text. It puts MUI's `FormControl`, `FormLabel`, `FormGroup` and `FormHelperText` together and connects them for screen readers. For one choice from a set, use [AjrakRadioGroup](?path=/docs/components-ajrakradiogroup--overview).
 
 ```tsx
-import { FabricCheckbox, FabricCheckboxGroup } from "@fabric-kit/components";
+import { AjrakCheckbox, AjrakCheckboxGroup } from "@ajrak/components";
 
-<FabricCheckboxGroup label="Notification channels" helperText="Choose at least one.">
-  <FabricCheckbox label="Email" checked={email} onCheckedChange={setEmail} />
-  <FabricCheckbox label="SMS" checked={sms} onCheckedChange={setSms} />
-</FabricCheckboxGroup>
+<AjrakCheckboxGroup label="Notification channels" helperText="Choose at least one.">
+  <AjrakCheckbox label="Email" checked={email} onCheckedChange={setEmail} />
+  <AjrakCheckbox label="SMS" checked={sms} onCheckedChange={setSms} />
+</AjrakCheckboxGroup>
 ```
 
 <Example of={GroupStories.Default} />
 
 ## State
 
-The group doesn't hold the checkboxes' values. Give each [FabricCheckbox](?path=/docs/components-fabriccheckbox--overview) its own `checked` and `onCheckedChange`, or leave them uncontrolled.
+The group doesn't hold the checkboxes' values. Give each [AjrakCheckbox](?path=/docs/components-ajrakcheckbox--overview) its own `checked` and `onCheckedChange`, or leave them uncontrolled.
 
 ## In a row
 
@@ -39,7 +39,7 @@ The group doesn't hold the checkboxes' values. Give each [FabricCheckbox](?path=
 
 ## Select all
 
-A "select all" checkbox is a `FabricCheckbox` whose `checked` and `indeterminate` you work out from the others.
+A "select all" checkbox is a `AjrakCheckbox` whose `checked` and `indeterminate` you work out from the others.
 
 <Example of={GroupStories.SelectAllPattern} />
 
@@ -59,4 +59,4 @@ A "select all" checkbox is a `FabricCheckbox` whose `checked` and `indeterminate
 
 Built from MUI [`FormControl`](https://mui.com/material-ui/api/form-control/), `FormLabel`, `FormGroup` and `FormHelperText`; it takes `FormControl`'s props. `groupSx` styles the `FormGroup`.
 
-<PropsTable of="FabricCheckboxGroup" />
+<PropsTable of="AjrakCheckboxGroup" />

@@ -1,4 +1,4 @@
-# @fabric-kit/components
+# @ajrak/components
 
 ## 0.9.0
 

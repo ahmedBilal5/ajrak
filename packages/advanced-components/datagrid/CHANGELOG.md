@@ -1,4 +1,4 @@
-# @fabric-kit/datagrid
+# @ajrak/datagrid
 
 ## 0.9.0
 

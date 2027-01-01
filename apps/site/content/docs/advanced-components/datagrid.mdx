@@ -1,16 +1,16 @@
 ---
 title: Data grid
 description: Tables of records with sorting, filtering, selection and row actions, on the free MUI X Data Grid.
-nav: Advanced Components/FabricDatagrid/Overview
-replaces: [advanced-components-fabricdatagrid--overview]
+nav: Advanced Components/AjrakDatagrid/Overview
+replaces: [advanced-components-ajrakdatagrid--overview]
 ---
 
-import * as Stories from "../../../../../packages/advanced-components/datagrid/docs/FabricDatagrid.stories";
+import * as Stories from "../../../../../packages/advanced-components/datagrid/docs/AjrakDatagrid.stories";
 
-`FabricDatagrid` is a data table for lists people scan, sort and act on: orders, users, products, audit logs. It's the free, MIT-licensed MUI X `DataGrid` with Fabric's styling and denser defaults. Every `DataGrid` prop works, and colors come from the theme, so it follows dark mode and your brand.
+`AjrakDatagrid` is a data table for lists people scan, sort and act on: orders, users, products, audit logs. It's the free, MIT-licensed MUI X `DataGrid` with Ajrak's styling and denser defaults. Every `DataGrid` prop works, and colors come from the theme, so it follows dark mode and your brand.
 
 ```bash
-pnpm add @fabric-kit/datagrid @mui/x-data-grid
+pnpm add @ajrak/datagrid @mui/x-data-grid
 ```
 
 <Example of={Stories.Default} />
@@ -20,7 +20,7 @@ pnpm add @fabric-kit/datagrid @mui/x-data-grid
 Pass `rows` and `columns` as you would to MUI X. Each row needs a unique `id` (or set `getRowId`).
 
 ```tsx
-import { FabricDatagrid } from '@fabric-kit/datagrid';
+import { AjrakDatagrid } from '@ajrak/datagrid';
 import type { GridColDef } from '@mui/x-data-grid';
 
 const columns: GridColDef[] = [
@@ -29,19 +29,19 @@ const columns: GridColDef[] = [
   { field: 'price', headerName: 'Price', type: 'number', width: 110 },
 ];
 
-<FabricDatagrid rows={products} columns={columns} onRowClick={(p) => open(p.row.id)} />
+<AjrakDatagrid rows={products} columns={columns} onRowClick={(p) => open(p.row.id)} />
 ```
 
-## What Fabric changes
+## What Ajrak changes
 
-| Setting | MUI `DataGrid` | `FabricDatagrid` |
+| Setting | MUI `DataGrid` | `AjrakDatagrid` |
 | --- | --- | --- |
 | Row height | 52px | 40px (36px below 600px wide) |
 | Header height | 56px | 36px (32px below 600px wide) |
 | Cell borders | Off | On (`showCellBorders`) |
 | Header | Plain | Tinted with the brand color (`headerColor`) |
 | Row checkboxes | Always visible | Shown on hover, focus or when checked; always on touch screens |
-| Colors | MUI defaults | Fabric theme variables, dark-mode ready |
+| Colors | MUI defaults | Ajrak theme variables, dark-mode ready |
 
 Pass `rowHeight` or `columnHeaderHeight` to override the sizes, and `responsiveDensity={false}` to keep them fixed on small screens.
 
@@ -65,7 +65,7 @@ const actions: GridActionsColDef = {
 
 ## Selection
 
-`checkboxSelection` adds a checkbox column. Fabric shows an unchecked box only on hover or keyboard focus, which keeps dense tables calm; on touch screens they always show. For selection with actions, add a [FabricBulkActionBar](?path=/docs/advanced-components-fabricbulkactionbar--overview).
+`checkboxSelection` adds a checkbox column. Ajrak shows an unchecked box only on hover or keyboard focus, which keeps dense tables calm; on touch screens they always show. For selection with actions, add a [AjrakBulkActionBar](?path=/docs/advanced-components-ajrakbulkactionbar--overview).
 
 <Example of={Stories.CheckboxSelection} />
 
@@ -91,10 +91,10 @@ The footer shows the row count and pagination. Hide it with `hideFooter` for sho
 
 ## Limitations
 
-- **The free grid only.** Column pinning, row grouping, tree data, Excel export and more than 100 rows per page are MUI X Pro or Premium features, and Fabric never uses them. For hierarchies, see [FabricTreeView](?path=/docs/advanced-components-fabrictreeview--docs).
+- **The free grid only.** Column pinning, row grouping, tree data, Excel export and more than 100 rows per page are MUI X Pro or Premium features, and Ajrak never uses them. For hierarchies, see [AjrakTreeView](?path=/docs/advanced-components-ajraktreeview--docs).
 
 ## API
 
-Built on the free MUI X [`DataGrid`](https://mui.com/x/api/data-grid/data-grid/); every `DataGrid` prop works. Fabric adds `showCellBorders`, `headerColor` and `responsiveDensity`.
+Built on the free MUI X [`DataGrid`](https://mui.com/x/api/data-grid/data-grid/); every `DataGrid` prop works. Ajrak adds `showCellBorders`, `headerColor` and `responsiveDensity`.
 
-<PropsTable of="FabricDatagrid" />
+<PropsTable of="AjrakDatagrid" />

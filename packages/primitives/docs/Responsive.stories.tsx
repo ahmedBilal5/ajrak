@@ -1,7 +1,7 @@
 import { useTheme } from "@mui/material/styles";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
-import { FabricGrid, FabricShow, FabricStack, FabricSurface, FabricText } from "../src";
+import { AjrakGrid, AjrakShow, AjrakStack, AjrakSurface, AjrakText } from "../src";
 import { BP_ORDER } from "../src/visibility";
 
 /** The breakpoint the layout is at, from the theme. Only the label for the current range shows. */
@@ -12,12 +12,12 @@ function CurrentBreakpoint() {
       {BP_ORDER.map((bp, i) => {
         const next = BP_ORDER[i + 1];
         return (
-          <FabricShow key={bp} above={bp} below={next} data-breakpoint={bp}>
-            <FabricText textVariant="uiMd">
+          <AjrakShow key={bp} above={bp} below={next} data-breakpoint={bp}>
+            <AjrakText textVariant="uiMd">
               Breakpoint <strong>{bp}</strong>: {values[bp]}px
               {next ? ` to ${values[next] - 1}px` : " and up"}
-            </FabricText>
-          </FabricShow>
+            </AjrakText>
+          </AjrakShow>
         );
       })}
     </>
@@ -41,24 +41,24 @@ const NAV = ["Overview", "Orders", "Customers", "Reports", "Settings"];
  */
 function ResponsivePage() {
   return (
-    <FabricStack gap="lg">
-      <FabricStack gap="xs">
-        <FabricText textVariant="headingMd" component="h2">
+    <AjrakStack gap="lg">
+      <AjrakStack gap="xs">
+        <AjrakText textVariant="headingMd" component="h2">
           Acme analytics
-        </FabricText>
+        </AjrakText>
         <CurrentBreakpoint />
-      </FabricStack>
-      <FabricGrid columns={{ xs: "1fr", md: "11rem 1fr" }} gap="lg">
-        <FabricShow above="md">
-          <FabricStack component="nav" aria-label="Sections" gap="xs">
+      </AjrakStack>
+      <AjrakGrid columns={{ xs: "1fr", md: "11rem 1fr" }} gap="lg">
+        <AjrakShow above="md">
+          <AjrakStack component="nav" aria-label="Sections" gap="xs">
             {NAV.map((item) => (
-              <FabricText key={item} textVariant="uiMd">
+              <AjrakText key={item} textVariant="uiMd">
                 {item}
-              </FabricText>
+              </AjrakText>
             ))}
-          </FabricStack>
-        </FabricShow>
-        <FabricGrid
+          </AjrakStack>
+        </AjrakShow>
+        <AjrakGrid
           columns={{
             xs: "1fr",
             sm: "repeat(2, 1fr)",
@@ -69,16 +69,16 @@ function ResponsivePage() {
           gap={{ xs: "sm", md: "md" }}
         >
           {STATS.map(([label, value]) => (
-            <FabricSurface key={label} variant="outlined" sx={{ p: 2 }}>
-              <FabricText textVariant="uiSm" color="text.secondary">
+            <AjrakSurface key={label} variant="outlined" sx={{ p: 2 }}>
+              <AjrakText textVariant="uiSm" color="text.secondary">
                 {label}
-              </FabricText>
-              <FabricText textVariant="headingSm">{value}</FabricText>
-            </FabricSurface>
+              </AjrakText>
+              <AjrakText textVariant="headingSm">{value}</AjrakText>
+            </AjrakSurface>
           ))}
-        </FabricGrid>
-      </FabricGrid>
-    </FabricStack>
+        </AjrakGrid>
+      </AjrakGrid>
+    </AjrakStack>
   );
 }
 

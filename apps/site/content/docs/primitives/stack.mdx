@@ -1,20 +1,20 @@
 ---
 title: Stack
 description: A vertical column of items with a gap from the spacing scale.
-nav: Primitives/FabricStack
+nav: Primitives/AjrakStack
 ---
 
-import * as Stories from "../../../../../packages/primitives/docs/FabricStack.stories";
+import * as Stories from "../../../../../packages/primitives/docs/AjrakStack.stories";
 
-`FabricStack` lays its children out in a column with an even gap, for form fields, card contents and page sections. For a row, use [FabricInline](?path=/docs/primitives-fabricinline--docs) or [FabricFlex](?path=/docs/primitives-fabricflex--docs).
+`AjrakStack` lays its children out in a column with an even gap, for form fields, card contents and page sections. For a row, use [AjrakInline](?path=/docs/primitives-ajrakinline--docs) or [AjrakFlex](?path=/docs/primitives-ajrakflex--docs).
 
 ```tsx
-import { FabricStack, FabricText } from "@fabric-kit/primitives";
+import { AjrakStack, AjrakText } from "@ajrak/primitives";
 
-<FabricStack gap="md">
-  <FabricText>First</FabricText>
-  <FabricText>Second</FabricText>
-</FabricStack>
+<AjrakStack gap="md">
+  <AjrakText>First</AjrakText>
+  <AjrakText>Second</AjrakText>
+</AjrakStack>
 ```
 
 <Example of={Stories.Default} />
@@ -39,6 +39,6 @@ Any layout prop takes an object of breakpoints, such as `gap={{ xs: "sm", md: "x
 
 ## API
 
-Built on MUI [`Box`](https://mui.com/material-ui/api/box/), so it takes `sx`. Unlike MUI `Stack`, its gaps come from Fabric's spacing scale.
+Built on MUI [`Box`](https://mui.com/material-ui/api/box/), so it takes `sx`. Unlike MUI `Stack`, its gaps come from Ajrak's spacing scale.
 
-<PropsTable of="primitives/FabricStack" />
+<PropsTable of="primitives/AjrakStack" />

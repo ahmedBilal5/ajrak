@@ -5,7 +5,7 @@
  * which it reads from the same storage as the page (see `appearance.ts`).
  *
  * Two query parameters change that, for the theme builder: `mode=light|dark` fixes the mode,
- * and `theme=custom` waits for the page to send `createFabricTheme` options (`ThemeMessage`).
+ * and `theme=custom` waits for the page to send `createAjrakTheme` options (`ThemeMessage`).
  *
  * The example is the same story Storybook shows and tests, composed the same way
  * (see `compose.tsx`).
@@ -18,7 +18,7 @@ import "@fontsource/geist/700.css";
 import "@fontsource/geist-mono/400.css";
 
 import { files, stories } from "virtual:examples";
-import { createFabricTheme } from "@fabric-kit/theme";
+import { createAjrakTheme } from "@ajrak/theme";
 import { CssBaseline, type Theme, ThemeProvider } from "@mui/material";
 import { type ComponentType, useLayoutEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -41,7 +41,7 @@ function useCustomTheme(): Theme | undefined {
     if (!CUSTOM_THEME) return;
     const onMessage = (event: MessageEvent) => {
       if (event.source !== window.parent || event.origin !== window.location.origin) return;
-      if (isThemeMessage(event.data)) setTheme(createFabricTheme(event.data.options));
+      if (isThemeMessage(event.data)) setTheme(createAjrakTheme(event.data.options));
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
@@ -82,7 +82,7 @@ function Frame({ Story, size }: { Story: ComponentType; size: FrameSize }) {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() =>
         post({
-          type: "fabric-example:height",
+          type: "ajrak-example:height",
           height: size.height ?? contentHeight(root),
           width: size.width,
           fullscreen: size.fullscreen,
@@ -95,7 +95,7 @@ function Frame({ Story, size }: { Story: ComponentType; size: FrameSize }) {
     portals.observe(document.body, { childList: true, subtree: true, attributes: true });
     document.addEventListener("transitionend", report);
     post({
-      type: "fabric-example:ready",
+      type: "ajrak-example:ready",
       height: size.height ?? contentHeight(root),
       width: size.width,
       fullscreen: size.fullscreen,
@@ -143,7 +143,7 @@ async function start() {
     mod.default as MetaAnnotations,
     exportName,
   );
-  document.title = `${Story.displayName} · Fabric example`;
+  document.title = `${Story.displayName} · Ajrak example`;
   const story = mod[exportName] as StoryAnnotations;
   const meta = mod.default as MetaAnnotations;
   const size = frameSize(

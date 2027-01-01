@@ -1,14 +1,14 @@
 import { redirects } from "virtual:docs-index";
 import { pageHref, storybookHref } from "../docs-nav";
 
-export const GITHUB_URL = "https://github.com/ahmedBilal5/fabric";
+export const GITHUB_URL = "https://github.com/ahmedBilal5/ajrak";
 /** The pinned roadmap issue: every planned item and what has shipped. */
 export const ROADMAP_URL = `${GITHUB_URL}/issues/42`;
-export const NPM_URL = "https://www.npmjs.com/org/fabric-kit";
-/** The maintainer's post about how Fabric started. */
+export const NPM_URL = "https://www.npmjs.com/org/ajrak";
+/** The maintainer's post about how Ajrak started. */
 export const STORY_URL = "https://ahmedbilal5.github.io/work/fabric/";
-export const INSTALL_COMMAND = "pnpm add @fabric-kit/components @fabric-kit/theme";
-export const CREATE_COMMAND = "npm create @fabric-kit/app@latest";
+export const INSTALL_COMMAND = "pnpm add @ajrak/components @ajrak/theme";
+export const CREATE_COMMAND = "npm create @ajrak/app@latest";
 
 /** The example admin app, deployed beside the site at `<base>/admin/`. */
 export const EXAMPLE_APP_URL = `${import.meta.env.BASE_URL}admin/`;
@@ -32,10 +32,7 @@ export function docsUrl(id?: string): string {
  * release (it links to that version's release notes) and `text` says what changed in a
  * few words.
  */
-export const WHATS_NEW = {
-  version: "0.9",
-  text: "Ocean theme and a redesigned app shell",
-};
+export const WHATS_NEW = { version: "0.10", text: "Fabric is now Ajrak" };
 
 /** Release notes for every package at a version, e.g. `0.9` (GitHub's release search). */
 export const releaseNotesUrl = (version: string) =>

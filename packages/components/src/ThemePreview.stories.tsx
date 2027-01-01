@@ -2,14 +2,14 @@ import CardContent from "@mui/material/CardContent";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, within } from "storybook/test";
-import { FabricAlert } from "./FabricAlert";
-import { FabricButton } from "./FabricButton";
-import { FabricCard } from "./FabricCard";
-import { FabricCheckbox } from "./FabricCheckbox";
-import { FabricChip } from "./FabricChip";
-import { FabricSwitch } from "./FabricSwitch";
-import { FabricTabs } from "./FabricTabs";
-import { FabricTextField } from "./FabricTextField/FabricTextField";
+import { AjrakAlert } from "./AjrakAlert";
+import { AjrakButton } from "./AjrakButton";
+import { AjrakCard } from "./AjrakCard";
+import { AjrakCheckbox } from "./AjrakCheckbox";
+import { AjrakChip } from "./AjrakChip";
+import { AjrakSwitch } from "./AjrakSwitch";
+import { AjrakTabs } from "./AjrakTabs";
+import { AjrakTextField } from "./AjrakTextField/AjrakTextField";
 
 const TABS = [
   { value: "general", label: "General" },
@@ -21,32 +21,32 @@ const TABS = [
 function ThemePreview() {
   const [tab, setTab] = useState("general");
   return (
-    <FabricCard variant="outlined" sx={{ maxWidth: 560 }}>
+    <AjrakCard variant="outlined" sx={{ maxWidth: 560 }}>
       <CardContent sx={{ display: "grid", gap: 2 }}>
-        <FabricTabs aria-label="Workspace settings" tabs={TABS} value={tab} onChange={(_, v) => setTab(v)} />
-        <FabricTextField label="Workspace name" defaultValue="Acme" />
+        <AjrakTabs aria-label="Workspace settings" tabs={TABS} value={tab} onChange={(_, v) => setTab(v)} />
+        <AjrakTextField label="Workspace name" defaultValue="Acme" />
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-          <FabricCheckbox label="Email me a weekly summary" defaultChecked />
-          <FabricSwitch label="Public profile" defaultChecked />
+          <AjrakCheckbox label="Email me a weekly summary" defaultChecked />
+          <AjrakSwitch label="Public profile" defaultChecked />
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          <FabricChip label="Default" />
-          <FabricChip label="Primary" color="primary" />
-          <FabricChip label="Secondary" color="secondary" variant="outlined" />
+          <AjrakChip label="Default" />
+          <AjrakChip label="Primary" color="primary" />
+          <AjrakChip label="Secondary" color="secondary" variant="outlined" />
         </div>
-        <FabricAlert subVariant="runningInProgressInfo" title="Import in progress">
+        <AjrakAlert subVariant="runningInProgressInfo" title="Import in progress">
           About 2 minutes left.
-        </FabricAlert>
+        </AjrakAlert>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          <FabricButton variant="contained">Save changes</FabricButton>
-          <FabricButton variant="outlined">Cancel</FabricButton>
-          <FabricButton variant="contained" color="secondary">
+          <AjrakButton variant="contained">Save changes</AjrakButton>
+          <AjrakButton variant="outlined">Cancel</AjrakButton>
+          <AjrakButton variant="contained" color="secondary">
             Invite
-          </FabricButton>
-          <FabricButton variant="text">Learn more</FabricButton>
+          </AjrakButton>
+          <AjrakButton variant="text">Learn more</AjrakButton>
         </div>
       </CardContent>
-    </FabricCard>
+    </AjrakCard>
   );
 }
 

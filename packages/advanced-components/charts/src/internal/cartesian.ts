@@ -9,7 +9,7 @@ import {
 } from "../data";
 import { type ChartPalette, useChartPalette, useNumberFormat } from "./shared";
 
-/** The series fields Fabric reads or fills in. */
+/** The series fields Ajrak reads or fills in. */
 interface SeriesLike {
   data?: ReadonlyArray<ChartValue>;
   dataKey?: string;
@@ -19,7 +19,7 @@ interface SeriesLike {
   stack?: string;
 }
 
-/** The axis fields Fabric reads or fills in. */
+/** The axis fields Ajrak reads or fills in. */
 interface AxisLike {
   data?: ReadonlyArray<unknown>;
   dataKey?: string;
@@ -49,7 +49,7 @@ const formatCategory = (value: unknown) =>
   value instanceof Date ? value.toLocaleDateString() : value == null ? "" : String(value);
 
 /**
- * Fills in Fabric defaults for a bar or line chart: series colors (the brand color for
+ * Fills in Ajrak defaults for a bar or line chart: series colors (the brand color for
  * one series, the categorical palette in order for several), value formatting in
  * tooltips, clean value-axis ticks, and the table view's data.
  */

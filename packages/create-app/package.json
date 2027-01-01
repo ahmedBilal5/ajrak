@@ -1,20 +1,20 @@
 {
-  "name": "@fabric-kit/create-app",
+  "name": "@ajrak/create-app",
   "version": "0.9.0",
-  "description": "Start a React app with Fabric: the app shell, a theme, and a dashboard, list, detail, form and settings page. Run `npm create @fabric-kit/app@latest`.",
+  "description": "Start a React app with Ajrak: the app shell, a theme, and a dashboard, list, detail, form and settings page. Run `npm create @ajrak/app@latest`.",
   "license": "MIT",
   "author": "Ahmed Bilal",
-  "homepage": "https://ahmedbilal5.github.io/fabric/",
+  "homepage": "https://ahmedbilal5.github.io/ajrak/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ahmedBilal5/fabric.git",
+    "url": "git+https://github.com/ahmedBilal5/ajrak.git",
     "directory": "packages/create-app"
   },
   "bugs": {
-    "url": "https://github.com/ahmedBilal5/fabric/issues"
+    "url": "https://github.com/ahmedBilal5/ajrak/issues"
   },
   "keywords": [
-    "fabric",
+    "ajrak",
     "mui",
     "react",
     "starter",
@@ -24,7 +24,7 @@
   ],
   "type": "module",
   "bin": {
-    "create-fabric-app": "./bin/create-fabric-app.js"
+    "create-ajrak-app": "./bin/create-ajrak-app.js"
   },
   "files": [
     "bin",

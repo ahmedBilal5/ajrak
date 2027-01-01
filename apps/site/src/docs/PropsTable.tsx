@@ -23,7 +23,7 @@ function Markdown({ text }: { text: string }): ReactNode {
 }
 
 export interface PropsTableProps {
-  /** Filled in from `of="FabricButton"` by `remark-props.ts`. */
+  /** Filled in from `of="AjrakButton"` by `remark-props.ts`. */
   doc: ComponentDoc;
 }
 

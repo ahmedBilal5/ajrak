@@ -3,7 +3,7 @@ import type { ThemeOptions } from "@mui/material/styles";
 
 /** Frame → page: the frame has loaded, or its content changed height. */
 export interface FrameMessage {
-  type: "fabric-example:ready" | "fabric-example:height";
+  type: "ajrak-example:ready" | "ajrak-example:height";
   height: number;
   /** The width the story renders at, in px: a phone, tablet or desktop width. */
   width?: number;
@@ -12,17 +12,17 @@ export interface FrameMessage {
 }
 
 /**
- * Page → frame: draw the story with a theme built from these `createFabricTheme` options
+ * Page → frame: draw the story with a theme built from these `createAjrakTheme` options
  * instead of the site's brand (the theme builder on the Theming page).
  */
 export interface ThemeMessage {
-  type: "fabric-example:theme";
+  type: "ajrak-example:theme";
   options: ThemeOptions;
 }
 
 export function isThemeMessage(data: unknown): data is ThemeMessage {
   const message = data as ThemeMessage | null;
-  return message?.type === "fabric-example:theme" && typeof message.options === "object";
+  return message?.type === "ajrak-example:theme" && typeof message.options === "object";
 }
 
 /** Storybook's viewports that stories use, in px. */
@@ -81,5 +81,5 @@ export function frameSize(
 
 export function isFrameMessage(data: unknown): data is FrameMessage {
   const type = (data as FrameMessage | null)?.type;
-  return type === "fabric-example:ready" || type === "fabric-example:height";
+  return type === "ajrak-example:ready" || type === "ajrak-example:height";
 }

@@ -1,14 +1,14 @@
-import type { FabricStack } from "@fabric-kit/primitives";
+import type { AjrakStack } from "@ajrak/primitives";
 import type { ComponentProps, ComponentPropsWithoutRef, ReactNode } from "react";
 
 /** Who wrote a message. */
-export type FabricChatbotRole = "user" | "assistant";
+export type AjrakChatbotRole = "user" | "assistant";
 
 /** Lifecycle of an assistant message. User messages are always `"done"`. */
-export type FabricChatbotMessageStatus = "streaming" | "done" | "stopped" | "error";
+export type AjrakChatbotMessageStatus = "streaming" | "done" | "stopped" | "error";
 
 /** A link shown under an assistant answer, e.g. a doc the answer was based on. */
-export interface FabricChatbotSource {
+export interface AjrakChatbotSource {
   /** Visible link text. */
   label: string;
   /** Link target. Opens in a new tab. */
@@ -16,51 +16,51 @@ export interface FabricChatbotSource {
 }
 
 /** One message in the conversation. */
-export interface FabricChatbotMessage {
+export interface AjrakChatbotMessage {
   /** Stable id, unique within the conversation. */
   id: string;
   /** Who wrote the message. */
-  role: FabricChatbotRole;
+  role: AjrakChatbotRole;
   /** Message text. Rendered as plain text unless `renderMessageContent` is set. */
   content: string;
   /** When the message was created. */
   createdAt: Date;
   /** Assistant message state. */
-  status: FabricChatbotMessageStatus;
+  status: AjrakChatbotMessageStatus;
   /** Links shown under an assistant answer. */
-  sources?: FabricChatbotSource[];
+  sources?: AjrakChatbotSource[];
 }
 
 /** Second argument passed to `onSend`. */
-export interface FabricChatbotSendContext {
+export interface AjrakChatbotSendContext {
   /** Aborted when the user presses stop or the component unmounts. Pass it to `fetch`. */
   signal: AbortSignal;
   /** Append streamed text to the assistant's answer. Call it as tokens arrive. */
   onToken: (token: string) => void;
   /** The conversation before this question, oldest first. Useful for chat APIs. */
-  history: readonly FabricChatbotMessage[];
+  history: readonly AjrakChatbotMessage[];
 }
 
 /** What `onSend` may resolve with once the answer is complete. */
-export interface FabricChatbotReply {
+export interface AjrakChatbotReply {
   /** Full answer text. Replaces any streamed text. Omit it if you streamed with `onToken`. */
   content?: string;
   /** Links to show under the answer. */
-  sources?: FabricChatbotSource[];
+  sources?: AjrakChatbotSource[];
 }
 
 /**
  * Sends a question to your backend. Stream the answer with `context.onToken`,
- * or resolve with the full answer as a string or `FabricChatbotReply`.
+ * or resolve with the full answer as a string or `AjrakChatbotReply`.
  */
-export type FabricChatbotSendHandler = (
+export type AjrakChatbotSendHandler = (
   question: string,
-  context: FabricChatbotSendContext,
+  context: AjrakChatbotSendContext,
   // biome-ignore lint/suspicious/noConfusingVoidType: lets `async () => { ... }` handlers that return nothing type-check.
-) => Promise<FabricChatbotReply | string | undefined | void>;
+) => Promise<AjrakChatbotReply | string | undefined | void>;
 
 /** User-facing text. Override any of it to translate or rebrand the chatbot. */
-export interface FabricChatbotLabels {
+export interface AjrakChatbotLabels {
   /** Panel title. Default "Assistant". */
   title?: string;
   /** Accessible name of the launcher button. */
@@ -91,11 +91,11 @@ export interface FabricChatbotLabels {
   loadingLabel?: string;
 }
 
-/** Props for `FabricChatbot`. */
-export interface FabricChatbotProps
+/** Props for `AjrakChatbot`. */
+export interface AjrakChatbotProps
   extends Omit<ComponentPropsWithoutRef<"div">, "children" | "onError"> {
-  /** Sends a question to your backend. See `FabricChatbotSendHandler`. */
-  onSend: FabricChatbotSendHandler;
+  /** Sends a question to your backend. See `AjrakChatbotSendHandler`. */
+  onSend: AjrakChatbotSendHandler;
   /** First assistant message. Pass an empty string for none. */
   initialMessage?: string;
   /** Starter questions shown as chips before the user asks anything. */
@@ -111,11 +111,11 @@ export interface FabricChatbotProps
   /** Launcher and header icon. Defaults to a robot icon. */
   icon?: ReactNode;
   /** Render message text yourself, e.g. with a Markdown renderer. */
-  renderMessageContent?: (message: FabricChatbotMessage) => ReactNode;
+  renderMessageContent?: (message: AjrakChatbotMessage) => ReactNode;
   /** User-facing text overrides. */
-  labels?: FabricChatbotLabels;
+  labels?: AjrakChatbotLabels;
   /** Called when `onSend` throws (not when the user stops an answer). */
   onError?: (error: unknown) => void;
   /** Styles for the fixed-position root, e.g. to move it: `{ right: 'auto', left: 24 }`. */
-  sx?: ComponentProps<typeof FabricStack>["sx"];
+  sx?: ComponentProps<typeof AjrakStack>["sx"];
 }

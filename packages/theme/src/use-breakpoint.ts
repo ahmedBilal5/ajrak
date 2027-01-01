@@ -4,7 +4,7 @@ import type { Breakpoint } from "@mui/material/styles";
 type Direction = "up" | "down" | "between" | "only";
 
 /**
- * Responsive breakpoint hook tied to Fabric's breakpoint tokens.
+ * Responsive breakpoint hook tied to Ajrak's breakpoint tokens.
  *
  * @example
  * const isMobile = useBreakpoint('down', 'md');

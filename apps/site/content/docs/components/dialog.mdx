@@ -1,16 +1,16 @@
 ---
 title: Dialog
 description: A focused window for a decision or a short task, on top of the page.
-nav: Components/FabricDialog/Overview
-replaces: [components-fabricdialog--overview]
+nav: Components/AjrakDialog/Overview
+replaces: [components-ajrakdialog--overview]
 ---
 
-import * as DialogStories from "../../../../../packages/components/src/FabricDialog/FabricDialog.stories";
+import * as DialogStories from "../../../../../packages/components/src/AjrakDialog/AjrakDialog.stories";
 
-`FabricDialog` is a window over the page for a decision or a short task: a short form, a share panel, a confirmation. It's MUI's `Dialog` with `title`, `subtitle` and `titleIcon`, a close button, an `actions` list of buttons, and `confirmDelete`, which makes the reader type "DELETE" first. To ask a yes or no question from code, use [useConfirm](?path=/docs/components-useconfirm--overview). For a message that needs no decision, use [FabricSnackbar](?path=/docs/components-fabricsnackbar--overview) or [FabricAlert](?path=/docs/components-fabricalert--overview).
+`AjrakDialog` is a window over the page for a decision or a short task: a short form, a share panel, a confirmation. It's MUI's `Dialog` with `title`, `subtitle` and `titleIcon`, a close button, an `actions` list of buttons, and `confirmDelete`, which makes the reader type "DELETE" first. To ask a yes or no question from code, use [useConfirm](?path=/docs/components-useconfirm--overview). For a message that needs no decision, use [AjrakSnackbar](?path=/docs/components-ajraksnackbar--overview) or [AjrakAlert](?path=/docs/components-ajrakalert--overview).
 
 ```tsx snippet
-<FabricDialog
+<AjrakDialog
   open={open}
   onClose={close}
   title="Rename project"
@@ -19,8 +19,8 @@ import * as DialogStories from "../../../../../packages/components/src/FabricDia
     { label: "Save", variant: "contained", onClick: save, loading: saving },
   ]}
 >
-  <FabricTextField label="Name" value={name} onChange={(e) => setName(e.target.value)} />
-</FabricDialog>
+  <AjrakTextField label="Name" value={name} onChange={(e) => setName(e.target.value)} />
+</AjrakDialog>
 ```
 
 <Example of={DialogStories.Default} />
@@ -34,7 +34,7 @@ import * as DialogStories from "../../../../../packages/components/src/FabricDia
 
 ## Actions
 
-`actions` takes a list of [FabricButton](?path=/docs/components-fabricbutton--overview) props with a `label`, shown in the footer. Each can use `loading`, `tooltip` and the rest.
+`actions` takes a list of [AjrakButton](?path=/docs/components-ajrakbutton--overview) props with a `label`, shown in the footer. Each can use `loading`, `tooltip` and the rest.
 
 <Example of={DialogStories.TransferOwnership} />
 
@@ -63,7 +63,7 @@ To keep the typed value in your own state, such as a form library's, pass `delet
 
 <Example of={DialogStories.ConfirmDeleteControlled} />
 
-For a different phrase, put your own [FabricTextField](?path=/docs/components-fabrictextfield--overview) in the content and disable the action until it matches.
+For a different phrase, put your own [AjrakTextField](?path=/docs/components-ajraktextfield--overview) in the content and disable the action until it matches.
 
 <Example of={DialogStories.DualConfirmation} />
 
@@ -82,7 +82,7 @@ Below the `sm` breakpoint (600px) the dialog fills the screen. Set `responsiveFu
 
 ## Styles
 
-`paperSx` styles the dialog's panel; your keys override Fabric's.
+`paperSx` styles the dialog's panel; your keys override Ajrak's.
 
 <Example of={DialogStories.PaperSxOverride} />
 
@@ -96,4 +96,4 @@ Below the `sm` breakpoint (600px) the dialog fills the screen. Set `responsiveFu
 
 Built on MUI [`Dialog`](https://mui.com/material-ui/api/dialog/); every MUI prop works.
 
-<PropsTable of="FabricDialog" />
+<PropsTable of="AjrakDialog" />

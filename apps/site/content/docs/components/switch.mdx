@@ -1,16 +1,16 @@
 ---
 title: Switch
 description: Turn a setting on or off, taking effect straight away.
-nav: Components/FabricSwitch/Overview
-replaces: [components-fabricswitch--overview]
+nav: Components/AjrakSwitch/Overview
+replaces: [components-ajrakswitch--overview]
 ---
 
-import * as SwitchStories from "../../../../../packages/components/src/FabricSwitch/FabricSwitch.stories";
+import * as SwitchStories from "../../../../../packages/components/src/AjrakSwitch/AjrakSwitch.stories";
 
-`FabricSwitch` turns one setting on or off, and the change takes effect straight away: dark mode, notifications, a feature flag. It's MUI's `Switch` with Fabric's track and thumb, a `label` prop and `onCheckedChange`. In a form that saves with a button, use [FabricCheckbox](?path=/docs/components-fabriccheckbox--overview); to choose between options, [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview).
+`AjrakSwitch` turns one setting on or off, and the change takes effect straight away: dark mode, notifications, a feature flag. It's MUI's `Switch` with Ajrak's track and thumb, a `label` prop and `onCheckedChange`. In a form that saves with a button, use [AjrakCheckbox](?path=/docs/components-ajrakcheckbox--overview); to choose between options, [AjrakRadioGroup](?path=/docs/components-ajrakradiogroup--overview).
 
 ```tsx snippet
-<FabricSwitch label="Email notifications" checked={enabled} onCheckedChange={setEnabled} />
+<AjrakSwitch label="Email notifications" checked={enabled} onCheckedChange={setEnabled} />
 ```
 
 <Example of={SwitchStories.Default} />
@@ -57,4 +57,4 @@ Leave out `label` for a switch alone, such as in a table row, and name it with `
 
 Built on MUI [`Switch`](https://mui.com/material-ui/api/switch/); every MUI prop works.
 
-<PropsTable of="FabricSwitch" />
+<PropsTable of="AjrakSwitch" />

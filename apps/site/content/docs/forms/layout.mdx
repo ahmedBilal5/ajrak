@@ -7,21 +7,21 @@ replaces: [forms-layout--overview]
 
 import * as Stories from "../../../../../packages/forms/docs/Layout.stories";
 
-Four pieces give every form the same rhythm: `FabricForm` around everything, `FabricFormSection` for each group of fields, `FabricFormRow` for short fields side by side, and `FabricFormActions` at the end.
+Four pieces give every form the same rhythm: `AjrakForm` around everything, `AjrakFormSection` for each group of fields, `AjrakFormRow` for short fields side by side, and `AjrakFormActions` at the end.
 
 <Example of={Stories.Section} />
 
 ```tsx snippet
-<FabricForm form={form} onSubmit={save}>
-  <FabricFormSection title="Billing address" description="Shown on invoices.">
-    <FabricFormTextField<Address> name="line1" label="Street address" />
-    <FabricFormRow columns={[2, 1]}>
-      <FabricFormTextField<Address> name="city" label="City" />
-      <FabricFormTextField<Address> name="postalCode" label="Postal code" />
-    </FabricFormRow>
-  </FabricFormSection>
-  <FabricFormActions onCancel={close} submitLabel="Save address" />
-</FabricForm>
+<AjrakForm form={form} onSubmit={save}>
+  <AjrakFormSection title="Billing address" description="Shown on invoices.">
+    <AjrakFormTextField<Address> name="line1" label="Street address" />
+    <AjrakFormRow columns={[2, 1]}>
+      <AjrakFormTextField<Address> name="city" label="City" />
+      <AjrakFormTextField<Address> name="postalCode" label="Postal code" />
+    </AjrakFormRow>
+  </AjrakFormSection>
+  <AjrakFormActions onCancel={close} submitLabel="Save address" />
+</AjrakForm>
 ```
 
 ## When to use what
@@ -49,19 +49,19 @@ Four pieces give every form the same rhythm: `FabricForm` around everything, `Fa
 
 ## Actions
 
-`FabricFormActions` reads the form: Save shows a spinner while `onSubmit` runs and is disabled when the form is. `sticky` pins the bar to the bottom of the scrolling area and shows "Unsaved changes" once something's edited. `start` puts content on the other side, such as a destructive action.
+`AjrakFormActions` reads the form: Save shows a spinner while `onSubmit` runs and is disabled when the form is. `sticky` pins the bar to the bottom of the scrolling area and shows "Unsaved changes" once something's edited. `start` puts content on the other side, such as a destructive action.
 
 <Example of={Stories.StickyActions} />
 <Example of={Stories.ActionsWithStart} />
 
 ## Error summary and save errors
 
-After a failed submit, `FabricForm` lists every problem at the top. Each item focuses its field. If `onSubmit` throws, its message shows in the same place.
+After a failed submit, `AjrakForm` lists every problem at the top. Each item focuses its field. If `onSubmit` throws, its message shows in the same place.
 
 <Example of={Stories.ErrorSummary} />
 <Example of={Stories.SaveError} />
 
-Turn the summary off with `errorSummary={false}` on short forms (one to three fields), or place `FabricFormErrorSummary` yourself.
+Turn the summary off with `errorSummary={false}` on short forms (one to three fields), or place `AjrakFormErrorSummary` yourself.
 
 ## Accessibility
 
@@ -71,20 +71,20 @@ Turn the summary off with `errorSummary={false}` on short forms (one to three fi
 
 ## API
 
-MUI has no form layout components. These are built with `Box` and Fabric tokens, and only add layout: the inputs inside are your usual Fabric inputs.
+MUI has no form layout components. These are built with `Box` and Ajrak tokens, and only add layout: the inputs inside are your usual Ajrak inputs.
 
-### FabricFormSection
+### AjrakFormSection
 
-<PropsTable of="FabricFormSection" />
+<PropsTable of="AjrakFormSection" />
 
-### FabricFormRow
+### AjrakFormRow
 
-<PropsTable of="FabricFormRow" />
+<PropsTable of="AjrakFormRow" />
 
-### FabricFormActions
+### AjrakFormActions
 
-<PropsTable of="FabricFormActions" />
+<PropsTable of="AjrakFormActions" />
 
-### FabricFormErrorSummary
+### AjrakFormErrorSummary
 
-<PropsTable of="FabricFormErrorSummary" />
+<PropsTable of="AjrakFormErrorSummary" />

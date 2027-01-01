@@ -7,57 +7,57 @@ replaces: [primitives--index]
 
 import * as PrimitivesStories from "../../../../../packages/primitives/docs/Primitives.stories";
 
-The layout and text primitives in `@fabric-kit/primitives`. Pick one by what you're laying out; each name links to its page.
+The layout and text primitives in `@ajrak/primitives`. Pick one by what you're laying out; each name links to its page.
 
 ## Layout containers
 
 | Primitive | When to use |
 |---|---|
-| [`FabricSurface`](?path=/docs/primitives-fabricsurface--docs) | A themed content area: elevated, tinted or outlined. Wraps MUI `Paper`. |
-| [`FabricContainer`](?path=/docs/primitives-utilities--docs) | Limits a page or section's width at each breakpoint. MUI `Container`. |
+| [`AjrakSurface`](?path=/docs/primitives-ajraksurface--docs) | A themed content area: elevated, tinted or outlined. Wraps MUI `Paper`. |
+| [`AjrakContainer`](?path=/docs/primitives-utilities--docs) | Limits a page or section's width at each breakpoint. MUI `Container`. |
 
 ## Flex layouts
 
 | Primitive | When to use |
 |---|---|
-| [`FabricStack`](?path=/docs/primitives-fabricstack--docs) | A column of items with a gap from the spacing scale. |
-| [`FabricInline`](?path=/docs/primitives-fabricinline--docs) | A wrapping row with items centered vertically: chips, tags, icon-and-label pairs. |
-| [`FabricCenter`](?path=/docs/primitives-utilities--docs) | Centers its children on both axes. |
-| [`FabricFlex`](?path=/docs/primitives-fabricflex--docs) | Any flex layout: `direction`, `align`, `justify`, `wrap` and `gap`. For when Stack, Inline and Center don't fit. |
-| [`FabricGrid`](?path=/docs/primitives-fabricgrid--docs) | A CSS grid with responsive columns, rows and gap. |
+| [`AjrakStack`](?path=/docs/primitives-ajrakstack--docs) | A column of items with a gap from the spacing scale. |
+| [`AjrakInline`](?path=/docs/primitives-ajrakinline--docs) | A wrapping row with items centered vertically: chips, tags, icon-and-label pairs. |
+| [`AjrakCenter`](?path=/docs/primitives-utilities--docs) | Centers its children on both axes. |
+| [`AjrakFlex`](?path=/docs/primitives-ajrakflex--docs) | Any flex layout: `direction`, `align`, `justify`, `wrap` and `gap`. For when Stack, Inline and Center don't fit. |
+| [`AjrakGrid`](?path=/docs/primitives-ajrakgrid--docs) | A CSS grid with responsive columns, rows and gap. |
 
 ## Text and spacing
 
 | Primitive | When to use |
 |---|---|
-| [`FabricText`](?path=/docs/primitives-fabrictext--docs) | Text in Fabric's type scale, with `size`, `textVariant` and `truncate`. Wraps MUI `Typography`. |
-| [`FabricDivider`](?path=/docs/primitives-fabricdivider--docs) | A horizontal or vertical rule, with `spacing` from the scale. |
-| [`FabricGrow`](?path=/docs/primitives-utilities--docs) | Fills the space left in a flex row (`flex: 1`). |
-| [`FabricSpacer`](?path=/docs/primitives-utilities--docs) | Empty space between flex items, of a fixed size or filling what's left. Hidden from screen readers. |
+| [`AjrakText`](?path=/docs/primitives-ajraktext--docs) | Text in Ajrak's type scale, with `size`, `textVariant` and `truncate`. Wraps MUI `Typography`. |
+| [`AjrakDivider`](?path=/docs/primitives-ajrakdivider--docs) | A horizontal or vertical rule, with `spacing` from the scale. |
+| [`AjrakGrow`](?path=/docs/primitives-utilities--docs) | Fills the space left in a flex row (`flex: 1`). |
+| [`AjrakSpacer`](?path=/docs/primitives-utilities--docs) | Empty space between flex items, of a fixed size or filling what's left. Hidden from screen readers. |
 
 ## Responsive visibility
 
 | Primitive | When to use |
 |---|---|
-| [`FabricShow`](?path=/docs/primitives-fabricvisibility--docs) | Shows its children only from a breakpoint up, or below one. CSS only, so no layout shift. |
-| [`FabricHide`](?path=/docs/primitives-fabricvisibility--docs) | Hides its children from a breakpoint up, or below one. CSS only. |
+| [`AjrakShow`](?path=/docs/primitives-ajrakvisibility--docs) | Shows its children only from a breakpoint up, or below one. CSS only, so no layout shift. |
+| [`AjrakHide`](?path=/docs/primitives-ajrakvisibility--docs) | Hides its children from a breakpoint up, or below one. CSS only. |
 
 ## Choosing a primitive
 
 If you want to:
 
-- **Center both axes** → [`FabricCenter`](?path=/docs/primitives-utilities--docs)
-- **Column of items with gap** → [`FabricStack`](?path=/docs/primitives-fabricstack--docs)
-- **Wrapping row, centered vertically** → [`FabricInline`](?path=/docs/primitives-fabricinline--docs)
-- **Any other flex layout** → [`FabricFlex`](?path=/docs/primitives-fabricflex--docs)
-- **CSS grid layout** → [`FabricGrid`](?path=/docs/primitives-fabricgrid--docs)
-- **Elevated, tinted or bordered area** → [`FabricSurface`](?path=/docs/primitives-fabricsurface--docs)
-- **Limit a page's width** → [`FabricContainer`](?path=/docs/primitives-utilities--docs)
-- **Typography** → [`FabricText`](?path=/docs/primitives-fabrictext--docs)
-- **Fill leftover space** → [`FabricGrow`](?path=/docs/primitives-utilities--docs)
-- **Empty gap between two items** → [`FabricSpacer`](?path=/docs/primitives-utilities--docs)
-- **A rule between sections** → [`FabricDivider`](?path=/docs/primitives-fabricdivider--docs)
-- **Show or hide at a breakpoint** → [`FabricShow` / `FabricHide`](?path=/docs/primitives-fabricvisibility--docs)
+- **Center both axes** → [`AjrakCenter`](?path=/docs/primitives-utilities--docs)
+- **Column of items with gap** → [`AjrakStack`](?path=/docs/primitives-ajrakstack--docs)
+- **Wrapping row, centered vertically** → [`AjrakInline`](?path=/docs/primitives-ajrakinline--docs)
+- **Any other flex layout** → [`AjrakFlex`](?path=/docs/primitives-ajrakflex--docs)
+- **CSS grid layout** → [`AjrakGrid`](?path=/docs/primitives-ajrakgrid--docs)
+- **Elevated, tinted or bordered area** → [`AjrakSurface`](?path=/docs/primitives-ajraksurface--docs)
+- **Limit a page's width** → [`AjrakContainer`](?path=/docs/primitives-utilities--docs)
+- **Typography** → [`AjrakText`](?path=/docs/primitives-ajraktext--docs)
+- **Fill leftover space** → [`AjrakGrow`](?path=/docs/primitives-utilities--docs)
+- **Empty gap between two items** → [`AjrakSpacer`](?path=/docs/primitives-utilities--docs)
+- **A rule between sections** → [`AjrakDivider`](?path=/docs/primitives-ajrakdivider--docs)
+- **Show or hide at a breakpoint** → [`AjrakShow` / `AjrakHide`](?path=/docs/primitives-ajrakvisibility--docs)
 
 ## Every primitive
 

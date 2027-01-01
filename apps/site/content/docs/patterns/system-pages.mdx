@@ -4,12 +4,12 @@ description: Not found, forbidden, server error and maintenance pages, with plai
 nav: Patterns/System pages
 ---
 
-import * as SystemStories from "../../../../../packages/patterns/docs/FabricSystemPage.stories";
+import * as SystemStories from "../../../../../packages/patterns/docs/AjrakSystemPage.stories";
 
-`FabricSystemPage` covers the pages an app shows when it can't show what was asked for. Each `kind` comes with a status code or icon, plain-language copy and the actions people need next. Override any of them.
+`AjrakSystemPage` covers the pages an app shows when it can't show what was asked for. Each `kind` comes with a status code or icon, plain-language copy and the actions people need next. Override any of them.
 
 ```bash
-pnpm add @fabric-kit/patterns
+pnpm add @ajrak/patterns
 ```
 
 | `kind` | When | Default actions |
@@ -25,7 +25,7 @@ pnpm add @fabric-kit/patterns
 Use it for your router's catch-all route. Pass `onHome` to navigate with your router instead of a full page load.
 
 ```tsx snippet
-<Route path="*" element={<FabricSystemPage kind="not-found" onHome={() => navigate('/')} />} />
+<Route path="*" element={<AjrakSystemPage kind="not-found" onHome={() => navigate('/')} />} />
 ```
 
 <Example of={SystemStories.NotFound} />
@@ -43,7 +43,7 @@ Use it in an error boundary. `onRetry` runs for "Try again" (the default reloads
 ```tsx snippet
 <ErrorBoundary
   fallbackRender={({ resetErrorBoundary }) => (
-    <FabricSystemPage kind="server-error" onRetry={resetErrorBoundary} reference={requestId} />
+    <AjrakSystemPage kind="server-error" onRetry={resetErrorBoundary} reference={requestId} />
   )}
 >
   <App />
@@ -60,7 +60,7 @@ Use it in an error boundary. `onRetry` runs for "Try again" (the default reloads
 
 ## Inside the app shell
 
-Without `fullHeight`, the page centers in its container, so it can fill the content area of `FabricAppShell` while the sidebar and top bar stay usable.
+Without `fullHeight`, the page centers in its container, so it can fill the content area of `AjrakAppShell` while the sidebar and top bar stay usable.
 
 <Example of={SystemStories.InsideContent} />
 
@@ -85,4 +85,4 @@ Without `fullHeight`, the page centers in its container, so it can fill the cont
 
 ## API
 
-<PropsTable of="FabricSystemPage" />
+<PropsTable of="AjrakSystemPage" />

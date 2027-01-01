@@ -1,4 +1,4 @@
-import { useMaybeConfirm } from "@fabric-kit/components";
+import { useMaybeConfirm } from "@ajrak/components";
 import { type ReactNode, useCallback, useEffect, useRef } from "react";
 
 export interface UseUnsavedChangesOptions {
@@ -26,14 +26,14 @@ export interface UseUnsavedChangesResult {
  *
  * While `when` is true, closing or reloading the tab shows the browser's own
  * "Leave site?" prompt. For in-app navigation, call `confirmLeave()`: it opens a
- * Fabric confirm dialog (with a `FabricConfirmProvider` above) or falls back to
+ * Ajrak confirm dialog (with a `AjrakConfirmProvider` above) or falls back to
  * `window.confirm`. Router-agnostic: wire it to React Router's `useBlocker`, Next's
  * router events, or your own links.
  *
  * @example
  * ```tsx
  * const { confirmLeave } = useUnsavedChanges(form.formState.isDirty);
- * <FabricButton onClick={async () => { if (await confirmLeave()) navigate(-1); }}>Cancel</FabricButton>
+ * <AjrakButton onClick={async () => { if (await confirmLeave()) navigate(-1); }}>Cancel</AjrakButton>
  * ```
  */
 export function useUnsavedChanges(

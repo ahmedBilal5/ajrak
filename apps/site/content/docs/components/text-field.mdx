@@ -1,16 +1,16 @@
 ---
 title: Text field
 description: A labeled input for text, with helper text, errors and adornments.
-nav: Components/FabricTextField/Overview
-replaces: [components-fabrictextfield--overview]
+nav: Components/AjrakTextField/Overview
+replaces: [components-ajraktextfield--overview]
 ---
 
-import * as TextFieldStories from "../../../../../packages/components/src/FabricTextField/FabricTextField.stories";
+import * as TextFieldStories from "../../../../../packages/components/src/AjrakTextField/AjrakTextField.stories";
 
-`FabricTextField` is the input for text: names, email addresses, notes, numbers and search. It's MUI's `TextField` with a `label` that takes any content, a search mode and a stepper for numbers. Its styles come from the theme, so plain MUI `TextField`, [FabricSelect](?path=/docs/components-fabricselect--overview) and the pickers match it. For a fixed list of answers, use `FabricSelect`; for passwords, phone numbers and codes, the fields under Components.
+`AjrakTextField` is the input for text: names, email addresses, notes, numbers and search. It's MUI's `TextField` with a `label` that takes any content, a search mode and a stepper for numbers. Its styles come from the theme, so plain MUI `TextField`, [AjrakSelect](?path=/docs/components-ajrakselect--overview) and the pickers match it. For a fixed list of answers, use `AjrakSelect`; for passwords, phone numbers and codes, the fields under Components.
 
 ```tsx snippet
-<FabricTextField label="Email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+<AjrakTextField label="Email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
 ```
 
 <Example of={TextFieldStories.Default} />
@@ -71,4 +71,4 @@ Pass a `startAdornment` or `endAdornment` in `slotProps.input`. An icon button a
 
 Built on MUI [`TextField`](https://mui.com/material-ui/api/text-field/); every MUI prop works.
 
-<PropsTable of="FabricTextField" />
+<PropsTable of="AjrakTextField" />

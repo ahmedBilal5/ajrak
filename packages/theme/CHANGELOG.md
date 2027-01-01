@@ -1,4 +1,4 @@
-# @fabric-kit/theme
+# @ajrak/theme
 
 ## 0.9.0
 

@@ -13,7 +13,7 @@ import ts from "typescript";
 export interface StoryInfo {
   /** The export name: `AllVariants`. */
   exportName: string;
-  /** Storybook's story id: `components-fabricbutton--all-variants`. */
+  /** Storybook's story id: `components-ajrakbutton--all-variants`. */
   id: string;
   /** Display name: the story's `name`, or the export name in words. */
   name: string;

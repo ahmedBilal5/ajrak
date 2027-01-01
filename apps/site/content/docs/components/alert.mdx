@@ -1,18 +1,18 @@
 ---
 title: Alert
 description: A short, important message that draws attention without interrupting the task.
-nav: Components/FabricAlert/Overview
-replaces: [components-fabricalert--overview]
+nav: Components/AjrakAlert/Overview
+replaces: [components-ajrakalert--overview]
 ---
 
-import * as AlertStories from "../../../../../packages/components/src/FabricAlert/FabricAlert.stories";
+import * as AlertStories from "../../../../../packages/components/src/AjrakAlert/AjrakAlert.stories";
 
-`FabricAlert` shows a short message in the page: an import that failed, a quota warning, the errors in a form. It's MUI's `Alert` with `subVariant` for the message's meaning, a `title`, and optional `collapsible` and `autoHideMs`. For a one-line notice, use [FabricInformationBar](?path=/docs/components-fabricinformationbar--docs). For a message that floats over the page, use [FabricSnackbar](?path=/docs/components-fabricsnackbar--overview); for one that needs a decision, [FabricDialog](?path=/docs/components-fabricdialog--overview). For an error on one field, use the field's `error` and `helperText`.
+`AjrakAlert` shows a short message in the page: an import that failed, a quota warning, the errors in a form. It's MUI's `Alert` with `subVariant` for the message's meaning, a `title`, and optional `collapsible` and `autoHideMs`. For a one-line notice, use [AjrakInformationBar](?path=/docs/components-ajrakinformationbar--docs). For a message that floats over the page, use [AjrakSnackbar](?path=/docs/components-ajraksnackbar--overview); for one that needs a decision, [AjrakDialog](?path=/docs/components-ajrakdialog--overview). For an error on one field, use the field's `error` and `helperText`.
 
 ```tsx snippet
-<FabricAlert subVariant="criticalUrgent" title="Import failed">
+<AjrakAlert subVariant="criticalUrgent" title="Import failed">
   3 rows have no email address.
-</FabricAlert>
+</AjrakAlert>
 ```
 
 <Example of={AlertStories.Default} />
@@ -76,4 +76,4 @@ The message can be any content: lists, links, code.
 
 Built on MUI [`Alert`](https://mui.com/material-ui/api/alert/); every MUI prop works except `severity`, `color` and `iconMapping`, which `subVariant` replaces.
 
-<PropsTable of="FabricAlert" />
+<PropsTable of="AjrakAlert" />

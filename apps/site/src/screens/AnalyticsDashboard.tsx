@@ -1,29 +1,20 @@
+import { AjrakAreaChart, AjrakChartCard, AjrakPieChart, AjrakStatCard } from "@ajrak/charts";
+import { AjrakEmptyState, AjrakTag, AjrakToastProvider, useToast } from "@ajrak/components";
+import { AjrakDatagrid } from "@ajrak/datagrid";
+import BarChartOutlined from "@ajrak/icons/BarChartOutlined";
+import Inventory2Outlined from "@ajrak/icons/Inventory2Outlined";
+import PeopleOutlined from "@ajrak/icons/PeopleOutlined";
+import ReceiptLongOutlined from "@ajrak/icons/ReceiptLongOutlined";
+import SettingsOutlined from "@ajrak/icons/SettingsOutlined";
+import SpaceDashboardOutlined from "@ajrak/icons/SpaceDashboardOutlined";
 import {
-  FabricAreaChart,
-  FabricChartCard,
-  FabricPieChart,
-  FabricStatCard,
-} from "@fabric-kit/charts";
-import { FabricEmptyState, FabricTag, FabricToastProvider, useToast } from "@fabric-kit/components";
-import { FabricDatagrid } from "@fabric-kit/datagrid";
-import BarChartOutlined from "@fabric-kit/icons/BarChartOutlined";
-import Inventory2Outlined from "@fabric-kit/icons/Inventory2Outlined";
-import PeopleOutlined from "@fabric-kit/icons/PeopleOutlined";
-import ReceiptLongOutlined from "@fabric-kit/icons/ReceiptLongOutlined";
-import SettingsOutlined from "@fabric-kit/icons/SettingsOutlined";
-import SpaceDashboardOutlined from "@fabric-kit/icons/SpaceDashboardOutlined";
-import {
-  FabricAppShell,
-  FabricNotificationDrawer,
+  AjrakAppShell,
+  AjrakNotificationDrawer,
   type NavigationItem,
   type NotificationItem,
-} from "@fabric-kit/layout";
-import {
-  FabricDashboardGrid,
-  FabricDashboardItem,
-  FabricDashboardPage,
-} from "@fabric-kit/patterns";
-import { useBreakpoint } from "@fabric-kit/theme";
+} from "@ajrak/layout";
+import { AjrakDashboardGrid, AjrakDashboardItem, AjrakDashboardPage } from "@ajrak/patterns";
+import { useBreakpoint } from "@ajrak/theme";
 import Box from "@mui/material/Box";
 import type { GridColDef } from "@mui/x-data-grid";
 import { useEffect, useState } from "react";
@@ -93,7 +84,7 @@ const COLUMNS: GridColDef<OrderRow>[] = [
     headerName: "Status",
     width: 120,
     renderCell: ({ value }) => (
-      <FabricTag
+      <AjrakTag
         variant="indicator"
         color={STATUS_COLOR[value as OrderRow["status"]]}
         label={value}
@@ -144,12 +135,12 @@ const NOTIFICATIONS: NotificationItem[] = [
   },
 ];
 
-/** A store's analytics overview: FabricDashboardPage, stat cards, charts and the grid. */
+/** A store's analytics overview: AjrakDashboardPage, stat cards, charts and the grid. */
 export function AnalyticsDashboard() {
   return (
-    <FabricToastProvider>
+    <AjrakToastProvider>
       <Dashboard />
-    </FabricToastProvider>
+    </AjrakToastProvider>
   );
 }
 
@@ -178,7 +169,7 @@ function Dashboard() {
 
   const last = REVENUE.length - 1;
   const ordersGrid = (
-    <FabricDatagrid
+    <AjrakDatagrid
       sx={{ "& .MuiDataGrid-container--top": { position: "relative" } }}
       rows={ORDERS}
       columns={COLUMNS}
@@ -198,7 +189,7 @@ function Dashboard() {
         "& > div > div, & main": { minHeight: 0 },
       }}
     >
-      <FabricAppShell
+      <AjrakAppShell
         sidebarOpen={isMobile ? mobileOpen : desktopOpen}
         onSidebarOpenChange={isMobile ? setMobileOpen : setDesktopOpen}
         sidebarProps={{
@@ -225,23 +216,23 @@ function Dashboard() {
         }}
       >
         {selected === "orders" ? (
-          <FabricDashboardPage
+          <AjrakDashboardPage
             title="Orders"
             titleComponent="h3"
             description="Acme Store, this week"
             sx={{ p: 3 }}
           >
             {ordersGrid}
-          </FabricDashboardPage>
+          </AjrakDashboardPage>
         ) : selected !== "overview" ? (
-          <FabricEmptyState
+          <AjrakEmptyState
             titleComponent="h3"
             title={page.label}
             description="This demo has only the Overview and Orders pages."
             sx={{ m: "auto" }}
           />
         ) : (
-          <FabricDashboardPage
+          <AjrakDashboardPage
             title="Overview"
             titleComponent="h3"
             description="Acme Store, last 12 weeks"
@@ -250,9 +241,9 @@ function Dashboard() {
             refreshing={refreshing}
             sx={{ p: 3 }}
           >
-            <FabricDashboardGrid>
-              <FabricDashboardItem size="third">
-                <FabricStatCard
+            <AjrakDashboardGrid>
+              <AjrakDashboardItem size="third">
+                <AjrakStatCard
                   label="Revenue this week"
                   value={REVENUE[last]}
                   previousValue={REVENUE[last - 1]}
@@ -260,9 +251,9 @@ function Dashboard() {
                   valueFormat={usd}
                   trend={REVENUE}
                 />
-              </FabricDashboardItem>
-              <FabricDashboardItem size="third">
-                <FabricStatCard
+              </AjrakDashboardItem>
+              <AjrakDashboardItem size="third">
+                <AjrakStatCard
                   label="Orders this week"
                   value={ORDERS_PER_WEEK[last]}
                   previousValue={ORDERS_PER_WEEK[last - 1]}
@@ -270,53 +261,49 @@ function Dashboard() {
                   trend={ORDERS_PER_WEEK}
                   trendType="bar"
                 />
-              </FabricDashboardItem>
-              <FabricDashboardItem size="third">
-                <FabricStatCard
+              </AjrakDashboardItem>
+              <AjrakDashboardItem size="third">
+                <AjrakStatCard
                   label="Average order"
                   value={REVENUE[last] / ORDERS_PER_WEEK[last]}
                   previousValue={REVENUE[last - 1] / ORDERS_PER_WEEK[last - 1]}
                   comparisonLabel="vs last week"
                   valueFormat={{ style: "currency", currency: "USD" }}
                 />
-              </FabricDashboardItem>
+              </AjrakDashboardItem>
 
-              <FabricDashboardItem size="twoThirds">
-                <FabricChartCard headingLevel="h4" title="Weekly revenue" description="USD">
-                  <FabricAreaChart
+              <AjrakDashboardItem size="twoThirds">
+                <AjrakChartCard headingLevel="h4" title="Weekly revenue" description="USD">
+                  <AjrakAreaChart
                     loading={refreshing}
                     height={220}
                     valueFormat={usd}
                     xAxis={[{ data: WEEKS, scaleType: "point", valueFormatter: shortDate }]}
                     series={[{ label: "Revenue", data: REVENUE }]}
                   />
-                </FabricChartCard>
-              </FabricDashboardItem>
-              <FabricDashboardItem size="third">
-                <FabricChartCard
-                  headingLevel="h4"
-                  title="Orders by channel"
-                  description="This week"
-                >
-                  <FabricPieChart
+                </AjrakChartCard>
+              </AjrakDashboardItem>
+              <AjrakDashboardItem size="third">
+                <AjrakChartCard headingLevel="h4" title="Orders by channel" description="This week">
+                  <AjrakPieChart
                     loading={refreshing}
                     data={CHANNELS}
                     centerLabel="Orders"
                     height={200}
                   />
-                </FabricChartCard>
-              </FabricDashboardItem>
+                </AjrakChartCard>
+              </AjrakDashboardItem>
 
-              <FabricDashboardItem size="full">
-                <FabricChartCard headingLevel="h4" title="Recent orders" tableToggle={false}>
+              <AjrakDashboardItem size="full">
+                <AjrakChartCard headingLevel="h4" title="Recent orders" tableToggle={false}>
                   {ordersGrid}
-                </FabricChartCard>
-              </FabricDashboardItem>
-            </FabricDashboardGrid>
-          </FabricDashboardPage>
+                </AjrakChartCard>
+              </AjrakDashboardItem>
+            </AjrakDashboardGrid>
+          </AjrakDashboardPage>
         )}
-      </FabricAppShell>
-      <FabricNotificationDrawer
+      </AjrakAppShell>
+      <AjrakNotificationDrawer
         open={notificationsOpen}
         onClose={() => setNotificationsOpen(false)}
         // Stay inside the sheet instead of covering the landing page.

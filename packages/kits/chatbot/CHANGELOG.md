@@ -1,4 +1,4 @@
-# @fabric-kit/chatbot
+# @ajrak/chatbot
 
 ## 0.9.0
 

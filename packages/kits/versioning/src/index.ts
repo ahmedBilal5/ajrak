@@ -1,9 +1,9 @@
-export { FabricVersionHistoryDrawer } from "./FabricVersionHistoryDrawer/FabricVersionHistoryDrawer";
+export { AjrakVersionHistoryDrawer } from "./AjrakVersionHistoryDrawer/AjrakVersionHistoryDrawer";
 export { formatVersionTimestamp, groupVersions } from "./helpers";
 export type {
-  FabricVersion,
-  FabricVersionGroup,
-  FabricVersionHistoryDrawerProps,
-  FabricVersionHistoryLabels,
-  FabricVersionStatus,
+  AjrakVersion,
+  AjrakVersionGroup,
+  AjrakVersionHistoryDrawerProps,
+  AjrakVersionHistoryLabels,
+  AjrakVersionStatus,
 } from "./types";

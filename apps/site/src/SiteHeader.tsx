@@ -28,27 +28,18 @@ export function SiteHeader({ current }: { current?: "docs" }) {
 
 function Wordmark() {
   return (
-    <a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Fabric home">
+    <a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Ajrak home">
       <svg viewBox="0 0 48 48" width="28" height="28" aria-hidden="true">
-        <g className="wordmark__weft">
-          <rect x="6" y="12" width="36" height="6" rx="3" />
-          <rect x="6" y="21" width="36" height="6" rx="3" />
-          <rect x="6" y="30" width="36" height="6" rx="3" />
-        </g>
-        <g className="wordmark__warp">
-          <rect x="12" y="6" width="6" height="36" rx="3" />
-          <rect x="21" y="6" width="6" height="36" rx="3" />
-          <rect x="30" y="6" width="6" height="36" rx="3" />
-        </g>
-        <g className="wordmark__weft">
-          <rect x="10" y="12" width="10" height="6" />
-          <rect x="28" y="12" width="10" height="6" />
-          <rect x="19" y="21" width="10" height="6" />
-          <rect x="10" y="30" width="10" height="6" />
-          <rect x="28" y="30" width="10" height="6" />
-        </g>
+        <polygon
+          className="wordmark__tile"
+          points="24.00,1.00 30.74,7.74 40.26,7.74 40.26,17.26 47.00,24.00 40.26,30.74 40.26,40.26 30.74,40.26 24.00,47.00 17.26,40.26 7.74,40.26 7.74,30.74 1.00,24.00 7.74,17.26 7.74,7.74 17.26,7.74"
+        />
+        <polygon
+          className="wordmark__star"
+          points="28.97,11.99 28.38,19.62 36.01,19.03 30.20,24.00 36.01,28.97 28.38,28.38 28.97,36.01 24.00,30.20 19.03,36.01 19.62,28.38 11.99,28.97 17.80,24.00 11.99,19.03 19.62,19.62 19.03,11.99 24.00,17.80"
+        />
       </svg>
-      Fabric
+      Ajrak
     </a>
   );
 }

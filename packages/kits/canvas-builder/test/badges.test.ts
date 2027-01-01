@@ -1,4 +1,4 @@
-import { labels } from "@fabric-kit/design-tokens";
+import { labels } from "@ajrak/design-tokens";
 import { describe, expect, it } from "vitest";
 import { BADGE_PALETTES, getBadgeTextColor, normalizeBadge } from "../src/utils/badges";
 
@@ -21,7 +21,7 @@ describe("badges", () => {
     );
   });
 
-  it("maps badge palettes to Fabric tokens", () => {
+  it("maps badge palettes to Ajrak tokens", () => {
     expect(BADGE_PALETTES.purple).toEqual({
       bg: `color-mix(in srgb, ${labels.purple} 14%, var(--mui-palette-background-paper))`,
       border: labels.purple,

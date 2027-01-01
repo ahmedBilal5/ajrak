@@ -1,1 +1,0 @@
-export { FabricGlobalSearch } from "./FabricGlobalSearch";

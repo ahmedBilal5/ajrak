@@ -1,17 +1,17 @@
-# @fabric-kit/forms
+# @ajrak/forms
 
-Fabric's inputs bound to [React Hook Form](https://react-hook-form.com), with [Zod](https://zod.dev) validation, form sections, a Save bar, an error summary and a step-by-step wizard.
+Ajrak's inputs bound to [React Hook Form](https://react-hook-form.com), with [Zod](https://zod.dev) validation, form sections, a Save bar, an error summary and a step-by-step wizard.
 
-Part of [Fabric](https://ahmedbilal5.github.io/fabric/), a free, open-source design system on top of MUI.
+Part of [Ajrak](https://ahmedbilal5.github.io/ajrak/), a free, open-source design system on top of MUI.
 
 ```bash
-pnpm add @fabric-kit/forms react-hook-form zod @mui/x-date-pickers @mui/material @emotion/react @emotion/styled
+pnpm add @ajrak/forms react-hook-form zod @mui/x-date-pickers @mui/material @emotion/react @emotion/styled
 ```
 
-Set up the theme first: see [Installation](https://ahmedbilal5.github.io/fabric/docs/foundations/installation/).
+Set up the theme first: see [Installation](https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/).
 
 ```tsx
-import { FabricForm, FabricFormActions, FabricFormTextField, zodResolver } from "@fabric-kit/forms";
+import { AjrakForm, AjrakFormActions, AjrakFormTextField, zodResolver } from "@ajrak/forms";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -21,17 +21,17 @@ type Values = z.infer<typeof schema>;
 export function ContactForm() {
   const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { email: "" } });
   return (
-    <FabricForm form={form} onSubmit={(values) => api.saveContact(values)}>
-      <FabricFormTextField<Values> name="email" label="Email" type="email" />
-      <FabricFormActions submitLabel="Save" />
-    </FabricForm>
+    <AjrakForm form={form} onSubmit={(values) => api.saveContact(values)}>
+      <AjrakFormTextField<Values> name="email" label="Email" type="email" />
+      <AjrakFormActions submitLabel="Save" />
+    </AjrakForm>
   );
 }
 ```
 
 Import React Hook Form's own APIs, such as `useForm` and `useFieldArray`, from `react-hook-form`. This package exports `zodResolver` from `@hookform/resolvers`.
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/forms/overview/](https://ahmedbilal5.github.io/fabric/docs/forms/overview/)
+Documentation: [https://ahmedbilal5.github.io/ajrak/docs/forms/overview/](https://ahmedbilal5.github.io/ajrak/docs/forms/overview/)
 
 ## License
 

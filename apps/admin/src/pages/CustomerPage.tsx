@@ -1,18 +1,18 @@
 import {
-  FabricActivityFeed,
-  FabricButton,
-  FabricEmptyState,
-  FabricMeter,
-  FabricStatus,
-  type FabricStatusColor,
+  AjrakActivityFeed,
+  AjrakButton,
+  AjrakEmptyState,
+  AjrakMeter,
+  AjrakStatus,
+  type AjrakStatusColor,
   parsePhone,
   useConfirm,
   useToast,
-} from "@fabric-kit/components";
-import { FabricDatagrid } from "@fabric-kit/datagrid";
-import { spacing } from "@fabric-kit/design-tokens";
-import Edit from "@fabric-kit/icons/Edit";
-import { FabricDetailPage } from "@fabric-kit/patterns";
+} from "@ajrak/components";
+import { AjrakDatagrid } from "@ajrak/datagrid";
+import { spacing } from "@ajrak/design-tokens";
+import Edit from "@ajrak/icons/Edit";
+import { AjrakDetailPage } from "@ajrak/patterns";
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 import type { GridColDef } from "@mui/x-data-grid";
@@ -44,7 +44,7 @@ const money = new Intl.NumberFormat("en-US", {
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 const month = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" });
 
-const INVOICE_STATUS: Record<InvoiceStatus, { label: string; color: FabricStatusColor }> = {
+const INVOICE_STATUS: Record<InvoiceStatus, { label: string; color: AjrakStatusColor }> = {
   paid: { label: "Paid", color: "success" },
   open: { label: "Open", color: "running" },
   overdue: { label: "Overdue", color: "error" },
@@ -64,7 +64,7 @@ const INVOICE_COLUMNS: GridColDef<Invoice>[] = [
     headerName: "Status",
     width: 120,
     renderCell: ({ row }) => (
-      <FabricStatus
+      <AjrakStatus
         status={INVOICE_STATUS[row.status].color}
         label={INVOICE_STATUS[row.status].label}
       />
@@ -107,7 +107,7 @@ export function CustomerPage({ id }: { id: string }) {
     { label: customer?.name ?? id },
   ];
 
-  if (!customer) return <FabricDetailPage title="Customer" breadcrumbs={crumbs} loading />;
+  if (!customer) return <AjrakDetailPage title="Customer" breadcrumbs={crumbs} loading />;
 
   const remove = async () => {
     const ok = await confirm({
@@ -123,10 +123,10 @@ export function CustomerPage({ id }: { id: string }) {
   };
 
   return (
-    <FabricDetailPage
+    <AjrakDetailPage
       title={customer.name}
       status={
-        <FabricStatus
+        <AjrakStatus
           status={STATUS_COLORS[customer.status]}
           label={STATUSES[customer.status].label}
         />
@@ -134,13 +134,13 @@ export function CustomerPage({ id }: { id: string }) {
       meta={`${PLANS[customer.plan].label} plan · ${customer.seats} seats · ${money.format(customerMrr(customer))} a month`}
       breadcrumbs={crumbs}
       actions={
-        <FabricButton
+        <AjrakButton
           variant="outlined"
           startIcon={<Edit />}
           href={href(routePath({ name: "customer-edit", id: customer.id }))}
         >
           Edit
-        </FabricButton>
+        </AjrakButton>
       }
       moreActions={[{ label: "Delete customer", onClick: remove }]}
       summary={summaryFor(customer)}
@@ -150,13 +150,13 @@ export function CustomerPage({ id }: { id: string }) {
           label: "Invoices",
           content:
             invoices.length === 0 ? (
-              <FabricEmptyState
+              <AjrakEmptyState
                 size="sm"
                 title="No invoices yet"
                 description="Trials aren't billed. The first invoice comes when the trial converts."
               />
             ) : (
-              <FabricDatagrid
+              <AjrakDatagrid
                 rows={invoices}
                 columns={INVOICE_COLUMNS}
                 hideFooter
@@ -174,17 +174,17 @@ export function CustomerPage({ id }: { id: string }) {
               {customer.notes}
             </Box>
           ) : (
-            <FabricEmptyState
+            <AjrakEmptyState
               size="sm"
               title="No notes"
               description="Add context for your team, like renewal plans or who to call."
               actions={
-                <FabricButton
+                <AjrakButton
                   variant="outlined"
                   href={href(routePath({ name: "customer-edit", id: customer.id }))}
                 >
                   Add a note
-                </FabricButton>
+                </AjrakButton>
               }
             />
           ),
@@ -198,7 +198,7 @@ export function CustomerPage({ id }: { id: string }) {
         setSearch(next);
       }}
       aside={
-        <FabricActivityFeed
+        <AjrakActivityFeed
           dense
           dayHeadingComponent="h3"
           items={eventsFor(customer.id).map((e) => ({
@@ -260,14 +260,14 @@ function Usage({ customer }: { customer: Customer }) {
   const apiUsed = Math.round(apiLimit * (0.2 + rand() * 0.75));
   return (
     <Box sx={{ display: "grid", gap: `${spacing.xl}px`, maxWidth: 560 }}>
-      <FabricMeter
+      <AjrakMeter
         label="Seats in use"
         value={seatsUsed}
         max={customer.seats}
         unit="seats"
         helperText="People who signed in this month."
       />
-      <FabricMeter
+      <AjrakMeter
         label="API calls this month"
         value={apiUsed}
         max={apiLimit}

@@ -1,7 +1,7 @@
-import { type FontSize, fontSize, iconSize, spacing } from "@fabric-kit/design-tokens";
-import Info from "@fabric-kit/icons/Info";
-import { FabricInline } from "@fabric-kit/primitives";
-import { textVariantStyle } from "@fabric-kit/theme";
+import { type FontSize, fontSize, iconSize, spacing } from "@ajrak/design-tokens";
+import Info from "@ajrak/icons/Info";
+import { AjrakInline } from "@ajrak/primitives";
+import { textVariantStyle } from "@ajrak/theme";
 import type { SxProps, Theme } from "@mui/material/styles";
 import type { ReactNode } from "react";
 
@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
 export function controlLabel(label: ReactNode, showInfo?: boolean): ReactNode {
   if (!showInfo) return label;
   return (
-    <FabricInline component="span" gap="xs" sx={{ display: "inline-flex", flexWrap: "nowrap" }}>
+    <AjrakInline component="span" gap="xs" sx={{ display: "inline-flex", flexWrap: "nowrap" }}>
       {label}
       <Info
         sx={(_theme) => ({
@@ -18,7 +18,7 @@ export function controlLabel(label: ReactNode, showInfo?: boolean): ReactNode {
           color: "var(--mui-palette-control-label)",
         })}
       />
-    </FabricInline>
+    </AjrakInline>
   );
 }
 

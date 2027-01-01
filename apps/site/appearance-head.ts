@@ -1,7 +1,7 @@
 import { BRAND_PALETTES } from "../../.storybook/brand-palettes";
 
 /** The localStorage key for the site's appearance (mode and brand). */
-export const APPEARANCE_STORAGE_KEY = "fabric-site-appearance";
+export const APPEARANCE_STORAGE_KEY = "ajrak-site-appearance";
 
 /**
  * Runs in the `<head>` of every site page and example frame, before the first paint, so
@@ -11,7 +11,7 @@ export const APPEARANCE_STORAGE_KEY = "fabric-site-appearance";
  */
 export const APPEARANCE_HEAD_SCRIPT = `(() => {
   var mode = "system";
-  var brand = "fabric";
+  var brand = "ajrak";
   try {
     var saved = JSON.parse(localStorage.getItem(${JSON.stringify(APPEARANCE_STORAGE_KEY)}) || "{}");
     if (saved.mode === "light" || saved.mode === "dark") mode = saved.mode;

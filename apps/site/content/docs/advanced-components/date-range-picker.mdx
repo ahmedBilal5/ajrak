@@ -1,22 +1,22 @@
 ---
 title: Date range picker
 description: Pick a start and end date, with optional presets such as Last 7 days.
-nav: Advanced Components/FabricDateRangePicker/Overview
-replaces: [advanced-components-fabricdaterangepicker--overview]
+nav: Advanced Components/AjrakDateRangePicker/Overview
+replaces: [advanced-components-ajrakdaterangepicker--overview]
 ---
 
-import * as RangeStories from "../../../../../packages/advanced-components/date-picker/src/FabricDateRangePicker/FabricDateRangePicker.stories";
+import * as RangeStories from "../../../../../packages/advanced-components/date-picker/src/AjrakDateRangePicker/AjrakDateRangePicker.stories";
 
-`FabricDateRangePicker` picks a start and an end date, with optional quick ranges such as "Last 30 days". It's built from two [FabricDatePicker](?path=/docs/advanced-components-fabricdatepicker--overview)s, so it needs no MUI X Pro license. Use it for report and filter ranges, validity periods and scheduling windows. For a range with times, use two `FabricDateTimePicker`s.
+`AjrakDateRangePicker` picks a start and an end date, with optional quick ranges such as "Last 30 days". It's built from two [AjrakDatePicker](?path=/docs/advanced-components-ajrakdatepicker--overview)s, so it needs no MUI X Pro license. Use it for report and filter ranges, validity periods and scheduling windows. For a range with times, use two `AjrakDateTimePicker`s.
 
 <Example of={RangeStories.Default} />
 
 ```tsx
-import { FabricDateRangePicker, type FabricDateRange } from "@fabric-kit/date-picker";
+import { AjrakDateRangePicker, type AjrakDateRange } from "@ajrak/date-picker";
 
-const [range, setRange] = useState<FabricDateRange>({ start: null, end: null });
+const [range, setRange] = useState<AjrakDateRange>({ start: null, end: null });
 
-<FabricDateRangePicker value={range} onChange={setRange} presets />
+<AjrakDateRangePicker value={range} onChange={setRange} presets />
 ```
 
 ## How it behaves
@@ -53,7 +53,7 @@ To choose your own, pass a list. `dateRangePresets` has `today`, `yesterday`, `l
 
 ## Accessibility
 
-- Each side is a full date picker with its own label, keyboard support and calendar dialog (see [FabricDatePicker](?path=/docs/advanced-components-fabricdatepicker--overview)).
+- Each side is a full date picker with its own label, keyboard support and calendar dialog (see [AjrakDatePicker](?path=/docs/advanced-components-ajrakdatepicker--overview)).
 - The quick ranges are a group named "Quick ranges". Each is a toggle button, and the one matching the range has `aria-pressed="true"`.
 - `helperText` shows under the pair and describes both fields.
 
@@ -63,6 +63,6 @@ To choose your own, pass a list. `dateRangePresets` has `today`, `yesterday`, `l
 
 ## API
 
-Built from two `FabricDatePicker`s (MUI X [`DatePicker`](https://mui.com/x/api/date-pickers/date-picker/)).
+Built from two `AjrakDatePicker`s (MUI X [`DatePicker`](https://mui.com/x/api/date-pickers/date-picker/)).
 
-<PropsTable of="FabricDateRangePicker" />
+<PropsTable of="AjrakDateRangePicker" />

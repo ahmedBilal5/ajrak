@@ -1,43 +1,43 @@
-import { FabricText } from "@fabric-kit/primitives";
-import { createFabricTheme } from "@fabric-kit/theme";
+import { AjrakText } from "@ajrak/primitives";
+import { createAjrakTheme } from "@ajrak/theme";
 import CardContent from "@mui/material/CardContent";
 import { ThemeProvider } from "@mui/material/styles";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
-import { FabricAlert } from "./FabricAlert";
-import { FabricAvatar } from "./FabricAvatar";
-import { FabricButton } from "./FabricButton";
-import { FabricCard } from "./FabricCard";
-import { FabricCardHeader } from "./FabricCard/FabricCardHeader";
-import { FabricCardRows } from "./FabricCard/FabricCardRows";
-import { FabricCheckbox } from "./FabricCheckbox";
-import { FabricListItemSimple } from "./FabricListItemSimple";
-import { FabricStepper } from "./FabricStepper";
-import { FabricTabs } from "./FabricTabs";
+import { AjrakAlert } from "./AjrakAlert";
+import { AjrakAvatar } from "./AjrakAvatar";
+import { AjrakButton } from "./AjrakButton";
+import { AjrakCard } from "./AjrakCard";
+import { AjrakCardHeader } from "./AjrakCard/AjrakCardHeader";
+import { AjrakCardRows } from "./AjrakCard/AjrakCardRows";
+import { AjrakCheckbox } from "./AjrakCheckbox";
+import { AjrakListItemSimple } from "./AjrakListItemSimple";
+import { AjrakStepper } from "./AjrakStepper";
+import { AjrakTabs } from "./AjrakTabs";
 
 const FONT = "Georgia, 'Times New Roman', serif";
-const georgia = createFabricTheme({ typography: { fontFamily: FONT } });
+const georgia = createAjrakTheme({ typography: { fontFamily: FONT } });
 
 /** Components drawn with a theme whose `typography.fontFamily` is Georgia. */
 function CustomFont() {
   return (
     <ThemeProvider theme={georgia}>
       <div style={{ display: "grid", gap: 16, maxWidth: 420 }}>
-        <FabricText textVariant="headingSm">Billing</FabricText>
-        <FabricText textVariant="bodyMd">Manage plans and invoices.</FabricText>
-        <FabricCard variant="outlined">
-          <FabricCardHeader title="Plan" subheader="Renews on May 1" />
+        <AjrakText textVariant="headingSm">Billing</AjrakText>
+        <AjrakText textVariant="bodyMd">Manage plans and invoices.</AjrakText>
+        <AjrakCard variant="outlined">
+          <AjrakCardHeader title="Plan" subheader="Renews on May 1" />
           <CardContent>
-            <FabricCardRows
+            <AjrakCardRows
               rows={[
                 { label: "Seats", value: "12" },
                 { label: "Total", value: "$240", emphasized: true },
               ]}
             />
           </CardContent>
-        </FabricCard>
-        <FabricListItemSimple items={[{ id: "profile", label: "Profile" }]} />
-        <FabricTabs
+        </AjrakCard>
+        <AjrakListItemSimple items={[{ id: "profile", label: "Profile" }]} />
+        <AjrakTabs
           aria-label="Account"
           tabs={[
             { value: "plan", label: "Plan tab" },
@@ -46,14 +46,14 @@ function CustomFont() {
           value="plan"
           onChange={() => {}}
         />
-        <FabricAlert subVariant="completeSuccess" title="Payment received">
+        <AjrakAlert subVariant="completeSuccess" title="Payment received">
           Thanks for your order.
-        </FabricAlert>
-        <FabricCheckbox label="Send receipts" />
-        <FabricStepper activeStep={0} steps={[{ label: "Details" }, { label: "Payment" }]} />
+        </AjrakAlert>
+        <AjrakCheckbox label="Send receipts" />
+        <AjrakStepper activeStep={0} steps={[{ label: "Details" }, { label: "Payment" }]} />
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <FabricAvatar name="Ada Lovelace" />
-          <FabricButton variant="contained">Upgrade</FabricButton>
+          <AjrakAvatar name="Ada Lovelace" />
+          <AjrakButton variant="contained">Upgrade</AjrakButton>
         </div>
       </div>
     </ThemeProvider>
@@ -70,7 +70,7 @@ export default meta;
 
 const fontOf = (el: Element) => getComputedStyle(el).fontFamily;
 
-/** Every piece of text uses the theme's font, including Fabric's own text styles. */
+/** Every piece of text uses the theme's font, including Ajrak's own text styles. */
 export const Georgia: StoryObj<typeof CustomFont> = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

@@ -1,16 +1,16 @@
 ---
 title: Comments
 description: A comment thread with replies, @mentions, and editing and deleting your own comments.
-nav: Components/FabricComments/Overview
-replaces: [components-fabriccomments--overview]
+nav: Components/AjrakComments/Overview
+replaces: [components-ajrakcomments--overview]
 ---
 
-import * as CommentStories from "../../../../../packages/components/src/FabricComments/FabricComments.stories";
+import * as CommentStories from "../../../../../packages/components/src/AjrakComments/AjrakComments.stories";
 
-`FabricComments` is a comment thread for a record, such as an invoice, a ticket or a document, usually in a detail page's tab or side panel. It has one level of replies, @mentions, and editing and deleting your own comments. For a chat, use the [chat kit](?path=/docs/kits-chatbot-overview--docs); for a history of changes, [FabricActivityFeed](?path=/docs/components-fabricactivityfeed--overview).
+`AjrakComments` is a comment thread for a record, such as an invoice, a ticket or a document, usually in a detail page's tab or side panel. It has one level of replies, @mentions, and editing and deleting your own comments. For a chat, use the [chat kit](?path=/docs/kits-chatbot-overview--docs); for a history of changes, [AjrakActivityFeed](?path=/docs/components-ajrakactivityfeed--overview).
 
 ```tsx snippet
-<FabricComments
+<AjrakComments
   comments={comments}
   currentUserId={me.id}
   users={teamMembers}
@@ -47,7 +47,7 @@ Replies are one level deep, which keeps threads readable. People can edit and de
 
 ## Composer only
 
-`FabricCommentComposer` is exported for custom layouts, such as a comment box in a dialog.
+`AjrakCommentComposer` is exported for custom layouts, such as a comment box in a dialog.
 
 <Example of={CommentStories.ComposerOnly} />
 
@@ -60,6 +60,6 @@ Replies are one level deep, which keeps threads readable. People can edit and de
 
 ## API
 
-MUI has no comments component. `FabricComments` is built from `FabricTextField`, `FabricAvatar`, `FabricMenuButton` and MUI `Popper`.
+MUI has no comments component. `AjrakComments` is built from `AjrakTextField`, `AjrakAvatar`, `AjrakMenuButton` and MUI `Popper`.
 
-<PropsTable of="FabricComments" />
+<PropsTable of="AjrakComments" />

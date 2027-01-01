@@ -1,23 +1,23 @@
-export { FabricAppShell } from "./FabricAppShell";
-export { FabricBanner } from "./FabricBanner";
-export { FabricFooter } from "./FabricFooter";
-export { FabricNotificationDrawer } from "./FabricNotificationDrawer";
-export type { FabricPageHeaderProps, FabricPageHeaderTabs } from "./FabricPageHeader";
-export { FabricPageHeader } from "./FabricPageHeader";
-export { FabricSidebar } from "./FabricSidebar";
-export { FabricAppSwitcher, FabricTopBar, FabricUserMenu } from "./FabricTopBar";
+export { AjrakAppShell } from "./AjrakAppShell";
+export { AjrakBanner } from "./AjrakBanner";
+export { AjrakFooter } from "./AjrakFooter";
+export { AjrakNotificationDrawer } from "./AjrakNotificationDrawer";
+export type { AjrakPageHeaderProps, AjrakPageHeaderTabs } from "./AjrakPageHeader";
+export { AjrakPageHeader } from "./AjrakPageHeader";
+export { AjrakSidebar } from "./AjrakSidebar";
+export { AjrakAppSwitcher, AjrakTopBar, AjrakUserMenu } from "./AjrakTopBar";
 
 export type {
+  AjrakAppShellProps,
+  AjrakBannerProps,
+  AjrakBannerSeverity,
+  AjrakFooterLink,
+  AjrakFooterProps,
+  AjrakNotificationDrawerProps,
+  AjrakSidebarProps,
+  AjrakTopBarAction,
+  AjrakTopBarProps,
   AppSwitcherItem,
-  FabricAppShellProps,
-  FabricBannerProps,
-  FabricBannerSeverity,
-  FabricFooterLink,
-  FabricFooterProps,
-  FabricNotificationDrawerProps,
-  FabricSidebarProps,
-  FabricTopBarAction,
-  FabricTopBarProps,
   NavigationItem,
   NotificationItem,
   NotificationType,

@@ -1,6 +1,6 @@
-import type { Breakpoints, Spacing } from "@fabric-kit/design-tokens";
+import type { Breakpoints, Spacing } from "@ajrak/design-tokens";
 
-/** Named spacing slot from `@fabric-kit/design-tokens` (none=0, xs=4, sm=8, md=12, lg=16, xl=24…). */
+/** Named spacing slot from `@ajrak/design-tokens` (none=0, xs=4, sm=8, md=12, lg=16, xl=24…). */
 export type Space = keyof Spacing;
 
 /** Breakpoint key from the design-token scale. */

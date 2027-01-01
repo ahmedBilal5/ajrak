@@ -1,16 +1,16 @@
 ---
 title: Snackbar
 description: A brief message about a completed action, in a corner of the screen.
-nav: Components/FabricSnackbar/Overview
-replaces: [components-fabricsnackbar--overview]
+nav: Components/AjrakSnackbar/Overview
+replaces: [components-ajraksnackbar--overview]
 ---
 
-import * as SnackbarStories from "../../../../../packages/components/src/FabricSnackbar/FabricSnackbar.stories";
+import * as SnackbarStories from "../../../../../packages/components/src/AjrakSnackbar/AjrakSnackbar.stories";
 
-`FabricSnackbar` shows a short message in a corner of the window: "Changes saved", "Import finished". It's MUI's `Snackbar` holding a [FabricAlert](?path=/docs/components-fabricalert--overview), with a `title`, a shadow and flat position props. You manage its open state. To show messages from anywhere, with a queue and Undo, use [useToast](?path=/docs/components-usetoast--overview). For a question, use [useConfirm](?path=/docs/components-useconfirm--overview); for a message that must stay, an inline [FabricAlert](?path=/docs/components-fabricalert--overview).
+`AjrakSnackbar` shows a short message in a corner of the window: "Changes saved", "Import finished". It's MUI's `Snackbar` holding a [AjrakAlert](?path=/docs/components-ajrakalert--overview), with a `title`, a shadow and flat position props. You manage its open state. To show messages from anywhere, with a queue and Undo, use [useToast](?path=/docs/components-usetoast--overview). For a question, use [useConfirm](?path=/docs/components-useconfirm--overview); for a message that must stay, an inline [AjrakAlert](?path=/docs/components-ajrakalert--overview).
 
 ```tsx snippet
-<FabricSnackbar
+<AjrakSnackbar
   open={open}
   onClose={(_event, reason) => reason !== "clickaway" && setOpen(false)}
   autoHideDuration={5000}
@@ -72,4 +72,4 @@ With `onClose`, the snackbar has a close button. `onClose(event, reason)` runs w
 
 Built on MUI [`Snackbar`](https://mui.com/material-ui/api/snackbar/); every MUI prop works except `anchorOrigin`, which `vertical` and `horizontal` replace.
 
-<PropsTable of="FabricSnackbar" />
+<PropsTable of="AjrakSnackbar" />

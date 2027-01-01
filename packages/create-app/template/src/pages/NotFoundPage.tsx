@@ -1,17 +1,17 @@
-import { FabricButton } from "@fabric-kit/components";
-import { FabricSystemPage } from "@fabric-kit/patterns";
+import { AjrakButton } from "@ajrak/components";
+import { AjrakSystemPage } from "@ajrak/patterns";
 import { href, routePath } from "../routes";
 
 /** Shown for unknown paths and missing records. */
 export function NotFoundPage({ title }: { title?: string }) {
   return (
-    <FabricSystemPage
+    <AjrakSystemPage
       kind="not-found"
       title={title}
       actions={
-        <FabricButton variant="contained" href={href(routePath({ name: "home" }))}>
+        <AjrakButton variant="contained" href={href(routePath({ name: "home" }))}>
           Go home
-        </FabricButton>
+        </AjrakButton>
       }
     />
   );

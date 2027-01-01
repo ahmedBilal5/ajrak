@@ -1,11 +1,11 @@
 {
-  "name": "fabric",
+  "name": "ajrak",
   "private": true,
   "version": "0.0.0",
   "scripts": {
     "build": "turbo build",
     "typecheck": "turbo typecheck",
-    "typecheck:stories": "turbo build --filter=@fabric-kit/icons && tsc -p tsconfig.stories.json",
+    "typecheck:stories": "turbo build --filter=@ajrak/icons && tsc -p tsconfig.stories.json",
     "test": "turbo test",
     "playwright:install": "playwright install chromium",
     "test-storybook": "pnpm run playwright:install && vitest --project=storybook",
@@ -19,10 +19,10 @@
     "storybook:build": "storybook build",
     "changeset": "changeset",
     "release": "pnpm build && changeset publish",
-    "site:dev": "pnpm --filter @fabric-kit/site dev",
-    "site:build": "turbo build --filter=@fabric-kit/site",
-    "admin:dev": "pnpm --filter @fabric-kit/admin-example dev",
-    "admin:build": "turbo build --filter=@fabric-kit/admin-example",
+    "site:dev": "pnpm --filter @ajrak/site dev",
+    "site:build": "turbo build --filter=@ajrak/site",
+    "admin:dev": "pnpm --filter @ajrak/admin-example dev",
+    "admin:build": "turbo build --filter=@ajrak/admin-example",
     "pages:build": "pnpm site:build && pnpm admin:build && pnpm storybook:build && node scripts/assemble-pages.mjs",
     "check:icons": "node scripts/check-icon-imports.mjs",
     "check:samples": "node scripts/check-doc-samples.mjs",
@@ -75,11 +75,11 @@
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
-  "description": "Fabric: a free, open-source design system and component kit built on MUI.",
+  "description": "Ajrak: a free, open-source design system and component kit built on MUI.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ahmedBilal5/fabric.git"
+    "url": "git+https://github.com/ahmedBilal5/ajrak.git"
   },
-  "homepage": "https://ahmedbilal5.github.io/fabric/"
+  "homepage": "https://ahmedbilal5.github.io/ajrak/"
 }

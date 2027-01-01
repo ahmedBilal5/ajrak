@@ -1,16 +1,16 @@
 ---
 title: Skeleton
 description: Placeholders in the shape of the content while it loads.
-nav: Components/FabricSkeleton/Overview
-replaces: [components-fabricskeleton--overview]
+nav: Components/AjrakSkeleton/Overview
+replaces: [components-ajrakskeleton--overview]
 ---
 
-import * as SkeletonStories from "../../../../../packages/components/src/FabricSkeleton/FabricSkeleton.stories";
+import * as SkeletonStories from "../../../../../packages/components/src/AjrakSkeleton/AjrakSkeleton.stories";
 
-`FabricSkeleton` stands in for content that is loading, in its shape: cards, rows, form fields. It's MUI's `Skeleton` with six ready-made layouts and `count` to repeat them. For progress you can measure, use [FabricCircularProgress](?path=/docs/components-fabriccircularprogress--overview); for a busy button, `FabricButton`'s `loading`.
+`AjrakSkeleton` stands in for content that is loading, in its shape: cards, rows, form fields. It's MUI's `Skeleton` with six ready-made layouts and `count` to repeat them. For progress you can measure, use [AjrakCircularProgress](?path=/docs/components-ajrakcircularprogress--overview); for a busy button, `AjrakButton`'s `loading`.
 
 ```tsx snippet
-{isLoading ? <FabricSkeleton variant="row" count={4} /> : <OrderLines lines={lines} />}
+{isLoading ? <AjrakSkeleton variant="row" count={4} /> : <OrderLines lines={lines} />}
 ```
 
 <Example of={SkeletonStories.Default} />
@@ -70,4 +70,4 @@ On the six layouts, `sx` styles the outer wrapper, so use it to limit the width.
 
 Built on MUI [`Skeleton`](https://mui.com/material-ui/api/skeleton/); every MUI prop works.
 
-<PropsTable of="FabricSkeleton" />
+<PropsTable of="AjrakSkeleton" />

@@ -1,9 +1,9 @@
 import type {
-  FabricSearchPage,
-  FabricSearchPageParams,
-  FabricSearchRequestOptions,
-  FabricSearchResponse,
-  FabricSearchResultRow,
+  AjrakSearchPage,
+  AjrakSearchPageParams,
+  AjrakSearchRequestOptions,
+  AjrakSearchResponse,
+  AjrakSearchResultRow,
 } from "../src";
 
 /**
@@ -11,7 +11,7 @@ import type {
  * their own API inside `onSearch` / `onFetchPage`.
  */
 
-export interface SampleRow extends FabricSearchResultRow {
+export interface SampleRow extends AjrakSearchResultRow {
   id: string;
   type: "customer" | "order" | "product";
   title: string;
@@ -79,8 +79,8 @@ function matches(row: SampleRow, query: string) {
 /** Fake `onSearch`: top 3 matches per type plus totals, after a short delay. */
 export async function sampleSearch(
   query: string,
-  { signal }: FabricSearchRequestOptions,
-): Promise<FabricSearchResponse<SampleRow>> {
+  { signal }: AjrakSearchRequestOptions,
+): Promise<AjrakSearchResponse<SampleRow>> {
   await wait(400, signal);
   const hits = all.filter((row) => matches(row, query));
   const types = ["customer", "order", "product"] as const;
@@ -99,7 +99,7 @@ export async function sampleFetchPage({
   pageSize,
   sortModel,
   signal,
-}: FabricSearchPageParams): Promise<FabricSearchPage<SampleRow>> {
+}: AjrakSearchPageParams): Promise<AjrakSearchPage<SampleRow>> {
   await wait(300, signal);
   let rows = all.filter((row) => row.type === type && matches(row, query));
   const [sort] = sortModel ?? [];

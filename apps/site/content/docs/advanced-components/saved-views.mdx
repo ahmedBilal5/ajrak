@@ -1,18 +1,18 @@
 ---
 title: Saved views
 description: Named filter, sort and column setups for a data grid that people can save and switch between.
-nav: Advanced Components/FabricSavedViews/Overview
-replaces: [advanced-components-fabricsavedviews--overview]
+nav: Advanced Components/AjrakSavedViews/Overview
+replaces: [advanced-components-ajraksavedviews--overview]
 ---
 
-import * as ViewStories from "../../../../../packages/advanced-components/datagrid/docs/FabricSavedViews.stories";
+import * as ViewStories from "../../../../../packages/advanced-components/datagrid/docs/AjrakSavedViews.stories";
 
-`FabricSavedViews` gives a data grid named views: "All invoices", "Overdue", and the ones people save themselves. People switch views, save changes, save as a new view, rename and delete.
+`AjrakSavedViews` gives a data grid named views: "All invoices", "Overdue", and the ones people save themselves. People switch views, save changes, save as a new view, rename and delete.
 
 Two pieces work together:
 
 - **`useSavedViews`** holds the list of views and which one is active. It keeps them in memory, in `localStorage` (`storageKey`), or on your server (`initialViews` and `onViewsChange`). It never calls an API itself.
-- **`FabricSavedViews`** is the menu button. It shows the views and reports what the user picks.
+- **`AjrakSavedViews`** is the menu button. It shows the views and reports what the user picks.
 
 Your code connects them to the grid: read the grid's settings into a view, and apply a view's settings to the grid.
 
@@ -38,7 +38,7 @@ const views = useSavedViews<GridView>({
 });
 const [grid, setGrid] = useState(views.activeView.state);
 
-<FabricSavedViews
+<AjrakSavedViews
   views={views.views}
   activeId={views.activeView.id}
   modified={views.isModified(grid)}
@@ -52,7 +52,7 @@ const [grid, setGrid] = useState(views.activeView.state);
   onDelete={views.remove}
   onDiscard={() => setGrid(views.activeView.state)}
 />
-<FabricDatagrid
+<AjrakDatagrid
   filterModel={grid.filterModel}
   onFilterModelChange={(filterModel) => setGrid((g) => ({ ...g, filterModel }))}
   …
@@ -83,10 +83,10 @@ The name dialog trims spaces and rejects empty names and names already in use, i
 
 - The trigger's accessible name includes the active view and "edited", for example "Views: Overdue, edited".
 - Arrow keys move through the menu, Enter picks and Escape closes. Views are radio items, and the active one is checked (`aria-checked`).
-- Deleting is immediate. Pair `onDelete` with an undo toast (`useToast` from `@fabric-kit/components`) or a confirm.
+- Deleting is immediate. Pair `onDelete` with an undo toast (`useToast` from `@ajrak/components`) or a confirm.
 
 ## API
 
-Built only on the free MUI X `DataGrid`: it works with any state your grid can export and restore. The menu is a [FabricMenu](?path=/docs/components-fabricmenu--overview).
+Built only on the free MUI X `DataGrid`: it works with any state your grid can export and restore. The menu is a [AjrakMenu](?path=/docs/components-ajrakmenu--overview).
 
-<PropsTable of="FabricSavedViews" />
+<PropsTable of="AjrakSavedViews" />

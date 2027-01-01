@@ -1,13 +1,13 @@
-export { FabricChatbot } from "./FabricChatbot/FabricChatbot";
+export { AjrakChatbot } from "./AjrakChatbot/AjrakChatbot";
 export { isAbortError, readServerSentEvents, readTextStream } from "./helpers";
 export type {
-  FabricChatbotLabels,
-  FabricChatbotMessage,
-  FabricChatbotMessageStatus,
-  FabricChatbotProps,
-  FabricChatbotReply,
-  FabricChatbotRole,
-  FabricChatbotSendContext,
-  FabricChatbotSendHandler,
-  FabricChatbotSource,
+  AjrakChatbotLabels,
+  AjrakChatbotMessage,
+  AjrakChatbotMessageStatus,
+  AjrakChatbotProps,
+  AjrakChatbotReply,
+  AjrakChatbotRole,
+  AjrakChatbotSendContext,
+  AjrakChatbotSendHandler,
+  AjrakChatbotSource,
 } from "./types";

@@ -7,19 +7,19 @@ replaces: [charts-line-and-area-charts--overview]
 
 import * as Stories from "../../../../../packages/advanced-components/charts/docs/LineChart.stories";
 
-`FabricLineChart` shows change over time. `FabricAreaChart` fills under each line: use it for a running total, or with `stacked` for parts that add up to a total. Both wrap MUI X `LineChart`.
+`AjrakLineChart` shows change over time. `AjrakAreaChart` fills under each line: use it for a running total, or with `stacked` for parts that add up to a total. Both wrap MUI X `LineChart`.
 
 <Example of={Stories.Default} />
 
 ```tsx snippet
-<FabricLineChart
+<AjrakLineChart
   title="Weekly active users"
   xAxis={[{ data: weeks, valueFormatter: (d) => d.toLocaleDateString() }]}
   series={[{ label: "Active users", data: users }]}
 />
 ```
 
-## What Fabric adds
+## What Ajrak adds
 
 - **Lines:** 2px, smoothed without overshooting the data (`monotoneX`). Dots are off; hovering marks the nearest point. Turn them on with `showMarks`.
 - **x axis:** dates get a time scale, anything else evenly spaced points. Set `scaleType` yourself to override.
@@ -33,7 +33,7 @@ When lines cross a lot, past four or so series, split them into small charts sid
 
 ## Area and stacked area
 
-`FabricAreaChart` fills under the line with a light wash. With `stacked`, each series sits on the one before, so the top line is the total.
+`AjrakAreaChart` fills under the line with a light wash. With `stacked`, each series sits on the one before, so the top line is the total.
 
 <Example of={Stories.Area} />
 
@@ -63,6 +63,6 @@ As for the [bar chart](?path=/docs/charts-bar-chart--overview): a named `<figure
 
 Both are built on the free MUI X [`LineChart`](https://mui.com/x/api/charts/line-chart/) and take its props.
 
-<PropsTable of="FabricLineChart" />
+<PropsTable of="AjrakLineChart" />
 
-`FabricAreaChart` takes the same props, with `area` on.
+`AjrakAreaChart` takes the same props, with `area` on.

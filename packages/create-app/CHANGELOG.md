@@ -1,4 +1,4 @@
-# @fabric-kit/create-app
+# @ajrak/create-app
 
 ## 0.9.0
 

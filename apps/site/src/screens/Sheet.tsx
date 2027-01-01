@@ -11,7 +11,7 @@ interface SheetProps {
 }
 
 /**
- * A cotton sheet on the desk holding one live Fabric screen. `transform` on the
+ * A cotton sheet on the desk holding one live Ajrak screen. `transform` on the
  * frame makes it the containing block for the app shell's fixed bars, so the
  * whole app renders inside the sheet instead of the page.
  */

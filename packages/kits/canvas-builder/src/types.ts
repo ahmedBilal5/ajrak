@@ -44,7 +44,7 @@ export interface CanvasBadgeInfo {
   palette?: CanvasBadgePalette;
 }
 
-/** Node definition consumed by `FabricCanvasNode`. */
+/** Node definition consumed by `AjrakCanvasNode`. */
 export interface CanvasNodeConfig<NodeConfig = unknown, NodeType extends string = string> {
   icon: ComponentType;
   name: string;
@@ -66,31 +66,31 @@ export interface CanvasValidationStatus {
 }
 
 /** Metadata passed to `renderNodeStatus`. */
-export interface FabricCanvasNodeStatusMetadata {
+export interface AjrakCanvasNodeStatusMetadata {
   nodeId: string;
   validationStatus?: CanvasValidationStatus;
 }
 
 /** Node action callbacks used across node and toolbar components. */
-export interface FabricCanvasNodeActionHandlers<NodeConfig = unknown> {
+export interface AjrakCanvasNodeActionHandlers<NodeConfig = unknown> {
   onNodeDelete?: (nodeId: string) => void;
   onNodeConfigure?: (nodeId: string, nodeConfig: CanvasNodeConfig<NodeConfig>) => void;
   onNodeLabelChange?: (nodeId: string, label: string) => void;
 }
 
-/** Public props for `FabricCanvasNode`. */
-export interface FabricCanvasNodeProps<
+/** Public props for `AjrakCanvasNode`. */
+export interface AjrakCanvasNodeProps<
   NodeConfig = unknown,
   NodeData extends Record<string, unknown> = Record<string, unknown>,
-> extends FabricCanvasNodeActionHandlers<NodeConfig> {
+> extends AjrakCanvasNodeActionHandlers<NodeConfig> {
   id: string;
   data: NodeData;
   selected?: boolean;
   nodeConfig: CanvasNodeConfig<NodeConfig>;
   mode: CanvasMode;
   nodeConfigData?: NodeConfig;
-  renderNodeToolbar?: (metadata: FabricCanvasNodeToolbarMetadata<NodeConfig>) => ReactNode;
-  renderNodeStatus?: (metadata: FabricCanvasNodeStatusMetadata) => ReactNode;
+  renderNodeToolbar?: (metadata: AjrakCanvasNodeToolbarMetadata<NodeConfig>) => ReactNode;
+  renderNodeStatus?: (metadata: AjrakCanvasNodeStatusMetadata) => ReactNode;
   validationStatus?: CanvasValidationStatus;
   /** Greys out the whole card (icon, border, text). A selected node keeps its selection border. */
   disabled?: boolean;
@@ -99,8 +99,8 @@ export interface FabricCanvasNodeProps<
 }
 
 /** Metadata passed to `renderNodeToolbar`. */
-export interface FabricCanvasNodeToolbarMetadata<NodeConfig = unknown>
-  extends FabricCanvasNodeActionHandlers<NodeConfig> {
+export interface AjrakCanvasNodeToolbarMetadata<NodeConfig = unknown>
+  extends AjrakCanvasNodeActionHandlers<NodeConfig> {
   nodeId: string;
   nodeConfig: CanvasNodeConfig<NodeConfig>;
   hasBadge: boolean;
@@ -108,8 +108,8 @@ export interface FabricCanvasNodeToolbarMetadata<NodeConfig = unknown>
   onNodeRename: () => void;
 }
 
-/** Edge action callbacks exposed by `FabricCanvasEdge`. */
-export interface FabricCanvasEdgeActionHandlers {
+/** Edge action callbacks exposed by `AjrakCanvasEdge`. */
+export interface AjrakCanvasEdgeActionHandlers {
   onEdgeDelete?: (edgeId: string) => void;
 }
 
@@ -128,8 +128,8 @@ export interface CanvasSelectionChange<
   edges: Edge[];
 }
 
-/** Public props for `FabricCanvasBuilder`. */
-export interface FabricCanvasBuilderProps<
+/** Public props for `AjrakCanvasBuilder`. */
+export interface AjrakCanvasBuilderProps<
   NodeData extends Record<string, unknown> = Record<string, unknown>,
   EdgeData extends Record<string, unknown> = Record<string, unknown>,
   DropItem = unknown,
@@ -187,8 +187,8 @@ export type CanvasNodePaletteItem<DropItem = unknown> =
   | CanvasPaletteNode<DropItem>
   | CanvasNodePaletteGroup<DropItem>;
 
-/** Public props for `FabricCanvasNodePalette`, the compact icon-over-label node list. */
-export interface FabricCanvasNodePaletteProps<DropItem = unknown>
+/** Public props for `AjrakCanvasNodePalette`, the compact icon-over-label node list. */
+export interface AjrakCanvasNodePaletteProps<DropItem = unknown>
   extends Omit<BoxProps, "children" | "ref"> {
   /** `view` makes every node non-draggable. */
   mode: CanvasMode;
@@ -210,9 +210,9 @@ export interface FabricCanvasNodePaletteProps<DropItem = unknown>
   backAriaLabel?: (groupLabel: string) => string;
 }
 
-/** Public props for `FabricCanvasNodePalettePanel`, the palette pinned to the left of the canvas. */
-export interface FabricCanvasNodePalettePanelProps<DropItem = unknown>
-  extends FabricCanvasNodePaletteProps<DropItem> {
+/** Public props for `AjrakCanvasNodePalettePanel`, the palette pinned to the left of the canvas. */
+export interface AjrakCanvasNodePalettePanelProps<DropItem = unknown>
+  extends AjrakCanvasNodePaletteProps<DropItem> {
   /** Render the panel in `view` mode too (items stay non-draggable). @default false */
   showInViewMode?: boolean;
 }
@@ -247,7 +247,7 @@ export interface CanvasValidationSummary {
 }
 
 /** Public props for the shared validation status trigger icon. */
-export interface FabricCanvasValidationTriggerProps {
+export interface AjrakCanvasValidationTriggerProps {
   summary: CanvasValidationSummary;
   validationStatus?: CanvasValidationStatus;
   nodeScoped?: boolean;
@@ -261,7 +261,7 @@ export interface FabricCanvasValidationTriggerProps {
 }
 
 /** Public props for the shared draggable validation popover. */
-export interface FabricCanvasValidationPopoverProps extends Omit<BoxProps, "children"> {
+export interface AjrakCanvasValidationPopoverProps extends Omit<BoxProps, "children"> {
   open: boolean;
   onClose: () => void;
   anchorElement?: Element | null;
@@ -277,7 +277,7 @@ export interface FabricCanvasValidationPopoverProps extends Omit<BoxProps, "chil
 }
 
 /** Public props for the combined validation trigger + popover widget. */
-export interface FabricCanvasValidationWidgetProps {
+export interface AjrakCanvasValidationWidgetProps {
   popoverId: string;
   activePopoverId: string | null;
   onActivePopoverChange: (id: string | null) => void;
@@ -316,7 +316,7 @@ export interface CanvasTopBarAction {
 }
 
 /** Public props for the shared canvas workspace top bar. */
-export interface FabricCanvasWorkspaceTopBarProps extends Omit<BoxProps, "children"> {
+export interface AjrakCanvasWorkspaceTopBarProps extends Omit<BoxProps, "children"> {
   title: string;
   mode: CanvasMode;
   onBack?: () => void;

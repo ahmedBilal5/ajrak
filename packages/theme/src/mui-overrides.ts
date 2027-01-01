@@ -54,7 +54,7 @@ declare module "@mui/material/styles" {
 
   /**
    * Neutral colors for form and navigation controls: field labels, tab text, input
-   * underlines and disabled tabs. `createFabricTheme` derives them from your
+   * underlines and disabled tabs. `createAjrakTheme` derives them from your
    * `text` and `divider` colors when you change those, so a brand's neutrals reach
    * every control.
    */
@@ -84,14 +84,14 @@ declare module "@mui/material/styles" {
   }
 
   interface PaletteOptions {
-    /** Chart colors. A `categorical` list you pass replaces Fabric's whole list. */
+    /** Chart colors. A `categorical` list you pass replaces Ajrak's whole list. */
     chart?: Partial<ChartPalette>;
     semantic?: SemanticPalette;
-    /** Merged onto Fabric's control colors by `createFabricTheme`, so set only what you change. */
+    /** Merged onto Ajrak's control colors by `createAjrakTheme`, so set only what you change. */
     control?: Partial<ControlPalette>;
-    /** Merged onto Fabric's app-shell colors by `createFabricTheme`, so set only what you change. */
+    /** Merged onto Ajrak's app-shell colors by `createAjrakTheme`, so set only what you change. */
     appShell?: Partial<AppShellPalette>;
-    /** Merged onto Fabric's data grid colors by `createFabricTheme`, so set only what you change. */
+    /** Merged onto Ajrak's data grid colors by `createAjrakTheme`, so set only what you change. */
     datagrid?: Partial<DatagridPalette>;
   }
 }

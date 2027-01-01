@@ -1,5 +1,5 @@
 /**
- * Fabric color tokens. Components read these through the MUI theme's CSS
+ * Ajrak color tokens. Components read these through the MUI theme's CSS
  * variables, so prefer `var(--mui-palette-*)` in styles and use these values
  * only where a raw color is unavoidable (e.g. canvas drawing, charts).
  *

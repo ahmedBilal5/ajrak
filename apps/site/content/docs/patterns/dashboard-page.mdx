@@ -4,33 +4,33 @@ description: A page of key numbers and charts, with one filter row that scopes e
 nav: Patterns/Dashboard page
 ---
 
-import * as Stories from "../../../../../packages/patterns/docs/FabricDashboardPage.stories";
+import * as Stories from "../../../../../packages/patterns/docs/AjrakDashboardPage.stories";
 
-`FabricDashboardPage` is a page of key numbers and charts: a page header, one filter row that scopes everything below it, and a responsive grid of widgets. Fill it with [stat cards and chart cards](?path=/docs/charts-introduction--overview) from `@fabric-kit/charts`.
+`AjrakDashboardPage` is a page of key numbers and charts: a page header, one filter row that scopes everything below it, and a responsive grid of widgets. Fill it with [stat cards and chart cards](?path=/docs/charts-introduction--overview) from `@ajrak/charts`.
 
 <Example of={Stories.Default} />
 
 ```tsx snippet
-<FabricDashboardPage
+<AjrakDashboardPage
   title="Sales overview"
   dateRange={range}
   onDateRangeChange={setRange}
-  filters={<FabricSelect label="Region" options={regions} value={region} onChange={…} />}
+  filters={<AjrakSelect label="Region" options={regions} value={region} onChange={…} />}
   lastUpdated={data.fetchedAt}
   onRefresh={refetch}
   refreshing={isFetching}
 >
-  <FabricDashboardGrid>
-    <FabricDashboardItem size="third">
-      <FabricStatCard label="Revenue" value={data.revenue} previousValue={data.previousRevenue} />
-    </FabricDashboardItem>
-    <FabricDashboardItem size="twoThirds">
-      <FabricChartCard title="Revenue">
-        <FabricAreaChart loading={isFetching} xAxis={[{ data: days }]} series={[{ label: "Revenue", data: revenue }]} />
-      </FabricChartCard>
-    </FabricDashboardItem>
-  </FabricDashboardGrid>
-</FabricDashboardPage>
+  <AjrakDashboardGrid>
+    <AjrakDashboardItem size="third">
+      <AjrakStatCard label="Revenue" value={data.revenue} previousValue={data.previousRevenue} />
+    </AjrakDashboardItem>
+    <AjrakDashboardItem size="twoThirds">
+      <AjrakChartCard title="Revenue">
+        <AjrakAreaChart loading={isFetching} xAxis={[{ data: days }]} series={[{ label: "Revenue", data: revenue }]} />
+      </AjrakChartCard>
+    </AjrakDashboardItem>
+  </AjrakDashboardGrid>
+</AjrakDashboardPage>
 ```
 
 The page never fetches. It gives you the date range and filters; you load the data and pass it to the widgets.
@@ -39,7 +39,7 @@ The page never fetches. It gives you the date range and filters; you load the da
 
 There is one filter row, above all the widgets, and every widget shows the same slice of data. Don't put filters inside individual cards: readers assume every number on the page covers the same period.
 
-- `dateRange` adds `FabricDateRangePicker` with quick ranges (Last 7 days, This quarter, …). Turn the presets off with `datePresets={false}`, or pass your own list.
+- `dateRange` adds `AjrakDateRangePicker` with quick ranges (Last 7 days, This quarter, …). Turn the presets off with `datePresets={false}`, or pass your own list.
 - `filters` adds your own controls to the same row.
 - `lastUpdated` shows "Updated 4 minutes ago"; `onRefresh` adds a refresh button, disabled while `refreshing`.
 
@@ -47,7 +47,7 @@ There is one filter row, above all the widgets, and every widget shows the same 
 
 ## Layout
 
-`FabricDashboardGrid` is a 12-column grid. Give each `FabricDashboardItem` a `size`:
+`AjrakDashboardGrid` is a 12-column grid. Give each `AjrakDashboardItem` a `size`:
 
 | `size` | Phones | Tablets | Desktops |
 | --- | --- | --- | --- |
@@ -80,12 +80,12 @@ Pass `loading` to each widget. On the first load, stat cards show placeholders a
 
 ## Building your own
 
-The page is [FabricPageHeader](?path=/docs/kits-layout-fabricpageheader--docs), [FabricDateRangePicker](?path=/docs/advanced-components-fabricdaterangepicker--overview), `FabricIconButton` and `FabricRelativeTime`. `FabricDashboardGrid` and `FabricDashboardItem` work on their own, inside any page.
+The page is [AjrakPageHeader](?path=/docs/kits-layout-ajrakpageheader--docs), [AjrakDateRangePicker](?path=/docs/advanced-components-ajrakdaterangepicker--overview), `AjrakIconButton` and `AjrakRelativeTime`. `AjrakDashboardGrid` and `AjrakDashboardItem` work on their own, inside any page.
 
 ## API
 
-<PropsTable of="FabricDashboardPage" />
+<PropsTable of="AjrakDashboardPage" />
 
-### FabricDashboardItem
+### AjrakDashboardItem
 
-<PropsTable of="FabricDashboardItem" />
+<PropsTable of="AjrakDashboardItem" />

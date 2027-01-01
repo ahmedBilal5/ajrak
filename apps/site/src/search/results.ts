@@ -73,7 +73,7 @@ export function titleMatches(query: string, entries: TitleEntry[], limit = 8): T
   if (!q) return [];
   const rank = (e: TitleEntry) => {
     const name = e.label.toLowerCase();
-    if (name.startsWith(q) || `fabric${name}`.startsWith(q)) return 0;
+    if (name.startsWith(q) || `ajrak${name}`.startsWith(q)) return 0;
     if (name.includes(q)) return 1;
     return e.title.toLowerCase().includes(q) ? 2 : -1;
   };

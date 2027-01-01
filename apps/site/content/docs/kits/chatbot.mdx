@@ -4,12 +4,12 @@ description: A floating assistant with streaming answers, suggestions and source
 nav: Kits/Chatbot/Overview
 ---
 
-import * as Stories from "../../../../../packages/kits/chatbot/src/FabricChatbot/FabricChatbot.stories";
+import * as Stories from "../../../../../packages/kits/chatbot/src/AjrakChatbot/AjrakChatbot.stories";
 
-`FabricChatbot` is a floating assistant: a launcher button in the corner that opens a chat panel. It handles the UI (streaming text, a stop button, starter suggestions, source links, errors, keyboard and screen-reader support). You connect it to any backend with one async function.
+`AjrakChatbot` is a floating assistant: a launcher button in the corner that opens a chat panel. It handles the UI (streaming text, a stop button, starter suggestions, source links, errors, keyboard and screen-reader support). You connect it to any backend with one async function.
 
 ```bash
-pnpm add @fabric-kit/chatbot
+pnpm add @ajrak/chatbot
 ```
 
 ## Connect a backend
@@ -19,9 +19,9 @@ pnpm add @fabric-kit/chatbot
 ### Plain-text streaming
 
 ```tsx
-import { FabricChatbot, readTextStream } from '@fabric-kit/chatbot';
+import { AjrakChatbot, readTextStream } from '@ajrak/chatbot';
 
-<FabricChatbot
+<AjrakChatbot
   suggestions={['How do I reset my password?']}
   onSend={async (question, { signal, onToken, history }) => {
     const res = await fetch('/api/chat', {
@@ -41,7 +41,7 @@ import { FabricChatbot, readTextStream } from '@fabric-kit/chatbot';
 Many LLM APIs stream SSE. `readServerSentEvents` hands you each event's `data`; return `false` to stop.
 
 ```tsx nocheck
-import { readServerSentEvents } from '@fabric-kit/chatbot';
+import { readServerSentEvents } from '@ajrak/chatbot';
 
 onSend={async (question, { signal, onToken }) => {
   const res = await fetch('/api/chat/stream', { method: 'POST', body: question, signal });
@@ -89,13 +89,13 @@ Every string, including the first message, the error message and the button name
 
 ## Rendering Markdown
 
-Fabric doesn't bundle a Markdown parser. Bring your own:
+Ajrak doesn't bundle a Markdown parser. Bring your own:
 
 ```tsx
 import Markdown from 'react-markdown';
-import { FabricChatbot } from '@fabric-kit/chatbot';
+import { AjrakChatbot } from '@ajrak/chatbot';
 
-<FabricChatbot
+<AjrakChatbot
   onSend={send}
   renderMessageContent={(message) => <Markdown>{message.content}</Markdown>}
 />
@@ -111,6 +111,6 @@ import { FabricChatbot } from '@fabric-kit/chatbot';
 
 ## API
 
-MUI has no chat component. It's built from Fabric components (`FabricIconButton`, `FabricTextField`, `FabricChip`), so it follows the theme and dark mode. Other `div` props, `sx` and a ref go to the fixed-position root.
+MUI has no chat component. It's built from Ajrak components (`AjrakIconButton`, `AjrakTextField`, `AjrakChip`), so it follows the theme and dark mode. Other `div` props, `sx` and a ref go to the fixed-position root.
 
-<PropsTable of="FabricChatbot" />
+<PropsTable of="AjrakChatbot" />

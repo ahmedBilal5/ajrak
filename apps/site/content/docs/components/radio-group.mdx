@@ -1,16 +1,16 @@
 ---
 title: Radio group
 description: Choose exactly one option from a short list, all visible at once.
-nav: Components/FabricRadioGroup/Overview
-replaces: [components-fabricradiogroup--overview]
+nav: Components/AjrakRadioGroup/Overview
+replaces: [components-ajrakradiogroup--overview]
 ---
 
-import * as GroupStories from "../../../../../packages/components/src/FabricRadioGroup/FabricRadioGroup.stories";
+import * as GroupStories from "../../../../../packages/components/src/AjrakRadioGroup/AjrakRadioGroup.stories";
 
-`FabricRadioGroup` asks for one choice from a short list, with every option visible: a payment method, a priority, a layout. It's MUI's `RadioGroup` with an `options` list, a `label`, `helperText` and `error`, and `onValueChange`. For more than about six options, use [FabricSelect](?path=/docs/components-fabricselect--overview); for several choices, [FabricCheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview).
+`AjrakRadioGroup` asks for one choice from a short list, with every option visible: a payment method, a priority, a layout. It's MUI's `RadioGroup` with an `options` list, a `label`, `helperText` and `error`, and `onValueChange`. For more than about six options, use [AjrakSelect](?path=/docs/components-ajrakselect--overview); for several choices, [AjrakCheckboxGroup](?path=/docs/components-ajrakcheckboxgroup--overview).
 
 ```tsx snippet
-<FabricRadioGroup
+<AjrakRadioGroup
   label="Priority"
   value={priority}
   onValueChange={setPriority}
@@ -75,10 +75,10 @@ Each group gets its own `name`, so groups on one page keep separate choices.
 
 ## Limitations
 
-- **One control for every option.** `controlComponent` replaces the radio for all options. For a different control per option, build the layout from [FabricRadio](?path=/docs/components-fabricradio--overview)s.
+- **One control for every option.** `controlComponent` replaces the radio for all options. For a different control per option, build the layout from [AjrakRadio](?path=/docs/components-ajrakradio--overview)s.
 
 ## API
 
 Built from MUI [`RadioGroup`](https://mui.com/material-ui/api/radio-group/), `FormControl`, `FormLabel` and `FormHelperText`; it takes `FormControl`'s props.
 
-<PropsTable of="FabricRadioGroup" />
+<PropsTable of="AjrakRadioGroup" />

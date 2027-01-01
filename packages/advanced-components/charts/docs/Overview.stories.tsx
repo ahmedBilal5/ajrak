@@ -1,11 +1,11 @@
 import {
-  FabricAreaChart,
-  FabricBarChart,
-  FabricChartCard,
-  FabricPieChart,
-  FabricStatCard,
+  AjrakAreaChart,
+  AjrakBarChart,
+  AjrakChartCard,
+  AjrakPieChart,
+  AjrakStatCard,
   useChartPalette,
-} from "@fabric-kit/charts";
+} from "@ajrak/charts";
 import Box from "@mui/material/Box";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { customersByPlan, months, mrrByPlan, mrrTotal, newCustomers, quarters, ticketsByChannel, usd } from "./sampleData";
@@ -23,7 +23,7 @@ export const Showcase: Story = {
   render: () => (
     <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: "repeat(12, minmax(0, 1fr))" }}>
       <Box sx={{ gridColumn: { xs: "span 12", sm: "span 4" } }}>
-        <FabricStatCard
+        <AjrakStatCard
           label="Monthly recurring revenue"
           value={mrrTotal[11]}
           previousValue={mrrTotal[10]}
@@ -33,7 +33,7 @@ export const Showcase: Story = {
         />
       </Box>
       <Box sx={{ gridColumn: { xs: "span 12", sm: "span 4" } }}>
-        <FabricStatCard
+        <AjrakStatCard
           label="New customers"
           value={newCustomers[11]}
           previousValue={newCustomers[10]}
@@ -43,32 +43,32 @@ export const Showcase: Story = {
         />
       </Box>
       <Box sx={{ gridColumn: { xs: "span 12", sm: "span 4" } }}>
-        <FabricStatCard label="Open tickets" value={38} change={0.12} goodDirection="down" comparisonLabel="vs last week" />
+        <AjrakStatCard label="Open tickets" value={38} change={0.12} goodDirection="down" comparisonLabel="vs last week" />
       </Box>
       <Box sx={{ gridColumn: { xs: "span 12", md: "span 8" } }}>
-        <FabricChartCard title="MRR by plan" description="Stacked, USD">
-          <FabricAreaChart
+        <AjrakChartCard title="MRR by plan" description="Stacked, USD">
+          <AjrakAreaChart
             stacked
             height={260}
             valueFormat={usd}
             xAxis={[{ data: months }]}
             series={Object.entries(mrrByPlan).map(([label, data]) => ({ label, data }))}
           />
-        </FabricChartCard>
+        </AjrakChartCard>
       </Box>
       <Box sx={{ gridColumn: { xs: "span 12", md: "span 4" } }}>
-        <FabricChartCard title="Customers by plan">
-          <FabricPieChart data={customersByPlan} centerLabel="Customers" height={220} />
-        </FabricChartCard>
+        <AjrakChartCard title="Customers by plan">
+          <AjrakPieChart data={customersByPlan} centerLabel="Customers" height={220} />
+        </AjrakChartCard>
       </Box>
       <Box sx={{ gridColumn: "span 12" }}>
-        <FabricChartCard title="Support tickets by channel" description="Per quarter">
-          <FabricBarChart
+        <AjrakChartCard title="Support tickets by channel" description="Per quarter">
+          <AjrakBarChart
             height={240}
             xAxis={[{ data: quarters }]}
             series={Object.entries(ticketsByChannel).map(([label, data]) => ({ label, data }))}
           />
-        </FabricChartCard>
+        </AjrakChartCard>
       </Box>
     </Box>
   ),

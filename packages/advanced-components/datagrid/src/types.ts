@@ -1,14 +1,14 @@
 import type { DataGridProps } from "@mui/x-data-grid";
 
 /**
- * Props for the {@link FabricDatagrid} component.
+ * Props for the {@link AjrakDatagrid} component.
  *
  * Extends `DataGridProps` with opinionated defaults and styling conveniences
  * while remaining fully compatible with the MUI X `DataGrid`.
  *
  * @example
  * ```tsx
- * <FabricDatagrid
+ * <AjrakDatagrid
  *   rows={rows}
  *   columns={columns}
  *   showCellBorders
@@ -16,7 +16,7 @@ import type { DataGridProps } from "@mui/x-data-grid";
  * />
  * ```
  */
-export interface FabricDatagridProps extends DataGridProps {
+export interface AjrakDatagridProps extends DataGridProps {
   /**
    * Show vertical borders between cells.
    * @default true

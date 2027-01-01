@@ -1,20 +1,20 @@
 {
-  "name": "@fabric-kit/icons",
+  "name": "@ajrak/icons",
   "version": "0.9.0",
-  "description": "Tree-shakeable icon set for Fabric, based on Google Material Symbols.",
+  "description": "Tree-shakeable icon set for Ajrak, based on Google Material Symbols.",
   "license": "MIT",
   "author": "Ahmed Bilal",
-  "homepage": "https://ahmedbilal5.github.io/fabric/",
+  "homepage": "https://ahmedbilal5.github.io/ajrak/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ahmedBilal5/fabric.git",
+    "url": "git+https://github.com/ahmedBilal5/ajrak.git",
     "directory": "packages/icons"
   },
   "bugs": {
-    "url": "https://github.com/ahmedBilal5/fabric/issues"
+    "url": "https://github.com/ahmedBilal5/ajrak/issues"
   },
   "keywords": [
-    "fabric",
+    "ajrak",
     "mui",
     "material-ui",
     "react",
@@ -32,16 +32,16 @@
         "default": "./dist/index.js"
       }
     },
-    "./fabric-icons": {
+    "./ajrak-icons": {
       "import": {
-        "types": "./dist/fabric-icons.d.ts",
-        "default": "./dist/fabric-icons.js"
+        "types": "./dist/ajrak-icons.d.ts",
+        "default": "./dist/ajrak-icons.js"
       }
     },
-    "./fabric-icon-loaders": {
+    "./ajrak-icon-loaders": {
       "import": {
-        "types": "./dist/fabric-icon-loaders.d.ts",
-        "default": "./dist/fabric-icon-loaders.js"
+        "types": "./dist/ajrak-icon-loaders.d.ts",
+        "default": "./dist/ajrak-icon-loaders.js"
       }
     },
     "./*": {

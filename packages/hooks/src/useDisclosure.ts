@@ -21,8 +21,8 @@ export interface Disclosure {
  * @example
  * ```tsx
  * const filters = useDisclosure();
- * <FabricButton onClick={filters.onOpen}>Filters</FabricButton>
- * <FabricDrawer open={filters.open} onClose={filters.onClose}>…</FabricDrawer>
+ * <AjrakButton onClick={filters.onOpen}>Filters</AjrakButton>
+ * <AjrakDrawer open={filters.open} onClose={filters.onClose}>…</AjrakDrawer>
  * ```
  */
 export function useDisclosure(initialOpen = false): Disclosure {

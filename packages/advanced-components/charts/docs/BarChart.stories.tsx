@@ -1,4 +1,4 @@
-import { FabricBarChart, FabricChartCard } from "@fabric-kit/charts";
+import { AjrakBarChart, AjrakChartCard } from "@ajrak/charts";
 import Box from "@mui/material/Box";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
@@ -6,10 +6,10 @@ import { months, newCustomers, quarters, ticketsByChannel, topAccounts, usd } fr
 
 const meta = {
   title: "Charts/Bar chart",
-  component: FabricBarChart,
+  component: AjrakBarChart,
   tags: ["test"],
   parameters: { layout: "padded" },
-} satisfies Meta<typeof FabricBarChart>;
+} satisfies Meta<typeof AjrakBarChart>;
 export default meta;
 type Story = StoryObj;
 
@@ -18,48 +18,48 @@ const channels = Object.entries(ticketsByChannel).map(([label, data]) => ({ labe
 /** One series takes the brand color and needs no legend: the title names it. */
 export const Default: Story = {
   render: () => (
-    <FabricChartCard title="New customers" description="Per month, 2026">
-      <FabricBarChart
+    <AjrakChartCard title="New customers" description="Per month, 2026">
+      <AjrakBarChart
         xAxis={[{ data: months }]}
         series={[{ label: "New customers", data: newCustomers }]}
       />
-    </FabricChartCard>
+    </AjrakChartCard>
   ),
 };
 
 /** Several series take the chart palette in order, with a legend. */
 export const Grouped: Story = {
   render: () => (
-    <FabricChartCard title="Support tickets by channel" description="Per quarter">
-      <FabricBarChart xAxis={[{ data: quarters }]} series={channels} />
-    </FabricChartCard>
+    <AjrakChartCard title="Support tickets by channel" description="Per quarter">
+      <AjrakBarChart xAxis={[{ data: quarters }]} series={channels} />
+    </AjrakChartCard>
   ),
 };
 
 /** Give series the same `stack` to show parts adding up to a total. */
 export const Stacked: Story = {
   render: () => (
-    <FabricChartCard title="Support tickets" description="Per quarter, by channel">
-      <FabricBarChart
+    <AjrakChartCard title="Support tickets" description="Per quarter, by channel">
+      <AjrakBarChart
         xAxis={[{ data: quarters }]}
         series={channels.map((s) => ({ ...s, stack: "total" }))}
       />
-    </FabricChartCard>
+    </AjrakChartCard>
   ),
 };
 
 /** `layout="horizontal"` for long category names, such as account names. */
 export const Horizontal: Story = {
   render: () => (
-    <FabricChartCard title="Top accounts" description="Annual contract value">
-      <FabricBarChart
+    <AjrakChartCard title="Top accounts" description="Annual contract value">
+      <AjrakBarChart
         layout="horizontal"
         height={260}
         valueFormat={usd}
         yAxis={[{ data: topAccounts.map((a) => a.name), width: 130 }]}
         series={[{ label: "Contract value", data: topAccounts.map((a) => a.acv) }]}
       />
-    </FabricChartCard>
+    </AjrakChartCard>
   ),
 };
 
@@ -67,7 +67,7 @@ export const Horizontal: Story = {
 export const WithoutCard: Story = {
   render: () => (
     <Box sx={{ maxWidth: 560 }}>
-      <FabricBarChart
+      <AjrakBarChart
         title="New customers per month"
         height={220}
         xAxis={[{ data: months.slice(0, 6) }]}
@@ -81,12 +81,12 @@ export const WithoutCard: Story = {
 export const LoadingAndEmpty: Story = {
   render: () => (
     <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { md: "1fr 1fr" } }}>
-      <FabricChartCard title="Revenue" tableToggle={false}>
-        <FabricBarChart loading height={200} xAxis={[{ data: [] }]} series={[{ label: "Revenue", data: [] }]} />
-      </FabricChartCard>
-      <FabricChartCard title="Refunds" tableToggle={false}>
-        <FabricBarChart height={200} xAxis={[{ data: [] }]} series={[{ label: "Refunds", data: [] }]} />
-      </FabricChartCard>
+      <AjrakChartCard title="Revenue" tableToggle={false}>
+        <AjrakBarChart loading height={200} xAxis={[{ data: [] }]} series={[{ label: "Revenue", data: [] }]} />
+      </AjrakChartCard>
+      <AjrakChartCard title="Refunds" tableToggle={false}>
+        <AjrakBarChart height={200} xAxis={[{ data: [] }]} series={[{ label: "Refunds", data: [] }]} />
+      </AjrakChartCard>
     </Box>
   ),
 };
@@ -94,7 +94,7 @@ export const LoadingAndEmpty: Story = {
 /** The data is also a table for screen readers, named after the chart. */
 export const ScreenReaderTable: Story = {
   render: () => (
-    <FabricBarChart
+    <AjrakBarChart
       title="Support tickets by channel"
       xAxis={[{ data: quarters }]}
       series={channels}

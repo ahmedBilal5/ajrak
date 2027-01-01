@@ -15,7 +15,7 @@ addons.setConfig({
 // brand's version of the same mode, and re-applies when the brand changes.
 type Options = Parameters<API["setOptions"]>[0];
 
-addons.register("fabric/brand-chrome", (api) => {
+addons.register("ajrak/brand-chrome", (api) => {
   let brand: unknown = api.getGlobals?.()?.brand;
   let mode: Mode = "light";
   const setOptions = api.setOptions.bind(api);

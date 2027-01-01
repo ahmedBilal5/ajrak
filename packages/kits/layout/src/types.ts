@@ -1,5 +1,5 @@
-import { iconSize } from "@fabric-kit/design-tokens";
-import { radius } from "@fabric-kit/theme";
+import { iconSize } from "@ajrak/design-tokens";
+import { radius } from "@ajrak/theme";
 import type React from "react";
 
 /* ------------------------------------------------------------------ */
@@ -64,10 +64,10 @@ export interface AppSwitcherItem {
 }
 
 /* ------------------------------------------------------------------ */
-/*  FabricSidebar                                                      */
+/*  AjrakSidebar                                                      */
 /* ------------------------------------------------------------------ */
 
-export interface FabricSidebarProps {
+export interface AjrakSidebarProps {
   /** Whether the sidebar is expanded. */
   open: boolean;
   /** Called when the user clicks the collapse/expand toggle. */
@@ -90,18 +90,18 @@ export interface FabricSidebarProps {
    * @default 'a'
    */
   linkComponent?: React.ElementType;
-  /** Pixel offset from the top (e.g. for a fixed FabricBanner). @default 0 */
+  /** Pixel offset from the top (e.g. for a fixed AjrakBanner). @default 0 */
   bannerOffset?: number;
   /** Additional props spread onto the root element. */
   sx?: object;
 }
 
 /* ------------------------------------------------------------------ */
-/*  FabricTopBar                                                       */
+/*  AjrakTopBar                                                       */
 /* ------------------------------------------------------------------ */
 
 /** A custom icon button in the top bar's action area. */
-export interface FabricTopBarAction {
+export interface AjrakTopBarAction {
   /** Stable key, also used for the `data-testid` (`topbar-action-<id>`). */
   id: string;
   /** Accessible label, shown as the tooltip. */
@@ -114,7 +114,7 @@ export interface FabricTopBarAction {
   badge?: number;
 }
 
-export interface FabricTopBarProps {
+export interface AjrakTopBarProps {
   /** Application title displayed on the left side. */
   appTitle: string;
   /** Render-prop slot for the global search bar. */
@@ -133,7 +133,7 @@ export interface FabricTopBarProps {
    * Extra icon buttons rendered before the theme toggle, e.g. help, cart or
    * an environment switch. Each gets a tooltip and an optional count badge.
    */
-  actions?: FabricTopBarAction[];
+  actions?: AjrakTopBarAction[];
   /** Show the notification bell. @default true */
   showNotifications?: boolean;
   /** Show the light/dark mode toggle icon. @default true */
@@ -149,21 +149,21 @@ export interface FabricTopBarProps {
 }
 
 /* ------------------------------------------------------------------ */
-/*  FabricAppShell                                                     */
+/*  AjrakAppShell                                                     */
 /* ------------------------------------------------------------------ */
 
-export interface FabricAppShellProps {
+export interface AjrakAppShellProps {
   /**
-   * Sidebar props (rendered via FabricSidebar). The shell owns `open`, `onToggle` and
+   * Sidebar props (rendered via AjrakSidebar). The shell owns `open`, `onToggle` and
    * `bannerOffset`; use `sidebarOpen` and `onSidebarOpenChange` to control the sidebar.
    */
-  sidebarProps: Omit<FabricSidebarProps, "open" | "onToggle" | "bannerOffset"> &
-    Partial<Pick<FabricSidebarProps, "open" | "onToggle">>;
-  /** Top bar props (rendered via FabricTopBar). */
-  topBarProps: Omit<FabricTopBarProps, "onSidebarToggle">;
+  sidebarProps: Omit<AjrakSidebarProps, "open" | "onToggle" | "bannerOffset"> &
+    Partial<Pick<AjrakSidebarProps, "open" | "onToggle">>;
+  /** Top bar props (rendered via AjrakTopBar). */
+  topBarProps: Omit<AjrakTopBarProps, "onSidebarToggle">;
   /** Page content. */
   children: React.ReactNode;
-  /** Slot rendered above the shell (e.g. a FabricBanner). */
+  /** Slot rendered above the shell (e.g. a AjrakBanner). */
   bannerSlot?: React.ReactNode;
   /** Slot rendered below the page content for the footer. */
   footerSlot?: React.ReactNode;
@@ -174,17 +174,17 @@ export interface FabricAppShellProps {
 }
 
 /* ------------------------------------------------------------------ */
-/*  FabricBanner                                                       */
+/*  AjrakBanner                                                       */
 /* ------------------------------------------------------------------ */
 
-/** Visual tone of a {@link FabricBannerProps | FabricBanner}. */
-export type FabricBannerSeverity = "info" | "success" | "warning" | "error";
+/** Visual tone of a {@link AjrakBannerProps | AjrakBanner}. */
+export type AjrakBannerSeverity = "info" | "success" | "warning" | "error";
 
-export interface FabricBannerProps {
+export interface AjrakBannerProps {
   /** Banner text. Truncated to one line. */
   message: React.ReactNode;
   /** Color and default icon. @default 'info' */
-  severity?: FabricBannerSeverity;
+  severity?: AjrakBannerSeverity;
   /** Custom leading icon. Pass `null` to hide the icon. */
   icon?: React.ReactNode | null;
   /** Optional call-to-action button on the trailing side. */
@@ -203,7 +203,7 @@ export interface FabricBannerProps {
 }
 
 /* ------------------------------------------------------------------ */
-/*  FabricNotificationDrawer                                           */
+/*  AjrakNotificationDrawer                                           */
 /* ------------------------------------------------------------------ */
 
 /** Notification type determines which action buttons appear. */
@@ -235,7 +235,7 @@ export interface NotificationItem {
   url?: string | null;
 }
 
-export interface FabricNotificationDrawerProps {
+export interface AjrakNotificationDrawerProps {
   /** Whether the drawer is open. */
   open: boolean;
   /** Called when the drawer should close. */
@@ -280,10 +280,10 @@ export interface FabricNotificationDrawerProps {
 }
 
 /* ------------------------------------------------------------------ */
-/*  FabricFooter                                                       */
+/*  AjrakFooter                                                       */
 /* ------------------------------------------------------------------ */
 
-export interface FabricFooterLink {
+export interface AjrakFooterLink {
   /** Display label for the link. */
   label: string;
   /** Destination URL. */
@@ -298,9 +298,9 @@ export interface FabricFooterLink {
   testId?: string;
 }
 
-export interface FabricFooterProps {
+export interface AjrakFooterProps {
   /** Navigation or policy links shown before the copyright line. @default [] */
-  links?: FabricFooterLink[];
+  links?: AjrakFooterLink[];
   /** Company name for the copyright notice. Omit to hide the copyright line. */
   companyName?: string;
   /** Copyright year. Defaults to current calendar year. */
@@ -315,7 +315,7 @@ export interface FabricFooterProps {
   maxWidth?: number | string;
   /** Additional style overrides on the footer container. */
   sx?: object;
-  /** Optional data-testid attribute. @default 'fabric-footer' */
+  /** Optional data-testid attribute. @default 'ajrak-footer' */
   testId?: string;
 }
 

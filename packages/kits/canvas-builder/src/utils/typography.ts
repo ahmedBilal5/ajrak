@@ -1,4 +1,4 @@
-import { fontFamily, fontSize, fontWeight } from "@fabric-kit/design-tokens";
+import { fontFamily, fontSize, fontWeight } from "@ajrak/design-tokens";
 
 /**
  * Canvas label text: heading font, 12px Medium.
@@ -9,6 +9,6 @@ export const canvasLabelText = {
   fontFamily: fontFamily.heading,
   fontSize: fontSize.sm,
   fontWeight: fontWeight.medium,
-  // FABRIC_TOKEN_MISS: the design label line height; no lineHeight token matches 1.16.
+  // AJRAK_TOKEN_MISS: the design label line height; no lineHeight token matches 1.16.
   lineHeight: 1.16,
 } as const;

@@ -1,7 +1,7 @@
 {
-  // Opens Fabric ready to work on in GitHub Codespaces or a local dev container:
+  // Opens Ajrak ready to work on in GitHub Codespaces or a local dev container:
   // Node 22, pnpm from package.json, dependencies installed and packages built.
-  "name": "Fabric",
+  "name": "Ajrak",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
   "postCreateCommand": "corepack enable && corepack install && pnpm install && pnpm build",
   "forwardPorts": [6007, 5173],

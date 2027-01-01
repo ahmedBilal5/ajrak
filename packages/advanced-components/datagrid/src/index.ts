@@ -1,8 +1,8 @@
-export type { FabricBulkActionBarProps } from "./FabricBulkActionBar";
-export { emptySelection, FabricBulkActionBar, getSelectedCount } from "./FabricBulkActionBar";
-export { FabricDatagrid } from "./FabricDatagrid";
-export type { FabricSavedViewsProps } from "./FabricSavedViews";
-export { FabricSavedViews } from "./FabricSavedViews";
-export type { FabricDatagridProps } from "./types";
-export type { FabricSavedView, SavedViews, UseSavedViewsOptions } from "./useSavedViews";
+export type { AjrakBulkActionBarProps } from "./AjrakBulkActionBar";
+export { AjrakBulkActionBar, emptySelection, getSelectedCount } from "./AjrakBulkActionBar";
+export { AjrakDatagrid } from "./AjrakDatagrid";
+export type { AjrakSavedViewsProps } from "./AjrakSavedViews";
+export { AjrakSavedViews } from "./AjrakSavedViews";
+export type { AjrakDatagridProps } from "./types";
+export type { AjrakSavedView, SavedViews, UseSavedViewsOptions } from "./useSavedViews";
 export { useSavedViews, viewStatesEqual } from "./useSavedViews";

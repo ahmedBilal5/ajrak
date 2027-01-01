@@ -1,15 +1,15 @@
 ---
 title: Canvas builder
 description: A node-based workflow canvas on React Flow, for automation builders, pipelines and approval flows.
-nav: Kits/Canvas Builder/FabricCanvasBuilder/Overview
+nav: Kits/Canvas Builder/AjrakCanvasBuilder/Overview
 ---
 
-import * as Stories from "../../../../../packages/kits/canvas-builder/docs/FabricCanvasBuilder.stories";
+import * as Stories from "../../../../../packages/kits/canvas-builder/docs/AjrakCanvasBuilder.stories";
 
-`FabricCanvasBuilder` is a canvas of nodes and connections that people edit by dragging. It's built on [React Flow](https://reactflow.dev). Use it for automation builders, data pipelines, approval flows and any other graph people design themselves.
+`AjrakCanvasBuilder` is a canvas of nodes and connections that people edit by dragging. It's built on [React Flow](https://reactflow.dev). Use it for automation builders, data pipelines, approval flows and any other graph people design themselves.
 
 ```bash
-pnpm add @fabric-kit/canvas-builder @xyflow/react react-dnd react-dnd-html5-backend
+pnpm add @ajrak/canvas-builder @xyflow/react react-dnd react-dnd-html5-backend
 ```
 
 <Example of={Stories.DefaultEditMode} />
@@ -20,26 +20,26 @@ The kit also has the pieces around the canvas: a top bar, a [node palette](?path
 
 | Piece | What it does |
 | --- | --- |
-| `FabricCanvasBuilder` | The canvas: React Flow with zoom controls, a minimap, and dropping nodes from the palette. |
-| `FabricCanvasNode` | A node card: icon, label, subtitle, badge, validation border and handles. Double-click the label, or use Rename in the node toolbar, to rename it. |
-| `FabricCanvasNodeToolbar` | Configure and Delete buttons above the selected node. Delete asks for confirmation. |
-| `FabricCanvasEdge` | A curved connection, with an optional label, an arrow and a Delete button when selected. |
-| `FabricCanvasHandle` | A connection point, filled once something is connected, with an optional label. |
-| `FabricCanvasNodePalette`, `FabricCanvasNodePalettePanel` | The rail of nodes to drag onto the canvas. |
-| `FabricCanvasWorkspaceTopBar`, `FabricCanvasValidationWidget` | The bar above the canvas, and a summary of problems in the workflow. |
+| `AjrakCanvasBuilder` | The canvas: React Flow with zoom controls, a minimap, and dropping nodes from the palette. |
+| `AjrakCanvasNode` | A node card: icon, label, subtitle, badge, validation border and handles. Double-click the label, or use Rename in the node toolbar, to rename it. |
+| `AjrakCanvasNodeToolbar` | Configure and Delete buttons above the selected node. Delete asks for confirmation. |
+| `AjrakCanvasEdge` | A curved connection, with an optional label, an arrow and a Delete button when selected. |
+| `AjrakCanvasHandle` | A connection point, filled once something is connected, with an optional label. |
+| `AjrakCanvasNodePalette`, `AjrakCanvasNodePalettePanel` | The rail of nodes to drag onto the canvas. |
+| `AjrakCanvasWorkspaceTopBar`, `AjrakCanvasValidationWidget` | The bar above the canvas, and a summary of problems in the workflow. |
 
 ## Usage
 
-The canvas is controlled: your app keeps `nodes` and `edges`, and the canvas reports changes. Your node types render `FabricCanvasNode`, so every node looks the same.
+The canvas is controlled: your app keeps `nodes` and `edges`, and the canvas reports changes. Your node types render `AjrakCanvasNode`, so every node looks the same.
 
 ```tsx
-import { FabricCanvasBuilder, FabricCanvasNode, FabricCanvasNodeToolbar } from "@fabric-kit/canvas-builder";
+import { AjrakCanvasBuilder, AjrakCanvasNode, AjrakCanvasNodeToolbar } from "@ajrak/canvas-builder";
 import { addEdge, applyEdgeChanges, applyNodeChanges, type Node, type NodeProps } from "@xyflow/react";
 
-// A node type renders FabricCanvasNode with its config (icon, handles, badge).
+// A node type renders AjrakCanvasNode with its config (icon, handles, badge).
 function StepNode({ id, data, selected }: NodeProps<Node<StepData>>) {
   return (
-    <FabricCanvasNode
+    <AjrakCanvasNode
       id={id}
       data={data}
       selected={selected}
@@ -48,13 +48,13 @@ function StepNode({ id, data, selected }: NodeProps<Node<StepData>>) {
       onNodeConfigure={openSettings}
       onNodeDelete={removeNode}
       onNodeLabelChange={renameNode}
-      renderNodeToolbar={(toolbar) => <FabricCanvasNodeToolbar {...toolbar} />}
+      renderNodeToolbar={(toolbar) => <AjrakCanvasNodeToolbar {...toolbar} />}
     />
   );
 }
 const nodeTypes = { step: StepNode };
 
-<FabricCanvasBuilder
+<AjrakCanvasBuilder
   mode="edit"
   nodes={nodes}
   edges={edges}
@@ -107,15 +107,15 @@ Pass `emptyState` to tell people what to do first, such as dragging a node from 
 
 - The node toolbar's Configure, Rename and Delete buttons and the connection's Delete button have accessible names and work with Enter and Space.
 - To rename a node from the keyboard, select it, Tab to Rename in its toolbar and press Enter. Enter saves the new label and Escape cancels. A double-click on the label also starts renaming.
-- When `FabricCanvasWorkspaceTopBar` is too narrow for one row, the title shortens with an ellipsis and the actions wrap onto another row.
+- When `AjrakCanvasWorkspaceTopBar` is too narrow for one row, the title shortens with an ellipsis and the actions wrap onto another row.
 - Connections have a wider invisible hit area than the line, so they're easier to select with a pointer.
 
 ## Limitations
 
-- **Building needs a pointer.** Selected nodes move with the arrow keys, but adding a node from the palette and drawing a connection are drags. For people who can't drag, offer another way to build the same graph, such as a form or a list of steps. Tracked in [#140](https://github.com/ahmedBilal5/fabric/issues/140).
+- **Building needs a pointer.** Selected nodes move with the arrow keys, but adding a node from the palette and drawing a connection are drags. For people who can't drag, offer another way to build the same graph, such as a form or a list of steps. Tracked in [#140](https://github.com/ahmedBilal5/ajrak/issues/140).
 
 ## API
 
-Built on [React Flow](https://reactflow.dev): node and edge types, change handlers, `fitView` and the rest work as usual. Fabric supplies the look (nodes, connections, handles, controls and minimap, in light and dark) and the editing actions.
+Built on [React Flow](https://reactflow.dev): node and edge types, change handlers, `fitView` and the rest work as usual. Ajrak supplies the look (nodes, connections, handles, controls and minimap, in light and dark) and the editing actions.
 
-<PropsTable of="FabricCanvasBuilder" />
+<PropsTable of="AjrakCanvasBuilder" />

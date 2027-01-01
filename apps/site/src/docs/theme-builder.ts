@@ -1,25 +1,25 @@
 /**
  * The theme builder's logic, kept apart from its UI so it can be tested: the choices, the
- * `createFabricTheme` options they make (only what differs from Fabric's theme), the code printed for those options, and the contrast
+ * `createAjrakTheme` options they make (only what differs from Ajrak's theme), the code printed for those options, and the contrast
  * of the chosen colors. The preview and the copied code come from the same options object.
  */
-import { createFabricTheme, theme as fabricTheme } from "@fabric-kit/theme";
+import { theme as ajrakTheme, createAjrakTheme } from "@ajrak/theme";
 import type { Palette, ThemeOptions } from "@mui/material/styles";
 import { contrast } from "./contrast";
 
 export type Mode = "light" | "dark";
 export type BrandKey = "primary" | "secondary";
 
-/** A font choice. Fabric's own font is Geist, which the app loads; the others are system fonts. */
+/** A font choice. Ajrak's own font is Geist, which the app loads; the others are system fonts. */
 export interface FontChoice {
   key: string;
   label: string;
-  /** The CSS font stack, or undefined for Fabric's default. */
+  /** The CSS font stack, or undefined for Ajrak's default. */
   stack?: string;
 }
 
 export const FONTS: FontChoice[] = [
-  { key: "geist", label: "Geist (Fabric's default)" },
+  { key: "geist", label: "Geist (Ajrak's default)" },
   {
     key: "system",
     label: "System UI",
@@ -33,7 +33,7 @@ export interface BuilderState {
   colors: Record<BrandKey, Record<Mode, string>>;
   /** A `FONTS` key. */
   font: string;
-  /** The base corner radius in pixels, `shape.borderRadius`. Fabric's radius scale is built from it. */
+  /** The base corner radius in pixels, `shape.borderRadius`. Ajrak's radius scale is built from it. */
   radius: number;
 }
 
@@ -43,28 +43,28 @@ export const RADIUS_RANGE = { min: 0, max: 16 } as const;
 type Schemes = Record<Mode, { palette: Palette }>;
 const schemesOf = (theme: unknown) => (theme as { colorSchemes: Schemes }).colorSchemes;
 
-const fabricSchemes = schemesOf(fabricTheme);
+const ajrakSchemes = schemesOf(ajrakTheme);
 
-/** Fabric's own brand colors, font and radius. */
+/** Ajrak's own brand colors, font and radius. */
 export const DEFAULTS: BuilderState = {
   colors: {
     primary: {
-      light: fabricSchemes.light.palette.primary.main.toUpperCase(),
-      dark: fabricSchemes.dark.palette.primary.main.toUpperCase(),
+      light: ajrakSchemes.light.palette.primary.main.toUpperCase(),
+      dark: ajrakSchemes.dark.palette.primary.main.toUpperCase(),
     },
     secondary: {
-      light: fabricSchemes.light.palette.secondary.main.toUpperCase(),
-      dark: fabricSchemes.dark.palette.secondary.main.toUpperCase(),
+      light: ajrakSchemes.light.palette.secondary.main.toUpperCase(),
+      dark: ajrakSchemes.dark.palette.secondary.main.toUpperCase(),
     },
   },
   font: "geist",
-  radius: fabricTheme.shape.borderRadius as number,
+  radius: ajrakTheme.shape.borderRadius as number,
 };
 
 /** A six-digit hex color, such as `#1D5FBF`. */
 export const isHex = (value: string) => /^#[0-9a-f]{6}$/i.test(value);
 
-/** The `createFabricTheme` options for the choices. */
+/** The `createAjrakTheme` options for the choices. */
 export function builderOptions(state: BuilderState): ThemeOptions {
   const palette = (mode: Mode) => ({
     primary: { main: state.colors.primary[mode] },
@@ -94,7 +94,7 @@ function literal(value: unknown, indent = ""): string {
 
 /** The code to copy: a module that exports the theme built from these options. */
 export function themeCode(options: ThemeOptions): string {
-  return `import { createFabricTheme } from "@fabric-kit/theme";\n\nexport const theme = createFabricTheme(${literal(options)});\n`;
+  return `import { createAjrakTheme } from "@ajrak/theme";\n\nexport const theme = createAjrakTheme(${literal(options)});\n`;
 }
 
 /** One contrast check for a chosen color. */
@@ -113,7 +113,7 @@ export interface ContrastCheck {
  * text) and the color used as text on the page (text buttons, links and tabs).
  */
 export function contrastChecks(options: ThemeOptions): ContrastCheck[] {
-  const schemes = schemesOf(createFabricTheme(options));
+  const schemes = schemesOf(createAjrakTheme(options));
   return (["primary", "secondary"] as const).flatMap((key) =>
     (["light", "dark"] as const).flatMap((mode) => {
       const p = schemes[mode].palette;

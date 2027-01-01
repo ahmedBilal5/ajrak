@@ -1,4 +1,4 @@
-import { createFabricTheme, theme as fabricTheme } from "@fabric-kit/theme";
+import { theme as ajrakTheme, createAjrakTheme } from "@ajrak/theme";
 import { type Theme, useColorScheme } from "@mui/material/styles";
 import { useEffect } from "react";
 import { BRAND_PALETTES, type BrandName, schemePalette } from "../../../.storybook/brand-palettes";
@@ -6,13 +6,13 @@ import type { Scheme } from "./appearance";
 
 const themes = new Map<BrandName, Theme>();
 
-/** Fabric's theme for a sample brand, built the way an app builds its own. */
+/** Ajrak's theme for a sample brand, built the way an app builds its own. */
 export function brandTheme(brand: BrandName): Theme {
-  if (brand === "fabric") return fabricTheme;
+  if (brand === "ajrak") return ajrakTheme;
   let theme = themes.get(brand);
   if (!theme) {
     const p = BRAND_PALETTES[brand];
-    theme = createFabricTheme({
+    theme = createAjrakTheme({
       colorSchemes: {
         light: { palette: schemePalette(p.light, "light") },
         dark: { palette: schemePalette(p.dark, "dark") },

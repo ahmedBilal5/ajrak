@@ -1,4 +1,4 @@
-# @fabric-kit/global-search
+# @ajrak/global-search
 
 ## 0.9.0
 

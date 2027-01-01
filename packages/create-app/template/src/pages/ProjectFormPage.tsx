@@ -1,14 +1,14 @@
-import { useToast } from "@fabric-kit/components";
+import { useToast } from "@ajrak/components";
 import {
-  FabricFormDatePicker,
-  FabricFormNumberField,
-  FabricFormRow,
-  FabricFormSection,
-  FabricFormSelect,
-  FabricFormTextField,
+  AjrakFormDatePicker,
+  AjrakFormNumberField,
+  AjrakFormRow,
+  AjrakFormSection,
+  AjrakFormSelect,
+  AjrakFormTextField,
   zodResolver,
-} from "@fabric-kit/forms";
-import { FabricFormPage } from "@fabric-kit/patterns";
+} from "@ajrak/forms";
+import { AjrakFormPage } from "@ajrak/patterns";
 import { useRef } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -74,7 +74,7 @@ function ProjectForm({ project }: { project?: Project }) {
   const list = { label: "Projects", href: href(routePath({ name: "projects" })) };
 
   return (
-    <FabricFormPage<Input, unknown, Values>
+    <AjrakFormPage<Input, unknown, Values>
       title={project ? `Edit ${project.name}` : "New project"}
       breadcrumbs={project ? [list, { label: project.name }] : [list, { label: "New project" }]}
       form={form}
@@ -99,13 +99,13 @@ function ProjectForm({ project }: { project?: Project }) {
         )
       }
     >
-      <FabricFormSection title="Project">
-        <FabricFormRow>
-          <FabricFormTextField<Input> name="name" label="Project name" />
-          <FabricFormTextField<Input> name="client" label="Client" />
-        </FabricFormRow>
-        <FabricFormRow>
-          <FabricFormSelect<Input>
+      <AjrakFormSection title="Project">
+        <AjrakFormRow>
+          <AjrakFormTextField<Input> name="name" label="Project name" />
+          <AjrakFormTextField<Input> name="client" label="Client" />
+        </AjrakFormRow>
+        <AjrakFormRow>
+          <AjrakFormSelect<Input>
             name="status"
             label="Status"
             options={(Object.keys(STATUS_LABELS) as ProjectStatus[]).map((value) => ({
@@ -113,16 +113,16 @@ function ProjectForm({ project }: { project?: Project }) {
               label: STATUS_LABELS[value],
             }))}
           />
-          <FabricFormSelect<Input>
+          <AjrakFormSelect<Input>
             name="owner"
             label="Owner"
             options={OWNERS.map((o) => ({ value: o, label: o }))}
           />
-        </FabricFormRow>
-      </FabricFormSection>
-      <FabricFormSection title="Budget and timing">
-        <FabricFormRow>
-          <FabricFormNumberField<Input>
+        </AjrakFormRow>
+      </AjrakFormSection>
+      <AjrakFormSection title="Budget and timing">
+        <AjrakFormRow>
+          <AjrakFormNumberField<Input>
             name="budget"
             label="Budget"
             format={{ style: "currency", currency: "USD" }}
@@ -130,16 +130,16 @@ function ProjectForm({ project }: { project?: Project }) {
             step={1000}
             stepper={false}
           />
-          <FabricFormDatePicker<Input> name="due" label="Due date" />
-        </FabricFormRow>
-        <FabricFormTextField<Input>
+          <AjrakFormDatePicker<Input> name="due" label="Due date" />
+        </AjrakFormRow>
+        <AjrakFormTextField<Input>
           name="description"
           label="Description"
           multiline
           minRows={3}
           helperText="Optional"
         />
-      </FabricFormSection>
-    </FabricFormPage>
+      </AjrakFormSection>
+    </AjrakFormPage>
   );
 }

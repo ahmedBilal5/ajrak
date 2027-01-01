@@ -1,15 +1,15 @@
-import { FabricButton } from "@fabric-kit/components";
+import { AjrakButton } from "@ajrak/components";
 import {
-  FabricFormCheckbox,
-  FabricFormNumberField,
-  FabricFormRadioGroup,
-  FabricFormRow,
-  FabricFormSelect,
-  FabricFormTextField,
-  FabricWizard,
+  AjrakFormCheckbox,
+  AjrakFormNumberField,
+  AjrakFormRadioGroup,
+  AjrakFormRow,
+  AjrakFormSelect,
+  AjrakFormTextField,
+  AjrakWizard,
   zodResolver,
-} from "@fabric-kit/forms";
-import { FabricStack, FabricText } from "@fabric-kit/primitives";
+} from "@ajrak/forms";
+import { AjrakStack, AjrakText } from "@ajrak/primitives";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -45,7 +45,7 @@ const EMPTY: Values = {
   terms: false,
 };
 
-/** A sign-up flow: FabricWizard with Zod validation, an error summary and a review step. */
+/** A sign-up flow: AjrakWizard with Zod validation, an error summary and a review step. */
 export function WorkspaceWizard() {
   const [created, setCreated] = useState<string | null>(null);
   const form = useForm<Values>({
@@ -55,22 +55,22 @@ export function WorkspaceWizard() {
   });
 
   return (
-    <FabricStack
+    <AjrakStack
       gap="lg"
       sx={{ p: 3, height: "100%", overflowY: "auto", bgcolor: "background.default" }}
     >
-      <FabricStack gap="xs">
-        <FabricText component="h3" textVariant="headingMd" sx={{ m: 0 }}>
+      <AjrakStack gap="xs">
+        <AjrakText component="h3" textVariant="headingMd" sx={{ m: 0 }}>
           Create a workspace
-        </FabricText>
-        <FabricText textVariant="bodyMd" color="text.secondary">
+        </AjrakText>
+        <AjrakText textVariant="bodyMd" color="text.secondary">
           Three steps. Try continuing with a field empty.
-        </FabricText>
-      </FabricStack>
+        </AjrakText>
+      </AjrakStack>
       {created ? (
-        <FabricStack gap="md" role="status" sx={{ alignItems: "flex-start" }}>
-          <FabricText textVariant="bodyLg">Created {created}.</FabricText>
-          <FabricButton
+        <AjrakStack gap="md" role="status" sx={{ alignItems: "flex-start" }}>
+          <AjrakText textVariant="bodyLg">Created {created}.</AjrakText>
+          <AjrakButton
             variant="outlined"
             onClick={() => {
               form.reset(EMPTY);
@@ -78,10 +78,10 @@ export function WorkspaceWizard() {
             }}
           >
             Start again
-          </FabricButton>
-        </FabricStack>
+          </AjrakButton>
+        </AjrakStack>
       ) : (
-        <FabricWizard
+        <AjrakWizard
           form={form}
           sx={{ maxWidth: 640 }}
           submitLabel="Create workspace"
@@ -97,14 +97,14 @@ export function WorkspaceWizard() {
               fields: ["workspace", "url", "size"],
               content: (
                 <>
-                  <FabricFormTextField<Values> name="workspace" label="Workspace name" />
-                  <FabricFormTextField<Values>
+                  <AjrakFormTextField<Values> name="workspace" label="Workspace name" />
+                  <AjrakFormTextField<Values>
                     name="url"
                     label="Workspace URL"
                     helperText="app.example.com/your-url"
                     slotProps={{ htmlInput: { autoCapitalize: "none", spellCheck: false } }}
                   />
-                  <FabricFormSelect<Values>
+                  <AjrakFormSelect<Values>
                     name="size"
                     label="Team size"
                     options={[
@@ -123,7 +123,7 @@ export function WorkspaceWizard() {
               fields: ["plan", "seats", "terms"],
               content: (
                 <>
-                  <FabricFormRadioGroup<Values>
+                  <AjrakFormRadioGroup<Values>
                     name="plan"
                     label="Plan"
                     options={[
@@ -132,31 +132,31 @@ export function WorkspaceWizard() {
                       { value: "enterprise", label: "Enterprise · custom pricing" },
                     ]}
                   />
-                  <FabricFormRow>
-                    <FabricFormNumberField<Values>
+                  <AjrakFormRow>
+                    <AjrakFormNumberField<Values>
                       name="seats"
                       label="Seats"
                       min={1}
                       maximumFractionDigits={0}
                     />
-                  </FabricFormRow>
-                  <FabricFormCheckbox<Values> name="terms" label="I accept the terms of service" />
+                  </AjrakFormRow>
+                  <AjrakFormCheckbox<Values> name="terms" label="I accept the terms of service" />
                 </>
               ),
             },
           ]}
           review={(values) => (
-            <FabricStack gap="xs">
-              <FabricText textVariant="bodyMd">
+            <AjrakStack gap="xs">
+              <AjrakText textVariant="bodyMd">
                 {values.workspace} at app.example.com/{values.url}
-              </FabricText>
-              <FabricText textVariant="bodyMd" color="text.secondary">
+              </AjrakText>
+              <AjrakText textVariant="bodyMd" color="text.secondary">
                 {PLANS[values.plan]} plan, {values.seats ?? 0} seats, {values.size} people
-              </FabricText>
-            </FabricStack>
+              </AjrakText>
+            </AjrakStack>
           )}
         />
       )}
-    </FabricStack>
+    </AjrakStack>
   );
 }

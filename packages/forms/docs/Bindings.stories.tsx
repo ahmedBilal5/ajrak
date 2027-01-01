@@ -3,25 +3,25 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { expect, userEvent, within } from "storybook/test";
 import {
-  FabricForm,
-  FabricFormActions,
-  FabricFormAutocomplete,
-  FabricFormCheckboxGroup,
-  FabricFormDatePicker,
-  FabricFormDateRangePicker,
-  FabricFormNumberField,
-  FabricFormOtpField,
-  FabricFormPasswordField,
-  FabricFormPhoneField,
-  FabricFormRadioGroup,
-  FabricFormRow,
-  FabricFormSection,
-  FabricFormSelect,
-  FabricFormSwitch,
-  FabricFormTagInput,
-  FabricFormTextField,
-  FabricFormTimePicker,
-  FabricFormToggleButtonGroup,
+  AjrakForm,
+  AjrakFormActions,
+  AjrakFormAutocomplete,
+  AjrakFormCheckboxGroup,
+  AjrakFormDatePicker,
+  AjrakFormDateRangePicker,
+  AjrakFormNumberField,
+  AjrakFormOtpField,
+  AjrakFormPasswordField,
+  AjrakFormPhoneField,
+  AjrakFormRadioGroup,
+  AjrakFormRow,
+  AjrakFormSection,
+  AjrakFormSelect,
+  AjrakFormSwitch,
+  AjrakFormTagInput,
+  AjrakFormTextField,
+  AjrakFormTimePicker,
+  AjrakFormToggleButtonGroup,
 } from "../src";
 import { BindingExample, type InputKind } from "./examples";
 import { exerciseBinding } from "./interactions";
@@ -75,36 +75,36 @@ function Gallery({ state }: { state?: "error" | "disabled" }) {
       form.setError(name, { type: "server", message });
   }, [state, form.setError]);
   return (
-    <FabricForm form={form} onSubmit={() => undefined} errorSummary={false} sx={{ maxWidth: 760 }}>
-      <FabricFormSection title="Text">
-        <FabricFormRow>
-          <FabricFormTextField name="name" label="Company name" helperText="As it appears on invoices." />
-          <FabricFormSelect name="industry" label="Industry" options={industries} />
-        </FabricFormRow>
-        <FabricFormRow>
-          <FabricFormPhoneField name="phone" label="Phone" defaultCountry="GB" />
-          <FabricFormPasswordField name="password" label="Password" strength />
-        </FabricFormRow>
-        <FabricFormTagInput name="tags" label="Tags" suggestions={["Priority", "EMEA", "Reseller"]} />
-        <FabricFormOtpField name="code" label="Verification code" helperText="We sent it to +44 •••• 4567." groupSize={3} />
-      </FabricFormSection>
-      <FabricFormSection title="Numbers and dates">
-        <FabricFormRow columns={3}>
-          <FabricFormNumberField name="seats" label="Seats" min={1} maximumFractionDigits={0} />
-          <FabricFormDatePicker name="start" label="Start date" />
-          <FabricFormTimePicker name="time" label="Daily send time" />
-        </FabricFormRow>
-        <FabricFormDateRangePicker name="range" startLabel="From" endLabel="To" />
-      </FabricFormSection>
-      <FabricFormSection title="Choices">
-        <FabricFormAutocomplete
+    <AjrakForm form={form} onSubmit={() => undefined} errorSummary={false} sx={{ maxWidth: 760 }}>
+      <AjrakFormSection title="Text">
+        <AjrakFormRow>
+          <AjrakFormTextField name="name" label="Company name" helperText="As it appears on invoices." />
+          <AjrakFormSelect name="industry" label="Industry" options={industries} />
+        </AjrakFormRow>
+        <AjrakFormRow>
+          <AjrakFormPhoneField name="phone" label="Phone" defaultCountry="GB" />
+          <AjrakFormPasswordField name="password" label="Password" strength />
+        </AjrakFormRow>
+        <AjrakFormTagInput name="tags" label="Tags" suggestions={["Priority", "EMEA", "Reseller"]} />
+        <AjrakFormOtpField name="code" label="Verification code" helperText="We sent it to +44 •••• 4567." groupSize={3} />
+      </AjrakFormSection>
+      <AjrakFormSection title="Numbers and dates">
+        <AjrakFormRow columns={3}>
+          <AjrakFormNumberField name="seats" label="Seats" min={1} maximumFractionDigits={0} />
+          <AjrakFormDatePicker name="start" label="Start date" />
+          <AjrakFormTimePicker name="time" label="Daily send time" />
+        </AjrakFormRow>
+        <AjrakFormDateRangePicker name="range" startLabel="From" endLabel="To" />
+      </AjrakFormSection>
+      <AjrakFormSection title="Choices">
+        <AjrakFormAutocomplete
           name="team"
           label="Owning team"
           options={teams}
           getOptionLabel={(o) => o.name}
           isOptionEqualToValue={(a, b) => a.id === b.id}
         />
-        <FabricFormRadioGroup
+        <AjrakFormRadioGroup
           name="plan"
           label="Plan"
           options={[
@@ -113,7 +113,7 @@ function Gallery({ state }: { state?: "error" | "disabled" }) {
             { value: "enterprise", label: "Enterprise" },
           ]}
         />
-        <FabricFormCheckboxGroup
+        <AjrakFormCheckboxGroup
           name="channels"
           label="Send updates by"
           options={[
@@ -122,7 +122,7 @@ function Gallery({ state }: { state?: "error" | "disabled" }) {
             { value: "slack", label: "Chat" },
           ]}
         />
-        <FabricFormToggleButtonGroup
+        <AjrakFormToggleButtonGroup
           name="frequency"
           aria-label="Report frequency"
           items={[
@@ -131,10 +131,10 @@ function Gallery({ state }: { state?: "error" | "disabled" }) {
             { value: "monthly", label: "Monthly" },
           ]}
         />
-        <FabricFormSwitch name="alerts" label="Alert me when usage passes 80%" />
-      </FabricFormSection>
-      {!state && <FabricFormActions />}
-    </FabricForm>
+        <AjrakFormSwitch name="alerts" label="Alert me when usage passes 80%" />
+      </AjrakFormSection>
+      {!state && <AjrakFormActions />}
+    </AjrakForm>
   );
 }
 
@@ -181,7 +181,7 @@ export const DatePicker = kind("DatePicker");
 export const TimePicker = kind("TimePicker");
 export const DateTimePicker = kind("DateTimePicker");
 export const DateRangePicker = kind("DateRangePicker");
-export const CustomField = kind("Field", { name: "Custom field (FabricFormField)" });
+export const CustomField = kind("Field", { name: "Custom field (AjrakFormField)" });
 
 /** Long labels and hints wrap instead of overflowing. */
 export const LongContent: Story = {
@@ -193,10 +193,10 @@ export const NumberField: Story = {
   render: function Render() {
     const form = useForm({ defaultValues: { seats: null as number | null } });
     return (
-      <FabricForm form={form} onSubmit={() => undefined} sx={{ maxWidth: 360 }}>
-        <FabricFormNumberField name="seats" label="Seats" min={1} max={50} maximumFractionDigits={0} />
+      <AjrakForm form={form} onSubmit={() => undefined} sx={{ maxWidth: 360 }}>
+        <AjrakFormNumberField name="seats" label="Seats" min={1} max={50} maximumFractionDigits={0} />
         <output aria-label="Value">{JSON.stringify(form.watch("seats"))}</output>
-      </FabricForm>
+      </AjrakForm>
     );
   },
   play: async ({ canvasElement }) => {

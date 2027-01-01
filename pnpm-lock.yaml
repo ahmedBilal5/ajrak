@@ -131,37 +131,37 @@ importers:
       '@emotion/styled':
         specifier: ^11.0.0
         version: 11.14.1(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
-      '@fabric-kit/charts':
+      '@ajrak/charts':
         specifier: workspace:*
         version: link:../../packages/advanced-components/charts
-      '@fabric-kit/components':
+      '@ajrak/components':
         specifier: workspace:*
         version: link:../../packages/components
-      '@fabric-kit/datagrid':
+      '@ajrak/datagrid':
         specifier: workspace:*
         version: link:../../packages/advanced-components/datagrid
-      '@fabric-kit/date-picker':
+      '@ajrak/date-picker':
         specifier: workspace:*
         version: link:../../packages/advanced-components/date-picker
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
-      '@fabric-kit/forms':
+      '@ajrak/forms':
         specifier: workspace:*
         version: link:../../packages/forms
-      '@fabric-kit/icons':
+      '@ajrak/icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@fabric-kit/layout':
+      '@ajrak/layout':
         specifier: workspace:*
         version: link:../../packages/kits/layout
-      '@fabric-kit/patterns':
+      '@ajrak/patterns':
         specifier: workspace:*
         version: link:../../packages/patterns
-      '@fabric-kit/primitives':
+      '@ajrak/primitives':
         specifier: workspace:*
         version: link:../../packages/primitives
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:*
         version: link:../../packages/theme
       '@fontsource/geist':
@@ -225,52 +225,52 @@ importers:
       '@emotion/styled':
         specifier: ^11.0.0
         version: 11.14.1(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
-      '@fabric-kit/canvas-builder':
+      '@ajrak/canvas-builder':
         specifier: workspace:*
         version: link:../../packages/kits/canvas-builder
-      '@fabric-kit/charts':
+      '@ajrak/charts':
         specifier: workspace:*
         version: link:../../packages/advanced-components/charts
-      '@fabric-kit/chatbot':
+      '@ajrak/chatbot':
         specifier: workspace:*
         version: link:../../packages/kits/chatbot
-      '@fabric-kit/components':
+      '@ajrak/components':
         specifier: workspace:*
         version: link:../../packages/components
-      '@fabric-kit/datagrid':
+      '@ajrak/datagrid':
         specifier: workspace:*
         version: link:../../packages/advanced-components/datagrid
-      '@fabric-kit/date-picker':
+      '@ajrak/date-picker':
         specifier: workspace:*
         version: link:../../packages/advanced-components/date-picker
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:*
         version: link:../../packages/design-tokens
-      '@fabric-kit/forms':
+      '@ajrak/forms':
         specifier: workspace:*
         version: link:../../packages/forms
-      '@fabric-kit/global-search':
+      '@ajrak/global-search':
         specifier: workspace:*
         version: link:../../packages/kits/global-search
-      '@fabric-kit/hooks':
+      '@ajrak/hooks':
         specifier: workspace:*
         version: link:../../packages/hooks
-      '@fabric-kit/icons':
+      '@ajrak/icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@fabric-kit/layout':
+      '@ajrak/layout':
         specifier: workspace:*
         version: link:../../packages/kits/layout
-      '@fabric-kit/patterns':
+      '@ajrak/patterns':
         specifier: workspace:*
         version: link:../../packages/patterns
-      '@fabric-kit/primitives':
+      '@ajrak/primitives':
         specifier: workspace:*
         version: link:../../packages/primitives
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:*
         version: link:../../packages/theme
-      '@fabric-kit/versioning':
+      '@ajrak/versioning':
         specifier: workspace:*
         version: link:../../packages/kits/versioning
       '@fontsource/geist':
@@ -322,7 +322,7 @@ importers:
         specifier: ^4.0.0
         version: 4.6.7
     devDependencies:
-      '@fabric-kit/tree-view':
+      '@ajrak/tree-view':
         specifier: workspace:^
         version: link:../../packages/advanced-components/tree-view
       '@mdx-js/rollup':
@@ -376,16 +376,16 @@ importers:
 
   packages/advanced-components/charts:
     dependencies:
-      '@fabric-kit/components':
+      '@ajrak/components':
         specifier: workspace:^
         version: link:../../components
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:^
         version: link:../../design-tokens
-      '@fabric-kit/icons':
+      '@ajrak/icons':
         specifier: workspace:^
         version: link:../../icons
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:^
         version: link:../../theme
     devDependencies:
@@ -419,19 +419,19 @@ importers:
 
   packages/advanced-components/datagrid:
     dependencies:
-      '@fabric-kit/components':
+      '@ajrak/components':
         specifier: workspace:^
         version: link:../../components
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:^
         version: link:../../design-tokens
-      '@fabric-kit/icons':
+      '@ajrak/icons':
         specifier: workspace:^
         version: link:../../icons
-      '@fabric-kit/primitives':
+      '@ajrak/primitives':
         specifier: workspace:^
         version: link:../../primitives
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:^
         version: link:../../theme
     devDependencies:
@@ -465,13 +465,13 @@ importers:
 
   packages/advanced-components/date-picker:
     dependencies:
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:^
         version: link:../../design-tokens
-      '@fabric-kit/primitives':
+      '@ajrak/primitives':
         specifier: workspace:^
         version: link:../../primitives
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:^
         version: link:../../theme
       dayjs:
@@ -508,13 +508,13 @@ importers:
 
   packages/advanced-components/tree-view:
     dependencies:
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:^
         version: link:../../design-tokens
-      '@fabric-kit/primitives':
+      '@ajrak/primitives':
         specifier: workspace:^
         version: link:../../primitives
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:^
         version: link:../../theme
     devDependencies:
@@ -524,7 +524,7 @@ importers:
       '@emotion/styled':
         specifier: ^11.0.0
         version: 11.14.1(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
-      '@fabric-kit/icons':
+      '@ajrak/icons':
         specifier: workspace:^
         version: link:../../icons
       '@mui/material':
@@ -551,19 +551,19 @@ importers:
 
   packages/components:
     dependencies:
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:^
         version: link:../design-tokens
-      '@fabric-kit/hooks':
+      '@ajrak/hooks':
         specifier: workspace:^
         version: link:../hooks
-      '@fabric-kit/icons':
+      '@ajrak/icons':
         specifier: workspace:^
         version: link:../icons
-      '@fabric-kit/primitives':
+      '@ajrak/primitives':
         specifier: workspace:^
         version: link:../primitives
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:^
         version: link:../theme
     devDependencies:
@@ -612,34 +612,34 @@ importers:
       '@emotion/styled':
         specifier: ^11.14.0
         version: 11.14.1(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
-      '@fabric-kit/charts':
+      '@ajrak/charts':
         specifier: workspace:^
         version: link:../../advanced-components/charts
-      '@fabric-kit/components':
+      '@ajrak/components':
         specifier: workspace:^
         version: link:../../components
-      '@fabric-kit/datagrid':
+      '@ajrak/datagrid':
         specifier: workspace:^
         version: link:../../advanced-components/datagrid
-      '@fabric-kit/date-picker':
+      '@ajrak/date-picker':
         specifier: workspace:^
         version: link:../../advanced-components/date-picker
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:^
         version: link:../../design-tokens
-      '@fabric-kit/forms':
+      '@ajrak/forms':
         specifier: workspace:^
         version: link:../../forms
-      '@fabric-kit/icons':
+      '@ajrak/icons':
         specifier: workspace:^
         version: link:../../icons
-      '@fabric-kit/layout':
+      '@ajrak/layout':
         specifier: workspace:^
         version: link:../../kits/layout
-      '@fabric-kit/patterns':
+      '@ajrak/patterns':
         specifier: workspace:^
         version: link:../../patterns
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:^
         version: link:../../theme
       '@fontsource/geist':
@@ -706,19 +706,19 @@ importers:
       '@emotion/styled':
         specifier: ^11.0.0
         version: 11.14.1(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
-      '@fabric-kit/components':
+      '@ajrak/components':
         specifier: workspace:*
         version: link:../components
-      '@fabric-kit/date-picker':
+      '@ajrak/date-picker':
         specifier: workspace:*
         version: link:../advanced-components/date-picker
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:*
         version: link:../design-tokens
-      '@fabric-kit/icons':
+      '@ajrak/icons':
         specifier: workspace:*
         version: link:../icons
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:*
         version: link:../theme
       '@hookform/resolvers':
@@ -791,19 +791,19 @@ importers:
 
   packages/kits/canvas-builder:
     dependencies:
-      '@fabric-kit/components':
+      '@ajrak/components':
         specifier: workspace:^
         version: link:../../components
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:^
         version: link:../../design-tokens
-      '@fabric-kit/icons':
+      '@ajrak/icons':
         specifier: workspace:^
         version: link:../../icons
-      '@fabric-kit/primitives':
+      '@ajrak/primitives':
         specifier: workspace:^
         version: link:../../primitives
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:^
         version: link:../../theme
     devDependencies:
@@ -846,19 +846,19 @@ importers:
 
   packages/kits/chatbot:
     dependencies:
-      '@fabric-kit/components':
+      '@ajrak/components':
         specifier: workspace:^
         version: link:../../components
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:^
         version: link:../../design-tokens
-      '@fabric-kit/icons':
+      '@ajrak/icons':
         specifier: workspace:^
         version: link:../../icons
-      '@fabric-kit/primitives':
+      '@ajrak/primitives':
         specifier: workspace:^
         version: link:../../primitives
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:^
         version: link:../../theme
     devDependencies:
@@ -892,22 +892,22 @@ importers:
 
   packages/kits/global-search:
     dependencies:
-      '@fabric-kit/components':
+      '@ajrak/components':
         specifier: workspace:^
         version: link:../../components
-      '@fabric-kit/datagrid':
+      '@ajrak/datagrid':
         specifier: workspace:^
         version: link:../../advanced-components/datagrid
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:^
         version: link:../../design-tokens
-      '@fabric-kit/icons':
+      '@ajrak/icons':
         specifier: workspace:^
         version: link:../../icons
-      '@fabric-kit/primitives':
+      '@ajrak/primitives':
         specifier: workspace:^
         version: link:../../primitives
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:^
         version: link:../../theme
     devDependencies:
@@ -941,19 +941,19 @@ importers:
 
   packages/kits/layout:
     dependencies:
-      '@fabric-kit/components':
+      '@ajrak/components':
         specifier: workspace:^
         version: link:../../components
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:^
         version: link:../../design-tokens
-      '@fabric-kit/icons':
+      '@ajrak/icons':
         specifier: workspace:^
         version: link:../../icons
-      '@fabric-kit/primitives':
+      '@ajrak/primitives':
         specifier: workspace:^
         version: link:../../primitives
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:^
         version: link:../../theme
     devDependencies:
@@ -984,19 +984,19 @@ importers:
 
   packages/kits/versioning:
     dependencies:
-      '@fabric-kit/components':
+      '@ajrak/components':
         specifier: workspace:^
         version: link:../../components
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:^
         version: link:../../design-tokens
-      '@fabric-kit/icons':
+      '@ajrak/icons':
         specifier: workspace:^
         version: link:../../icons
-      '@fabric-kit/primitives':
+      '@ajrak/primitives':
         specifier: workspace:^
         version: link:../../primitives
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:^
         version: link:../../theme
     devDependencies:
@@ -1030,31 +1030,31 @@ importers:
 
   packages/patterns:
     dependencies:
-      '@fabric-kit/components':
+      '@ajrak/components':
         specifier: workspace:^
         version: link:../components
-      '@fabric-kit/datagrid':
+      '@ajrak/datagrid':
         specifier: workspace:^
         version: link:../advanced-components/datagrid
-      '@fabric-kit/date-picker':
+      '@ajrak/date-picker':
         specifier: workspace:^
         version: link:../advanced-components/date-picker
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:^
         version: link:../design-tokens
-      '@fabric-kit/forms':
+      '@ajrak/forms':
         specifier: workspace:^
         version: link:../forms
-      '@fabric-kit/icons':
+      '@ajrak/icons':
         specifier: workspace:^
         version: link:../icons
-      '@fabric-kit/layout':
+      '@ajrak/layout':
         specifier: workspace:^
         version: link:../kits/layout
-      '@fabric-kit/primitives':
+      '@ajrak/primitives':
         specifier: workspace:^
         version: link:../primitives
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:^
         version: link:../theme
     devDependencies:
@@ -1064,7 +1064,7 @@ importers:
       '@emotion/styled':
         specifier: ^11.0.0
         version: 11.14.1(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1))(@types/react@18.3.31)(react@18.3.1)
-      '@fabric-kit/charts':
+      '@ajrak/charts':
         specifier: workspace:^
         version: link:../advanced-components/charts
       '@mui/material':
@@ -1100,10 +1100,10 @@ importers:
 
   packages/primitives:
     dependencies:
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:^
         version: link:../design-tokens
-      '@fabric-kit/theme':
+      '@ajrak/theme':
         specifier: workspace:^
         version: link:../theme
     devDependencies:
@@ -1134,7 +1134,7 @@ importers:
 
   packages/theme:
     dependencies:
-      '@fabric-kit/design-tokens':
+      '@ajrak/design-tokens':
         specifier: workspace:^
         version: link:../design-tokens
     devDependencies:

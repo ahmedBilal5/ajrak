@@ -4,16 +4,16 @@ description: A rail of draggable nodes to add to a canvas.
 nav: Kits/Canvas Builder/Node Palette/Overview
 ---
 
-import * as Stories from "../../../../../packages/kits/canvas-builder/docs/FabricCanvasNodePalette.stories";
+import * as Stories from "../../../../../packages/kits/canvas-builder/docs/AjrakCanvasNodePalette.stories";
 
-`FabricCanvasNodePalette` is a compact rail of draggable canvas nodes (icon above label). `FabricCanvasNodePalettePanel` places it in a floating surface pinned to the left of the canvas. People drag nodes from it onto a [canvas builder](?path=/docs/kits-canvas-builder-fabriccanvasbuilder-overview--docs).
+`AjrakCanvasNodePalette` is a compact rail of draggable canvas nodes (icon above label). `AjrakCanvasNodePalettePanel` places it in a floating surface pinned to the left of the canvas. People drag nodes from it onto a [canvas builder](?path=/docs/kits-canvas-builder-ajrakcanvasbuilder-overview--docs).
 
 <Example of={Stories.Flat} />
 
 ## Anatomy
 
-- **Panel** (`FabricCanvasNodePalettePanel`) – a floating surface: background, shadow, left pin, vertical centering, max-height.
-- **Palette** (`FabricCanvasNodePalette`) – the list itself, usable inside any container.
+- **Panel** (`AjrakCanvasNodePalettePanel`) – a floating surface: background, shadow, left pin, vertical centering, max-height.
+- **Palette** (`AjrakCanvasNodePalette`) – the list itself, usable inside any container.
 - **Node item** – icon over label. Draggable in `edit` mode, selectable with click, Enter, or Space.
 - **Group item** – same look plus a chevron. Opens a drilled-down list of its child nodes.
 - **Back header** – shown inside a group; returns to the main list.
@@ -39,7 +39,7 @@ const nodes: CanvasNodePaletteItem<MyDropItem>[] = [
   },
 ];
 
-<FabricCanvasNodePalettePanel mode={mode} nodes={nodes} />
+<AjrakCanvasNodePalettePanel mode={mode} nodes={nodes} />
 ```
 
 ## Groups
@@ -81,6 +81,6 @@ A disabled item stays visible, dimmed, and can't be dragged. In `view` mode noth
 
 ## API
 
-MUI has no node palette. It's built from Fabric primitives and MUI `Box`, with react-dnd for dragging. `FabricCanvasNodePalettePanel` takes the palette's props.
+MUI has no node palette. It's built from Ajrak primitives and MUI `Box`, with react-dnd for dragging. `AjrakCanvasNodePalettePanel` takes the palette's props.
 
-<PropsTable of="FabricCanvasNodePalettePanel" />
+<PropsTable of="AjrakCanvasNodePalettePanel" />

@@ -2,8 +2,8 @@
  * Colors for the sample brands in the Storybook toolbar, in plain values so both
  * the preview (MUI themes, see themes.ts) and the manager (Storybook's own UI,
  * see sb-themes.ts) can read them. The manager bundle can't import workspace
- * packages, so Fabric's own (Ocean) values are copied from `@fabric-kit/design-tokens`.
- * Clay is the warm look Fabric's default theme had before 0.7; Slate was the default in 0.8.
+ * packages, so Ajrak's own (Ocean) values are copied from `@ajrak/design-tokens`.
+ * Clay is the warm look Ajrak's default theme had before 0.7; Slate was the default in 0.8.
  *
  * Each brand sets its neutrals too (backgrounds, text, dividers), not only its
  * accent, so a brand changes the whole look, as it would in a real app.
@@ -38,8 +38,8 @@ export interface BrandPalette {
 }
 
 export const BRAND_PALETTES = {
-  fabric: {
-    title: "Fabric (ocean)",
+  ajrak: {
+    title: "Ajrak (ocean)",
     light: {
       primary: "#1D5FBF",
       primaryContrast: "#FFFFFF",
@@ -182,7 +182,7 @@ export const BRAND_PALETTES = {
 
 export type BrandName = keyof typeof BRAND_PALETTES;
 
-export const DEFAULT_BRAND: BrandName = "fabric";
+export const DEFAULT_BRAND: BrandName = "ajrak";
 
 export function isBrand(value: unknown): value is BrandName {
   return typeof value === "string" && value in BRAND_PALETTES;
@@ -191,7 +191,7 @@ export function isBrand(value: unknown): value is BrandName {
 /**
  * The MUI palette for one brand and mode: accents plus the neutrals around them.
  * Plain values, so the example admin app can build the same brands with its own
- * `createFabricTheme`.
+ * `createAjrakTheme`.
  */
 export function schemePalette(c: BrandScheme, mode: "light" | "dark") {
   return {
@@ -200,8 +200,8 @@ export function schemePalette(c: BrandScheme, mode: "light" | "dark") {
     text: { primary: c.text, secondary: c.textSecondary, disabled: c.textDisabled },
     background: { default: c.bg, paper: c.paper },
     divider: c.divider,
-    // Dark mode tints hover and selection with the primary color (createFabricTheme does
-    // that); light mode uses the brand's own neutral, as Fabric does.
+    // Dark mode tints hover and selection with the primary color (createAjrakTheme does
+    // that); light mode uses the brand's own neutral, as Ajrak does.
     action: {
       disabledBackground: c.subtle,
       ...(mode === "light" && { hover: c.subtle, selected: c.subtle }),

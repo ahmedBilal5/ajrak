@@ -1,4 +1,4 @@
-import { spacing } from "@fabric-kit/design-tokens";
+import { spacing } from "@ajrak/design-tokens";
 import type { Breakpoint, ResponsiveValue, Space } from "./types";
 
 /** Resolve a token-scale gap key to a px string for sx. */

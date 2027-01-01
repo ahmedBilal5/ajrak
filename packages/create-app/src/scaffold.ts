@@ -16,7 +16,7 @@ import {
 import { join, relative } from "node:path";
 
 /** The template's own package name, replaced with the user's everywhere it appears. */
-export const TEMPLATE_NAME = "fabric-app-template";
+export const TEMPLATE_NAME = "ajrak-app-template";
 
 /** Never copied: install and build output from developing the template in the monorepo. */
 const SKIP = new Set(["node_modules", "dist", ".turbo", ".vite"]);
@@ -96,7 +96,7 @@ export interface ScaffoldOptions {
   targetDir: string;
   /** The app's package name. */
   name: string;
-  /** Published versions of the `@fabric-kit/*` packages. */
+  /** Published versions of the `@ajrak/*` packages. */
   versions: Record<string, string>;
 }
 

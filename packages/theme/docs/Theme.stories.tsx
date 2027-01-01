@@ -14,9 +14,9 @@ import {
   status,
   surface,
   text as textTokens,
-} from "@fabric-kit/design-tokens";
+} from "@ajrak/design-tokens";
 import type React from "react";
-import { FabricDesignSystemProvider, FabricThemeModeSwitcher, useThemeMode } from "../src";
+import { AjrakDesignSystemProvider, AjrakThemeModeSwitcher, useThemeMode } from "../src";
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */
@@ -179,7 +179,7 @@ const Header = () => {
           maxWidth: 640,
         }}
       >
-        <InlineCode>@fabric-kit/theme</InlineCode> is Fabric's MUI theme. It maps design tokens to MUI's palette, typography, spacing, elevation, and
+        <InlineCode>@ajrak/theme</InlineCode> is Ajrak's MUI theme. It maps design tokens to MUI's palette, typography, spacing, elevation, and
         transition systems — with built-in light/dark mode via CSS variables.
       </p>
       <div
@@ -227,18 +227,18 @@ const Header = () => {
 const GettingStarted = () => (
   <>
     <H2>Getting Started</H2>
-    <H3>With FabricDesignSystemProvider (recommended)</H3>
+    <H3>With AjrakDesignSystemProvider (recommended)</H3>
     <Desc>
       Wrap your app root once. The provider injects the MUI theme, applies CssBaseline, persists the
       user's mode choice to localStorage, and watches for OS-level preference changes.
     </Desc>
-    <Code>{`import { FabricDesignSystemProvider } from '@fabric-kit/theme';
+    <Code>{`import { AjrakDesignSystemProvider } from '@ajrak/theme';
 
 function App() {
   return (
-    <FabricDesignSystemProvider defaultMode="light">
+    <AjrakDesignSystemProvider defaultMode="light">
       <YourApp />
-    </FabricDesignSystemProvider>
+    </AjrakDesignSystemProvider>
   );
 }`}</Code>
 
@@ -247,7 +247,7 @@ function App() {
       If you only need the theme object (e.g. in tests or utilities that don't need mode
       persistence), use ThemeProvider with the exported theme.
     </Desc>
-    <Code>{`import { theme } from '@fabric-kit/theme';
+    <Code>{`import { theme } from '@ajrak/theme';
 import { CssBaseline, ThemeProvider } from '@mui/material';
 
 <ThemeProvider theme={theme}>
@@ -266,7 +266,7 @@ const ModeDemo = () => {
   const p = useP();
   return (
     <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
-      <FabricThemeModeSwitcher />
+      <AjrakThemeModeSwitcher />
       <div style={{ fontSize: 13, color: p.text.secondary }}>
         mode: <strong style={{ color: p.text.primary }}>{mode}</strong>
         {" · "}resolved: <strong style={{ color: p.text.primary }}>{resolvedMode}</strong>
@@ -341,23 +341,23 @@ const DarkModeSection = () => {
         ))}
       </div>
 
-      <H3>FabricThemeModeSwitcher</H3>
+      <H3>AjrakThemeModeSwitcher</H3>
       <Desc>
         Drop-in button that cycles <strong>light → dark → system</strong>. Place it anywhere inside
-        a FabricDesignSystemProvider.
+        a AjrakDesignSystemProvider.
       </Desc>
       <Card label="Live demo (self-contained provider)">
-        <FabricDesignSystemProvider defaultMode="light">
+        <AjrakDesignSystemProvider defaultMode="light">
           <ModeDemo />
-        </FabricDesignSystemProvider>
+        </AjrakDesignSystemProvider>
       </Card>
 
       <H3>useThemeMode hook</H3>
       <Desc>
         Access the current mode and setter programmatically. Must be called inside a
-        FabricDesignSystemProvider.
+        AjrakDesignSystemProvider.
       </Desc>
-      <Code>{`import { useThemeMode } from '@fabric-kit/theme';
+      <Code>{`import { useThemeMode } from '@ajrak/theme';
 
 const { mode, setMode, resolvedMode } = useThemeMode();
 // mode:         'light' | 'dark' | 'system'
@@ -367,7 +367,7 @@ const { mode, setMode, resolvedMode } = useThemeMode();
       <H3>Persistence</H3>
       <Desc>
         The selected mode is stored in <InlineCode>localStorage</InlineCode> under the key{" "}
-        <InlineCode>fabric-theme-mode</InlineCode>. On mount, the provider reads this value.
+        <InlineCode>ajrak-theme-mode</InlineCode>. On mount, the provider reads this value.
         If no stored preference exists, <InlineCode>defaultMode</InlineCode> is used. When mode is{" "}
         <InlineCode>"system"</InlineCode>, the provider listens to{" "}
         <InlineCode>prefers-color-scheme</InlineCode> media query changes in real time.
@@ -890,7 +890,7 @@ const ShapeSection = () => {
       <Desc>
         The theme's base <InlineCode>shape.borderRadius</InlineCode> is{" "}
         <InlineCode>{radii.md}px</InlineCode>. Components use <InlineCode>radius</InlineCode> from{" "}
-        <InlineCode>@fabric-kit/theme</InlineCode>, multiples of the base, so changing it changes
+        <InlineCode>@ajrak/theme</InlineCode>, multiples of the base, so changing it changes
         every corner. Buttons use <InlineCode>radius.full</InlineCode> for pill shapes. The scale at
         the default base:
       </Desc>
@@ -1102,12 +1102,12 @@ const apiExports = [
     "Raw options object passed to createTheme — extend for custom overrides",
   ],
   [
-    "FabricDesignSystemProvider",
+    "AjrakDesignSystemProvider",
     "Component",
     "Full provider: ThemeProvider + CssBaseline + mode persistence + OS detection",
   ],
   ["useThemeMode", "Hook", "Access { mode, setMode, resolvedMode } from the design system context"],
-  ["FabricThemeModeSwitcher", "Component", "Icon button cycling light → dark → system"],
+  ["AjrakThemeModeSwitcher", "Component", "Icon button cycling light → dark → system"],
 ];
 
 const ApiSection = () => {
@@ -1116,7 +1116,7 @@ const ApiSection = () => {
     <>
       <H2>API Reference</H2>
       <Desc>
-        Everything exported from <InlineCode>@fabric-kit/theme</InlineCode>:
+        Everything exported from <InlineCode>@ajrak/theme</InlineCode>:
       </Desc>
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
         <thead>

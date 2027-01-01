@@ -1,4 +1,4 @@
-# @fabric-kit/versioning
+# @ajrak/versioning
 
 ## 0.9.0
 

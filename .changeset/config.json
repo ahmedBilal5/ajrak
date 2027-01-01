@@ -4,24 +4,24 @@
   "commit": false,
   "fixed": [
     [
-      "@fabric-kit/canvas-builder",
-      "@fabric-kit/charts",
-      "@fabric-kit/chatbot",
-      "@fabric-kit/components",
-      "@fabric-kit/create-app",
-      "@fabric-kit/datagrid",
-      "@fabric-kit/date-picker",
-      "@fabric-kit/design-tokens",
-      "@fabric-kit/forms",
-      "@fabric-kit/global-search",
-      "@fabric-kit/hooks",
-      "@fabric-kit/icons",
-      "@fabric-kit/layout",
-      "@fabric-kit/patterns",
-      "@fabric-kit/primitives",
-      "@fabric-kit/theme",
-      "@fabric-kit/tree-view",
-      "@fabric-kit/versioning"
+      "@ajrak/canvas-builder",
+      "@ajrak/charts",
+      "@ajrak/chatbot",
+      "@ajrak/components",
+      "@ajrak/create-app",
+      "@ajrak/datagrid",
+      "@ajrak/date-picker",
+      "@ajrak/design-tokens",
+      "@ajrak/forms",
+      "@ajrak/global-search",
+      "@ajrak/hooks",
+      "@ajrak/icons",
+      "@ajrak/layout",
+      "@ajrak/patterns",
+      "@ajrak/primitives",
+      "@ajrak/theme",
+      "@ajrak/tree-view",
+      "@ajrak/versioning"
     ]
   ],
   "linked": [],
@@ -29,8 +29,8 @@
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": [
-    "@fabric-kit/site",
-    "@fabric-kit/admin-example",
-    "fabric-app-template"
+    "@ajrak/site",
+    "@ajrak/admin-example",
+    "ajrak-app-template"
   ]
 }

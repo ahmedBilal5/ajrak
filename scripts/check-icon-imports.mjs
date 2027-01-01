@@ -1,4 +1,4 @@
-// Fails when code imports an icon that @fabric-kit/icons doesn't generate.
+// Fails when code imports an icon that @ajrak/icons doesn't generate.
 // The icon types use a wildcard module, so TypeScript can't catch a wrong name;
 // without this check it only fails at bundle time.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -7,7 +7,7 @@ import { join } from "node:path";
 const roots = ["packages", "apps", "docs"];
 const skip = new Set(["node_modules", "dist", "storybook-static", ".turbo"]);
 const iconDist = "packages/icons/dist";
-const pattern = /@fabric-kit\/icons\/([A-Za-z0-9-]+)/g;
+const pattern = /@ajrak\/icons\/([A-Za-z0-9-]+)/g;
 // The package's own subpaths (gallery data), which aren't icons.
 const subpaths = new Set(
   Object.keys(JSON.parse(readFileSync("packages/icons/package.json", "utf8")).exports)

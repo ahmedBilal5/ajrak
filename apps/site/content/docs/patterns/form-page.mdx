@@ -4,16 +4,16 @@ description: A whole page for creating or editing a record, with view and edit m
 nav: Patterns/Form page
 ---
 
-import * as Stories from "../../../../../packages/patterns/docs/FabricFormPage.stories";
+import * as Stories from "../../../../../packages/patterns/docs/AjrakFormPage.stories";
 
-`FabricFormPage` is a whole page for creating or editing one record: the page header, the form in sections, a sticky Save bar, an error summary, and a warning before unsaved changes are lost.
+`AjrakFormPage` is a whole page for creating or editing one record: the page header, the form in sections, a sticky Save bar, an error summary, and a warning before unsaved changes are lost.
 
 <Example of={Stories.ViewAndEdit} />
 
 ```tsx snippet
 const form = useForm<CustomerInput, unknown, Customer>({ resolver: zodResolver(schema), defaultValues: customer });
 
-<FabricFormPage
+<AjrakFormPage
   title={customer.company.name}
   breadcrumbs={[{ label: "Customers", href: "/customers" }, { label: customer.company.name }]}
   form={form}
@@ -21,9 +21,9 @@ const form = useForm<CustomerInput, unknown, Customer>({ resolver: zodResolver(s
   onSubmit={(values) => api.updateCustomer(id, values)}
   onSaved={() => toast({ title: "Customer saved" })}
 >
-  <FabricFormSection title="Company">…</FabricFormSection>
-  <FabricFormSection title="Billing">…</FabricFormSection>
-</FabricFormPage>
+  <AjrakFormSection title="Company">…</AjrakFormSection>
+  <AjrakFormSection title="Billing">…</AjrakFormSection>
+</AjrakFormPage>
 ```
 
 ## View and edit modes
@@ -38,11 +38,11 @@ With `view`, the page opens read-only with an **Edit** button. Save (once it suc
 
 ## Unsaved changes
 
-While there are unsaved edits, the Save bar says so, closing or reloading the tab shows the browser's warning, and Cancel asks before discarding. The question uses `FabricConfirmProvider` when there's one above the page, or the browser's own dialog otherwise.
+While there are unsaved edits, the Save bar says so, closing or reloading the tab shows the browser's warning, and Cancel asks before discarding. The question uses `AjrakConfirmProvider` when there's one above the page, or the browser's own dialog otherwise.
 
 <Example of={Stories.DiscardChanges} />
 
-In-app links are your router's: call `useUnsavedChanges(form.formState.isDirty).confirmLeave()` from `@fabric-kit/forms` in your router's navigation blocker, such as React Router's `useBlocker`.
+In-app links are your router's: call `useUnsavedChanges(form.formState.isDirty).confirmLeave()` from `@ajrak/forms` in your router's navigation blocker, such as React Router's `useBlocker`.
 
 ## Create pages and side panels
 
@@ -64,8 +64,8 @@ In-app links are your router's: call `useUnsavedChanges(form.formState.isDirty).
 
 ## Building your own
 
-The page is [FabricPageHeader](?path=/docs/kits-layout-fabricpageheader--docs) with `FabricForm`, `FabricFormActions` and `useUnsavedChanges` from [`@fabric-kit/forms`](?path=/docs/forms-introduction--overview). Use them directly when the page needs a different layout.
+The page is [AjrakPageHeader](?path=/docs/kits-layout-ajrakpageheader--docs) with `AjrakForm`, `AjrakFormActions` and `useUnsavedChanges` from [`@ajrak/forms`](?path=/docs/forms-introduction--overview). Use them directly when the page needs a different layout.
 
 ## API
 
-<PropsTable of="FabricFormPage" />
+<PropsTable of="AjrakFormPage" />

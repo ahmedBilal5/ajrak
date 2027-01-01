@@ -38,12 +38,12 @@
           "level": "error",
           "options": {
             "paths": {
-              "@fabric-kit/icons": "Import each icon from '@fabric-kit/icons/<Name>'."
+              "@ajrak/icons": "Import each icon from '@ajrak/icons/<Name>'."
             },
             "patterns": [
               {
-                "group": ["@mui/icons-material", "@fabric-kit/icons", "@mui/icons-material/*"],
-                "message": "Import icons from '@fabric-kit/icons/<Name>' instead."
+                "group": ["@mui/icons-material", "@ajrak/icons", "@mui/icons-material/*"],
+                "message": "Import icons from '@ajrak/icons/<Name>' instead."
               },
               {
                 "group": [
@@ -54,7 +54,7 @@
                   "@mui/x-license",
                   "@mui/x-license/*"
                 ],
-                "message": "Fabric only uses the free MIT-licensed MUI X packages."
+                "message": "Ajrak only uses the free MIT-licensed MUI X packages."
               }
             ]
           }

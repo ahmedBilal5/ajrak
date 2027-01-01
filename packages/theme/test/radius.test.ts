@@ -1,6 +1,6 @@
-import { radii } from "@fabric-kit/design-tokens";
+import { radii } from "@ajrak/design-tokens";
 import { describe, expect, test } from "vitest";
-import { createFabricTheme } from "../src";
+import { createAjrakTheme } from "../src";
 import { radius, radiusTimes } from "../src/radius";
 
 /** Resolves a `radius` value to pixels for a given base, as the browser would. */
@@ -14,7 +14,7 @@ function resolve(value: string, base: number): number {
 }
 
 describe("radius", () => {
-  test("matches the radii tokens at Fabric's default base", () => {
+  test("matches the radii tokens at Ajrak's default base", () => {
     for (const [key, value] of Object.entries(radius)) {
       expect(resolve(value, radii.md), key).toBe(radii[key as keyof typeof radii]);
     }
@@ -32,10 +32,10 @@ describe("radius", () => {
 
   test("the theme emits the base as the variable the scale reads", () => {
     const css = JSON.stringify(
-      createFabricTheme({ shape: { borderRadius: 10 } }).generateStyleSheets(),
+      createAjrakTheme({ shape: { borderRadius: 10 } }).generateStyleSheets(),
     );
     expect(css).toContain('"--mui-shape-borderRadius":"10px"');
-    expect(JSON.stringify(createFabricTheme().generateStyleSheets())).toContain(
+    expect(JSON.stringify(createAjrakTheme().generateStyleSheets())).toContain(
       `"--mui-shape-borderRadius":"${radii.md}px"`,
     );
   });

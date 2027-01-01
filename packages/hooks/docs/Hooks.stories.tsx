@@ -1,10 +1,10 @@
 import {
-  FabricButton,
-  FabricChip,
-  FabricDialog,
-  FabricSwitch,
-  FabricTextField,
-} from "@fabric-kit/components";
+  AjrakButton,
+  AjrakChip,
+  AjrakDialog,
+  AjrakSwitch,
+  AjrakTextField,
+} from "@ajrak/components";
 import {
   formatCurrency,
   formatDate,
@@ -19,8 +19,8 @@ import {
   useHotkeys,
   useLocalStorage,
   useRelativeTime,
-} from "@fabric-kit/hooks";
-import { FabricInline, FabricStack, FabricText } from "@fabric-kit/primitives";
+} from "@ajrak/hooks";
+import { AjrakInline, AjrakStack, AjrakText } from "@ajrak/primitives";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useMemo, useState } from "react";
 import { expect, screen, userEvent, waitFor, within } from "storybook/test";
@@ -40,10 +40,10 @@ export const Disclosure: Story = {
     const dialog = useDisclosure();
     return (
       <>
-        <FabricButton variant="outlined" onClick={dialog.onOpen}>
+        <AjrakButton variant="outlined" onClick={dialog.onOpen}>
           Open details
-        </FabricButton>
-        <FabricDialog
+        </AjrakButton>
+        <AjrakDialog
           open={dialog.open}
           onClose={dialog.onClose}
           title="Invoice INV-1042"
@@ -70,21 +70,21 @@ export const Debounce: Story = {
       [debounced],
     );
     return (
-      <FabricStack gap="md" sx={{ maxWidth: 360 }}>
-        <FabricTextField
+      <AjrakStack gap="md" sx={{ maxWidth: 360 }}>
+        <AjrakTextField
           label="Search customers"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <FabricText variant="body2" color="text.secondary">
+        <AjrakText variant="body2" color="text.secondary">
           Filtering for “{debounced}” · {results.length} found
-        </FabricText>
-        <FabricInline gap="xs">
+        </AjrakText>
+        <AjrakInline gap="xs">
           {results.map((c) => (
-            <FabricChip key={c} label={c} />
+            <AjrakChip key={c} label={c} />
           ))}
-        </FabricInline>
-      </FabricStack>
+        </AjrakInline>
+      </AjrakStack>
     );
   },
   play: async ({ canvasElement }) => {
@@ -100,14 +100,14 @@ export const Hotkeys: Story = {
     const [count, setCount] = useState(0);
     useHotkeys("mod+k", () => setCount((c) => c + 1));
     return (
-      <FabricStack gap="sm">
-        <FabricText variant="body2">
+      <AjrakStack gap="sm">
+        <AjrakText variant="body2">
           Press <kbd>{formatHotkey("mod+k")}</kbd> anywhere in this story.
-        </FabricText>
-        <FabricText variant="body2" color="text.secondary">
+        </AjrakText>
+        <AjrakText variant="body2" color="text.secondary">
           Pressed {count} times
-        </FabricText>
-      </FabricStack>
+        </AjrakText>
+      </AjrakStack>
     );
   },
   play: async ({ canvasElement }) => {
@@ -123,40 +123,40 @@ export const Clipboard: Story = {
     const { copy, copied, error } = useClipboard();
     const key = "example-key-0000…3333";
     return (
-      <FabricInline gap="sm">
-        <FabricText variant="body2" sx={{ fontFamily: "monospace" }}>
+      <AjrakInline gap="sm">
+        <AjrakText variant="body2" sx={{ fontFamily: "monospace" }}>
           {key}
-        </FabricText>
-        <FabricButton size="small" variant="outlined" onClick={() => copy(key)}>
+        </AjrakText>
+        <AjrakButton size="small" variant="outlined" onClick={() => copy(key)}>
           {copied ? "Copied" : "Copy"}
-        </FabricButton>
+        </AjrakButton>
         {error && (
-          <FabricText variant="body2" color="error.main">
+          <AjrakText variant="body2" color="error.main">
             {error.message}
-          </FabricText>
+          </AjrakText>
         )}
-      </FabricInline>
+      </AjrakInline>
     );
   },
 };
 
 export const LocalStorage: Story = {
   render: function Render() {
-    const [compact, setCompact, reset] = useLocalStorage("fabric-docs-compact", false);
+    const [compact, setCompact, reset] = useLocalStorage("ajrak-docs-compact", false);
     return (
-      <FabricInline gap="md">
-        <FabricSwitch
+      <AjrakInline gap="md">
+        <AjrakSwitch
           label="Compact rows"
           checked={compact}
           onChange={(_e, checked) => setCompact(checked)}
         />
-        <FabricButton size="small" variant="text" onClick={reset}>
+        <AjrakButton size="small" variant="text" onClick={reset}>
           Reset
-        </FabricButton>
-        <FabricText variant="body2" color="text.secondary">
+        </AjrakButton>
+        <AjrakText variant="body2" color="text.secondary">
           Reload the page: the choice stays.
-        </FabricText>
-      </FabricInline>
+        </AjrakText>
+      </AjrakInline>
     );
   },
 };
@@ -168,17 +168,17 @@ function Ago({ minutes }: { minutes: number }) {
 
 export const RelativeTime: Story = {
   render: () => (
-    <FabricStack gap="xs">
-      <FabricText variant="body2">
+    <AjrakStack gap="xs">
+      <AjrakText variant="body2">
         Comment posted <Ago minutes={0} />
-      </FabricText>
-      <FabricText variant="body2">
+      </AjrakText>
+      <AjrakText variant="body2">
         Invoice sent <Ago minutes={42} />
-      </FabricText>
-      <FabricText variant="body2">
+      </AjrakText>
+      <AjrakText variant="body2">
         Account created <Ago minutes={60 * 24 * 3} />
-      </FabricText>
-    </FabricStack>
+      </AjrakText>
+    </AjrakStack>
   ),
 };
 
@@ -198,35 +198,35 @@ export const Formatting: Story = {
       ["formatFileSize(1536000)", formatFileSize(1_536_000, { locale })],
     ];
     return (
-      <FabricStack gap="md">
-        <FabricInline gap="xs">
+      <AjrakStack gap="md">
+        <AjrakInline gap="xs">
           {["en-US", "en-GB", "de-DE", "fr-FR", "ja-JP", "ar-EG"].map((l) => (
-            <FabricChip
+            <AjrakChip
               key={l}
               label={l}
               variant={l === locale ? "filled" : "outlined"}
               onClick={() => setLocale(l)}
             />
           ))}
-        </FabricInline>
-        <FabricStack gap="xs" component="dl" sx={{ m: 0 }}>
+        </AjrakInline>
+        <AjrakStack gap="xs" component="dl" sx={{ m: 0 }}>
           {rows.map(([call, out]) => (
-            <FabricInline key={call} gap="md">
-              <FabricText
+            <AjrakInline key={call} gap="md">
+              <AjrakText
                 component="dt"
                 variant="body2"
                 color="text.secondary"
                 sx={{ fontFamily: "monospace", minWidth: 280 }}
               >
                 {call}
-              </FabricText>
-              <FabricText component="dd" variant="body2" sx={{ m: 0 }}>
+              </AjrakText>
+              <AjrakText component="dd" variant="body2" sx={{ m: 0 }}>
                 {out}
-              </FabricText>
-            </FabricInline>
+              </AjrakText>
+            </AjrakInline>
           ))}
-        </FabricStack>
-      </FabricStack>
+        </AjrakStack>
+      </AjrakStack>
     );
   },
   play: async ({ canvasElement }) => {

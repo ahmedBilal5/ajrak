@@ -74,7 +74,7 @@ const NOT_COMPONENTS = new Set(["OverridableComponent"]);
 
 const kebab = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 
-/** Where a prop is declared: Fabric's own code, an MUI component, or something else. */
+/** Where a prop is declared: Ajrak's own code, an MUI component, or something else. */
 export function propOrigin(
   prop: DocgenProp,
 ): { kind: "own" } | { kind: "mui"; from: string; href: string } | { kind: "other" } {
@@ -156,8 +156,8 @@ function packageFiles(repoRoot: string): string[] {
 
 /**
  * Splits a props-table name into its package folder and component. Two packages can
- * export the same name (`FabricGrid` is in components and primitives), so a page can
- * say which one it means: `primitives/FabricGrid`.
+ * export the same name (`AjrakGrid` is in components and primitives), so a page can
+ * say which one it means: `primitives/AjrakGrid`.
  */
 export function splitComponentName(qualified: string): { pkg?: string; name: string } {
   const at = qualified.lastIndexOf("/");
@@ -166,7 +166,7 @@ export function splitComponentName(qualified: string): { pkg?: string; name: str
     : { pkg: qualified.slice(0, at), name: qualified.slice(at + 1) };
 }
 
-/** The file that declares an exported component, e.g. `FabricButton` or `primitives/FabricGrid`. */
+/** The file that declares an exported component, e.g. `AjrakButton` or `primitives/AjrakGrid`. */
 export function findComponent(repoRoot: string, qualified: string): string {
   const { pkg, name } = splitComponentName(qualified);
   const declares = new RegExp(`export\\s+(?:const|function)\\s+${name}\\b`);
@@ -216,10 +216,10 @@ const COMPILER_OPTIONS: ts.CompilerOptions = {
 
 /**
  * Reads the props of several components in one TypeScript program (building one is
- * most of the cost). Results are cached in `node_modules/.cache/fabric-props`.
+ * most of the cost). Results are cached in `node_modules/.cache/ajrak-props`.
  */
 export function readComponentDocs(repoRoot: string, names: string[]): Map<string, ComponentDoc> {
-  const cacheDir = join(repoRoot, "apps/site/node_modules/.cache/fabric-props");
+  const cacheDir = join(repoRoot, "apps/site/node_modules/.cache/ajrak-props");
   const out = new Map<string, ComponentDoc>();
   const todo: { name: string; file: string; key: string }[] = [];
   for (const name of new Set(names)) {

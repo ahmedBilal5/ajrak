@@ -4,9 +4,9 @@ description: A whole list page: header, filter bar, data grid, bulk actions and 
 nav: Patterns/List page
 ---
 
-import * as ListStories from "../../../../../packages/patterns/docs/FabricListPage.stories";
+import * as ListStories from "../../../../../packages/patterns/docs/AjrakListPage.stories";
 
-`FabricListPage` is a whole list page: a page header, a filter bar, a data grid, a bulk action bar, and the empty, no-results, loading and error states in between. It wires them together the way most admin lists need:
+`AjrakListPage` is a whole list page: a page header, a filter bar, a data grid, a bulk action bar, and the empty, no-results, loading and error states in between. It wires them together the way most admin lists need:
 
 - The filter bar shows the result count.
 - Selecting rows swaps the filter bar for the bulk action bar. Changing the filters clears the selection, so actions never apply to rows the user can't see.
@@ -21,15 +21,15 @@ import * as ListStories from "../../../../../packages/patterns/docs/FabricListPa
 The page doesn't fetch or filter. Pass the rows to show and handle the callbacks, so it works with client-side filtering and with server-side search and paging alike.
 
 ```tsx
-import { FabricButton } from '@fabric-kit/components';
-import { FabricListPage, useFilterParams } from '@fabric-kit/patterns';
+import { AjrakButton } from '@ajrak/components';
+import { AjrakListPage, useFilterParams } from '@ajrak/patterns';
 
 const filters = useFilterParams(FILTERS); // search and filters live in the URL
 const rows = useInvoices(filters.values, filters.search); // your data hook
 
-<FabricListPage
+<AjrakListPage
   title="Invoices"
-  primaryAction={<FabricButton variant="contained" startIcon={<Add />}>New invoice</FabricButton>}
+  primaryAction={<AjrakButton variant="contained" startIcon={<Add />}>New invoice</AjrakButton>}
   filterBar={{
     filters: FILTERS,
     values: filters.values,
@@ -46,18 +46,18 @@ const rows = useInvoices(filters.values, filters.search); // your data hook
   noun={['invoice', 'invoices']}
   exportable
   bulkActions={(ids, clear) => (
-    <FabricButton onClick={() => archive(ids).then(clear)}>Archive</FabricButton>
+    <AjrakButton onClick={() => archive(ids).then(clear)}>Archive</AjrakButton>
   )}
 />
 ```
 
 ## Header and filters
 
-`title`, `description` and `primaryAction` fill the page header; `headerProps` takes any other [FabricPageHeader](?path=/docs/kits-layout-fabricpageheader--docs) prop. `filterBar` takes [FabricFilterBar](?path=/docs/patterns-filter-bar--docs) props except the count, which the page adds.
+`title`, `description` and `primaryAction` fill the page header; `headerProps` takes any other [AjrakPageHeader](?path=/docs/kits-layout-ajrakpageheader--docs) prop. `filterBar` takes [AjrakFilterBar](?path=/docs/patterns-filter-bar--docs) props except the count, which the page adds.
 
 ## Grid
 
-`rows`, `columns` and `loading` fill the grid; `gridProps` takes any other [FabricDatagrid](?path=/docs/advanced-components-fabricdatagrid--overview) prop, such as paging, `onRowClick` or row height. `noun` gives the words for one row and several (`['invoice', 'invoices']`), used in counts and empty states.
+`rows`, `columns` and `loading` fill the grid; `gridProps` takes any other [AjrakDatagrid](?path=/docs/advanced-components-ajrakdatagrid--overview) prop, such as paging, `onRowClick` or row height. `noun` gives the words for one row and several (`['invoice', 'invoices']`), used in counts and empty states.
 
 ## Bulk actions
 
@@ -88,8 +88,8 @@ const rows = useInvoices(filters.values, filters.search); // your data hook
 
 ## Building your own
 
-Every piece is exported on its own: `FabricPageHeader` (`@fabric-kit/layout`), `FabricFilterBar` and `useFilterParams` (`@fabric-kit/patterns`), `FabricDatagrid`, `FabricBulkActionBar` and `FabricSavedViews` (`@fabric-kit/datagrid`), and `FabricEmptyState` (`@fabric-kit/components`). Compose them directly when the page needs a different layout.
+Every piece is exported on its own: `AjrakPageHeader` (`@ajrak/layout`), `AjrakFilterBar` and `useFilterParams` (`@ajrak/patterns`), `AjrakDatagrid`, `AjrakBulkActionBar` and `AjrakSavedViews` (`@ajrak/datagrid`), and `AjrakEmptyState` (`@ajrak/components`). Compose them directly when the page needs a different layout.
 
 ## API
 
-<PropsTable of="FabricListPage" />
+<PropsTable of="AjrakListPage" />

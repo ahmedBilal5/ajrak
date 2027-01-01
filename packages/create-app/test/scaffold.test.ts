@@ -16,7 +16,7 @@ import {
 const realTemplate = fileURLToPath(new URL("../template", import.meta.url));
 const temps: string[] = [];
 const temp = () => {
-  const dir = mkdtempSync(join(tmpdir(), "create-fabric-app-"));
+  const dir = mkdtempSync(join(tmpdir(), "create-ajrak-app-"));
   temps.push(dir);
   return dir;
 };
@@ -24,12 +24,12 @@ afterEach(() => {
   for (const dir of temps.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
-/** Every @fabric-kit package the real template uses, at a made-up version. */
+/** Every @ajrak package the real template uses, at a made-up version. */
 function versionsFor(templateDir: string) {
   const pkg = JSON.parse(readFileSync(join(templateDir, "package.json"), "utf8"));
   return Object.fromEntries(
     Object.keys({ ...pkg.dependencies, ...pkg.devDependencies })
-      .filter((d) => d.startsWith("@fabric-kit/"))
+      .filter((d) => d.startsWith("@ajrak/"))
       .map((d) => [d, "1.2.3"]),
   );
 }
@@ -52,7 +52,7 @@ describe("validateName", () => {
 
 describe("toPackageName", () => {
   it("makes a valid name from a folder name", () => {
-    expect(toPackageName("My Fabric App!")).toBe("my-fabric-app");
+    expect(toPackageName("My Ajrak App!")).toBe("my-ajrak-app");
     expect(toPackageName("  _Admin  ")).toBe("admin");
     expect(validateName(toPackageName("Über Tool (v2)"))).toBeNull();
   });
@@ -63,23 +63,23 @@ describe("rewriteManifest", () => {
     name: TEMPLATE_NAME,
     version: "0.0.0",
     private: true,
-    dependencies: { "@fabric-kit/theme": "workspace:^", react: "^18.3.1" },
+    dependencies: { "@ajrak/theme": "workspace:^", react: "^18.3.1" },
     devDependencies: { vite: "^7.0.0" },
   };
 
   it("renames the app and pins workspace packages to published versions", () => {
-    const out = rewriteManifest(manifest, "my-app", { "@fabric-kit/theme": "0.4.1" });
+    const out = rewriteManifest(manifest, "my-app", { "@ajrak/theme": "0.4.1" });
     expect(out).toMatchObject({
       name: "my-app",
       version: "0.1.0",
       private: true,
-      dependencies: { "@fabric-kit/theme": "^0.4.1", react: "^18.3.1" },
+      dependencies: { "@ajrak/theme": "^0.4.1", react: "^18.3.1" },
       devDependencies: { vite: "^7.0.0" },
     });
   });
 
   it("fails loudly when a version is missing, instead of writing a broken range", () => {
-    expect(() => rewriteManifest(manifest, "my-app", {})).toThrow("@fabric-kit/theme");
+    expect(() => rewriteManifest(manifest, "my-app", {})).toThrow("@ajrak/theme");
   });
 });
 
@@ -128,7 +128,7 @@ describe("scaffold", () => {
     const pkg = JSON.parse(readFileSync(join(target, "package.json"), "utf8"));
     expect(pkg.name).toBe("my-app");
     expect(JSON.stringify(pkg)).not.toContain("workspace:");
-    expect(pkg.dependencies["@fabric-kit/patterns"]).toBe("^1.2.3");
+    expect(pkg.dependencies["@ajrak/patterns"]).toBe("^1.2.3");
     expect(readFileSync(join(target, "README.md"), "utf8")).toMatch(/^# my-app/);
     expect(readFileSync(join(target, "index.html"), "utf8")).toContain("<title>my-app</title>");
   });

@@ -1,8 +1,8 @@
-import { spacing } from "@fabric-kit/design-tokens";
-import { radius } from "@fabric-kit/theme";
+import { spacing } from "@ajrak/design-tokens";
+import { radius } from "@ajrak/theme";
 import { canvasLabelText } from "./typography";
 
-// FABRIC_TOKEN_MISS: the design specifies 2px vertical chip padding; spacing tokens start at 4px.
+// AJRAK_TOKEN_MISS: the design specifies 2px vertical chip padding; spacing tokens start at 4px.
 const CHIP_VERTICAL_PADDING_PX = 2;
 
 /** Compact chip look shared by edge label pills and node badges. */

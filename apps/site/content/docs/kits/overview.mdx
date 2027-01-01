@@ -10,7 +10,7 @@ import chatbotShot from "../../media/kits/chatbot.jpg";
 import versioningShot from "../../media/kits/versioning.jpg";
 import canvasShot from "../../media/kits/canvas.jpg";
 
-Kits are whole features, built from Fabric components, that you drop into an app. Each is its own package, so you install only the ones you use. None of them calls an API: you pass async functions, so they work with REST, GraphQL or a local store.
+Kits are whole features, built from Ajrak components, that you drop into an app. Each is its own package, so you install only the ones you use. None of them calls an API: you pass async functions, so they work with REST, GraphQL or a local store.
 
 ## Layout
 
@@ -18,10 +18,10 @@ Kits are whole features, built from Fabric components, that you drop into an app
 
 The frame around every page: a collapsible sidebar, a top bar, banners, a footer and a notification drawer.
 
-- `FabricAppShell` wires them together and manages the sidebar.
+- `AjrakAppShell` wires them together and manages the sidebar.
 - Responsive: a rail on desktop, an overlay on mobile.
 
-Install `@fabric-kit/layout`. See the [Layout docs](?path=/docs/kits-layout-overview--docs).
+Install `@ajrak/layout`. See the [Layout docs](?path=/docs/kits-layout-overview--docs).
 
 ## Global search
 
@@ -32,7 +32,7 @@ A search box that groups results by type, plus a full results page with a tab an
 - Debouncing, stale-request cancelling and highlighting built in.
 - Server-side sorting, filtering and paging on the results page.
 
-Install `@fabric-kit/global-search`. See the [Global search docs](?path=/docs/kits-global-search-overview--docs).
+Install `@ajrak/global-search`. See the [Global search docs](?path=/docs/kits-global-search-overview--docs).
 
 ## Chatbot
 
@@ -43,7 +43,7 @@ A floating assistant panel for your AI backend, with streaming answers, suggeste
 - Stream tokens as they arrive; helpers read text streams and server-sent events.
 - Plain text by default; plug in your own Markdown renderer.
 
-Install `@fabric-kit/chatbot`. See the [Chatbot docs](?path=/docs/kits-chatbot-overview--docs).
+Install `@ajrak/chatbot`. See the [Chatbot docs](?path=/docs/kits-chatbot-overview--docs).
 
 ## Versioning
 
@@ -54,7 +54,7 @@ A version history drawer: a timeline of published versions and autosaved drafts,
 - Runs of autosaves collapse into groups.
 - Each action appears only when you pass its handler.
 
-Install `@fabric-kit/versioning`. See the [Versioning docs](?path=/docs/kits-versioning-overview--docs).
+Install `@ajrak/versioning`. See the [Versioning docs](?path=/docs/kits-versioning-overview--docs).
 
 ## Canvas builder
 
@@ -65,4 +65,4 @@ A node-and-edge workflow editor on React Flow, with a drag-and-drop palette, val
 - Edit and view-only modes.
 - Toolbar and delete buttons work from the keyboard. Dragging needs a pointer.
 
-Install `@fabric-kit/canvas-builder`. See the [Canvas builder docs](?path=/docs/kits-canvas-builder-fabriccanvasbuilder-overview--docs).
+Install `@ajrak/canvas-builder`. See the [Canvas builder docs](?path=/docs/kits-canvas-builder-ajrakcanvasbuilder-overview--docs).

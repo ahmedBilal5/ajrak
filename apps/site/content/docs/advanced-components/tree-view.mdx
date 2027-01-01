@@ -1,21 +1,21 @@
 ---
 title: Tree view
 description: A tree for nested data such as folders, categories or org charts, with an optional file-browser layout.
-nav: Advanced Components/FabricTreeView
+nav: Advanced Components/AjrakTreeView
 ---
 
-import * as Stories from "../../../../../packages/advanced-components/tree-view/docs/FabricTreeView.stories";
+import * as Stories from "../../../../../packages/advanced-components/tree-view/docs/AjrakTreeView.stories";
 
-`FabricTreeView` shows nested data: folders, categories, data models, org charts. It's the free MUI X `SimpleTreeView` with Fabric's styling, a `nodes` list and file-browser columns. For a flat list, use [FabricListItemSimple](?path=/docs/components-fabriclistitemsimple--overview) or a [FabricDatagrid](?path=/docs/advanced-components-fabricdatagrid--overview).
+`AjrakTreeView` shows nested data: folders, categories, data models, org charts. It's the free MUI X `SimpleTreeView` with Ajrak's styling, a `nodes` list and file-browser columns. For a flat list, use [AjrakListItemSimple](?path=/docs/components-ajraklistitemsimple--overview) or a [AjrakDatagrid](?path=/docs/advanced-components-ajrakdatagrid--overview).
 
 ```bash
-pnpm add @fabric-kit/tree-view @mui/x-tree-view
+pnpm add @ajrak/tree-view @mui/x-tree-view
 ```
 
 ```tsx
-import { FabricTreeView } from "@fabric-kit/tree-view";
+import { AjrakTreeView } from "@ajrak/tree-view";
 
-<FabricTreeView
+<AjrakTreeView
   nodes={[
     { id: "docs", label: "Documents", children: [{ id: "q3", label: "Q3 report.pdf" }] },
   ]}
@@ -34,7 +34,7 @@ Pass `nodes` to render a tree from data. For rows that come flat from an API, `b
 
 ## Styles
 
-`fabricTreeViewStyles` has three looks to pass as `sx`: `rowList` (full-width rows), `compact` (dense, for sidebars) and `unstyled` (MUI's own look).
+`ajrakTreeViewStyles` has three looks to pass as `sx`: `rowList` (full-width rows), `compact` (dense, for sidebars) and `unstyled` (MUI's own look).
 
 <Example of={Stories.RowListPreset} />
 <Example of={Stories.CompactPreset} />
@@ -65,11 +65,11 @@ Every MUI X prop works: `defaultExpandedItems` or controlled `expandedItems`, `s
 
 ## Limitations
 
-- **Columns are visual.** The header row isn't linked to the cells, and a screen reader reads each item's column values as part of its name. Keep column values short, or leave out `columns` where they matter. Tracked in [#139](https://github.com/ahmedBilal5/fabric/issues/139).
-- **No Pro features.** Drag-and-drop reordering and lazy loading are MUI X Pro features, and Fabric doesn't use them.
+- **Columns are visual.** The header row isn't linked to the cells, and a screen reader reads each item's column values as part of its name. Keep column values short, or leave out `columns` where they matter. Tracked in [#139](https://github.com/ahmedBilal5/ajrak/issues/139).
+- **No Pro features.** Drag-and-drop reordering and lazy loading are MUI X Pro features, and Ajrak doesn't use them.
 
 ## API
 
-Built on the free MUI X [`SimpleTreeView`](https://mui.com/x/api/tree-view/simple-tree-view/); every prop works. Fabric adds `nodes`, `columns` and the style presets.
+Built on the free MUI X [`SimpleTreeView`](https://mui.com/x/api/tree-view/simple-tree-view/); every prop works. Ajrak adds `nodes`, `columns` and the style presets.
 
-<PropsTable of="FabricTreeView" />
+<PropsTable of="AjrakTreeView" />

@@ -1,6 +1,6 @@
 name: MUI prerelease
 
-# Builds and tests Fabric against the newest MUI releases once a week, so a new
+# Builds and tests Ajrak against the newest MUI releases once a week, so a new
 # MUI major's breaking changes show up while it is in prerelease. For each MUI
 # package it installs the `next` tag where that is newer than `latest`
 # (scripts/mui-prerelease.mjs), then runs the MUI-dependent checks from ci.yml,
@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   mui-next:
-    if: github.repository == 'ahmedBilal5/fabric' || github.event_name == 'workflow_dispatch'
+    if: github.repository == 'ahmedBilal5/ajrak' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     # The screenshots are compared with ones taken in this image (see ci.yml).
     container:

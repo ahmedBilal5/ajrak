@@ -1,18 +1,18 @@
 ---
 title: Avatar group
 description: Stacked avatars for "shared with" columns, with a count for the rest.
-nav: Components/FabricAvatarGroup/Overview
-replaces: [components-fabricavatargroup--overview]
+nav: Components/AjrakAvatarGroup/Overview
+replaces: [components-ajrakavatargroup--overview]
 ---
 
-import * as AvatarGroupStories from "../../../../../packages/components/src/FabricAvatarGroup/FabricAvatarGroup.stories";
+import * as AvatarGroupStories from "../../../../../packages/components/src/AjrakAvatarGroup/AjrakAvatarGroup.stories";
 
-`FabricAvatarGroup` shows a few people as overlapping avatars and counts the rest, for "shared with" and "assigned to" columns. It's MUI's `AvatarGroup` with a `list` of people in place of children, and a tooltip on the count that names the people it hides. Each avatar is a [FabricAvatar](?path=/docs/components-fabricavatar--overview), so its initials and color come from the `name`.
+`AjrakAvatarGroup` shows a few people as overlapping avatars and counts the rest, for "shared with" and "assigned to" columns. It's MUI's `AvatarGroup` with a `list` of people in place of children, and a tooltip on the count that names the people it hides. Each avatar is a [AjrakAvatar](?path=/docs/components-ajrakavatar--overview), so its initials and color come from the `name`.
 
 ```tsx
-import { FabricAvatarGroup } from "@fabric-kit/components";
+import { AjrakAvatarGroup } from "@ajrak/components";
 
-<FabricAvatarGroup
+<AjrakAvatarGroup
   max={5}
   list={sharedWith.map((user) => ({
     name: user.name,
@@ -64,4 +64,4 @@ Each avatar has a tooltip with its `name`. An item's `tooltip` replaces it with 
 
 Built on MUI [`AvatarGroup`](https://mui.com/material-ui/api/avatar-group/); every MUI prop works except `children` and `renderSurplus`, which `list` replaces.
 
-<PropsTable of="FabricAvatarGroup" />
+<PropsTable of="AjrakAvatarGroup" />

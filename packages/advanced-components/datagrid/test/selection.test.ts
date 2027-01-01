@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { emptySelection, getSelectedCount } from "../src/FabricBulkActionBar";
+import { emptySelection, getSelectedCount } from "../src/AjrakBulkActionBar";
 import { viewStatesEqual } from "../src/useSavedViews";
 
 describe("getSelectedCount", () => {

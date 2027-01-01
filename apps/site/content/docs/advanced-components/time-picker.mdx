@@ -1,20 +1,20 @@
 ---
 title: Time picker
 description: Pick a time of day by typing or from a list.
-nav: Advanced Components/FabricTimePicker/Overview
-replaces: [advanced-components-fabrictimepicker--overview]
+nav: Advanced Components/AjrakTimePicker/Overview
+replaces: [advanced-components-ajraktimepicker--overview]
 ---
 
-import * as TimePickerStories from "../../../../../packages/advanced-components/date-picker/src/FabricTimePicker/FabricTimePicker.stories";
+import * as TimePickerStories from "../../../../../packages/advanced-components/date-picker/src/AjrakTimePicker/AjrakTimePicker.stories";
 
-`FabricTimePicker` picks a time of day, by typing or from hour, minute and second columns. It's the date and time picker's time panel on its own.
+`AjrakTimePicker` picks a time of day, by typing or from hour, minute and second columns. It's the date and time picker's time panel on its own.
 
-Use it for a time without a date: a daily cutoff, opening hours, a reminder time. Use something else for a date and a time together ([FabricDateTimePicker](?path=/docs/advanced-components-fabricdatetimepicker--overview)) or a duration such as "2 hours 30 minutes" (two `FabricNumberField`s).
+Use it for a time without a date: a daily cutoff, opening hours, a reminder time. Use something else for a date and a time together ([AjrakDateTimePicker](?path=/docs/advanced-components-ajrakdatetimepicker--overview)) or a duration such as "2 hours 30 minutes" (two `AjrakNumberField`s).
 
 <Example of={TimePickerStories.Default} />
 
 ```tsx snippet
-<FabricTimePicker label="Start time" value={time} onChange={setTime} />
+<AjrakTimePicker label="Start time" value={time} onChange={setTime} />
 ```
 
 ## Values
@@ -37,6 +37,6 @@ Use it for a time without a date: a daily cutoff, opening hours, a reminder time
 
 ## API
 
-Built on the free MUI X [`TimePicker`](https://mui.com/x/api/date-pickers/time-picker/), with the same panel as `FabricDateTimePicker` and no Cancel or OK: picks apply straight away. Every MUI X prop works, except that `value` and `onChange` use plain dates.
+Built on the free MUI X [`TimePicker`](https://mui.com/x/api/date-pickers/time-picker/), with the same panel as `AjrakDateTimePicker` and no Cancel or OK: picks apply straight away. Every MUI X prop works, except that `value` and `onChange` use plain dates.
 
-<PropsTable of="FabricTimePicker" />
+<PropsTable of="AjrakTimePicker" />

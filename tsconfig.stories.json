@@ -8,55 +8,55 @@
       "node"
     ],
     "paths": {
-      "@fabric-kit/design-tokens": [
+      "@ajrak/design-tokens": [
         "./packages/design-tokens/src"
       ],
-      "@fabric-kit/theme": [
+      "@ajrak/theme": [
         "./packages/theme/src"
       ],
-      "@fabric-kit/primitives": [
+      "@ajrak/primitives": [
         "./packages/primitives/src"
       ],
-      "@fabric-kit/hooks": [
+      "@ajrak/hooks": [
         "./packages/hooks/src"
       ],
-      "@fabric-kit/components": [
+      "@ajrak/components": [
         "./packages/components/src"
       ],
-      "@fabric-kit/datagrid": [
+      "@ajrak/datagrid": [
         "./packages/advanced-components/datagrid/src"
       ],
-      "@fabric-kit/charts": [
+      "@ajrak/charts": [
         "./packages/advanced-components/charts/src"
       ],
-      "@fabric-kit/date-picker": [
+      "@ajrak/date-picker": [
         "./packages/advanced-components/date-picker/src"
       ],
-      "@fabric-kit/tree-view": [
+      "@ajrak/tree-view": [
         "./packages/advanced-components/tree-view/src"
       ],
-      "@fabric-kit/layout": [
+      "@ajrak/layout": [
         "./packages/kits/layout/src"
       ],
-      "@fabric-kit/versioning": [
+      "@ajrak/versioning": [
         "./packages/kits/versioning/src"
       ],
-      "@fabric-kit/global-search": [
+      "@ajrak/global-search": [
         "./packages/kits/global-search/src"
       ],
-      "@fabric-kit/chatbot": [
+      "@ajrak/chatbot": [
         "./packages/kits/chatbot/src"
       ],
-      "@fabric-kit/canvas-builder": [
+      "@ajrak/canvas-builder": [
         "./packages/kits/canvas-builder/src"
       ],
-      "@fabric-kit/patterns": [
+      "@ajrak/patterns": [
         "./packages/patterns/src"
       ],
-      "@fabric-kit/icons/*": [
+      "@ajrak/icons/*": [
         "./packages/icons/dist/icon.d.ts"
       ],
-      "@fabric-kit/forms": [
+      "@ajrak/forms": [
         "./packages/forms/src"
       ]
     }

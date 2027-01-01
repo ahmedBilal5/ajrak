@@ -1,28 +1,28 @@
 ---
 title: Date picker
 description: Pick a single date by typing or from a calendar.
-nav: Advanced Components/FabricDatePicker/Overview
-replaces: [advanced-components-fabricdatepicker--overview]
+nav: Advanced Components/AjrakDatePicker/Overview
+replaces: [advanced-components-ajrakdatepicker--overview]
 ---
 
-import * as DatePickerStories from "../../../../../packages/advanced-components/date-picker/src/FabricDatePicker/FabricDatePicker.stories";
+import * as DatePickerStories from "../../../../../packages/advanced-components/date-picker/src/AjrakDatePicker/AjrakDatePicker.stories";
 
-`FabricDatePicker` lets people pick one calendar date, by typing it or from a calendar. It wraps MUI X `DatePicker` with the localization provider and the Day.js adapter built in, so you don't add a provider or install Day.js.
+`AjrakDatePicker` lets people pick one calendar date, by typing it or from a calendar. It wraps MUI X `DatePicker` with the localization provider and the Day.js adapter built in, so you don't add a provider or install Day.js.
 
 ```bash
-pnpm add @fabric-kit/date-picker @mui/x-date-pickers
+pnpm add @ajrak/date-picker @mui/x-date-pickers
 ```
 
-For a date and a time together, use [FabricDateTimePicker](?path=/docs/advanced-components-fabricdatetimepicker--overview); for a start and an end, [FabricDateRangePicker](?path=/docs/advanced-components-fabricdaterangepicker--overview).
+For a date and a time together, use [AjrakDateTimePicker](?path=/docs/advanced-components-ajrakdatetimepicker--overview); for a start and an end, [AjrakDateRangePicker](?path=/docs/advanced-components-ajrakdaterangepicker--overview).
 
 <Example of={DatePickerStories.Default} />
 
 ```tsx
-import { FabricDatePicker } from "@fabric-kit/date-picker";
+import { AjrakDatePicker } from "@ajrak/date-picker";
 
 const [dueDate, setDueDate] = useState<Date | null>(null);
 
-<FabricDatePicker label="Due date" value={dueDate} onChange={setDueDate} />
+<AjrakDatePicker label="Due date" value={dueDate} onChange={setDueDate} />
 ```
 
 ## Values
@@ -33,7 +33,7 @@ const [dueDate, setDueDate] = useState<Date | null>(null);
 
 ## States
 
-`label`, `required`, `error`, `helperText` and `disabled` work as on `FabricTextField`. The calendar button sits at the start of the field.
+`label`, `required`, `error`, `helperText` and `disabled` work as on `AjrakTextField`. The calendar button sits at the start of the field.
 
 <Example of={DatePickerStories.States} />
 
@@ -63,4 +63,4 @@ The picker fills its container. Pass `width` for a fixed size, for example in a 
 
 Built on the free MUI X [`DatePicker`](https://mui.com/x/api/date-pickers/date-picker/); every MUI X prop works, except that `value` and `onChange` use plain dates.
 
-<PropsTable of="FabricDatePicker" />
+<PropsTable of="AjrakDatePicker" />

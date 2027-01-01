@@ -1,20 +1,20 @@
 {
-  "name": "@fabric-kit/components",
+  "name": "@ajrak/components",
   "version": "0.9.0",
-  "description": "Fabric components: polished, accessible wrappers around MUI with consistent defaults.",
+  "description": "Ajrak components: polished, accessible wrappers around MUI with consistent defaults.",
   "license": "MIT",
   "author": "Ahmed Bilal",
-  "homepage": "https://ahmedbilal5.github.io/fabric/",
+  "homepage": "https://ahmedbilal5.github.io/ajrak/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ahmedBilal5/fabric.git",
+    "url": "git+https://github.com/ahmedBilal5/ajrak.git",
     "directory": "packages/components"
   },
   "bugs": {
-    "url": "https://github.com/ahmedBilal5/fabric/issues"
+    "url": "https://github.com/ahmedBilal5/ajrak/issues"
   },
   "keywords": [
-    "fabric",
+    "ajrak",
     "mui",
     "material-ui",
     "react",
@@ -45,11 +45,11 @@
     "test": "vitest run --config vitest.config.ts"
   },
   "dependencies": {
-    "@fabric-kit/design-tokens": "workspace:^",
-    "@fabric-kit/hooks": "workspace:^",
-    "@fabric-kit/icons": "workspace:^",
-    "@fabric-kit/primitives": "workspace:^",
-    "@fabric-kit/theme": "workspace:^"
+    "@ajrak/design-tokens": "workspace:^",
+    "@ajrak/hooks": "workspace:^",
+    "@ajrak/icons": "workspace:^",
+    "@ajrak/primitives": "workspace:^",
+    "@ajrak/theme": "workspace:^"
   },
   "peerDependencies": {
     "@emotion/react": "^11.0.0",

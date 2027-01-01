@@ -1,16 +1,16 @@
 ---
 title: One-time code field
 description: Enter a one-time code, one character per box, with paste support.
-nav: Components/FabricOtpField/Overview
-replaces: [components-fabricotpfield--overview]
+nav: Components/AjrakOtpField/Overview
+replaces: [components-ajrakotpfield--overview]
 ---
 
-import * as Stories from "../../../../../packages/components/src/FabricOtpField/FabricOtpField.stories";
+import * as Stories from "../../../../../packages/components/src/AjrakOtpField/AjrakOtpField.stories";
 
-`FabricOtpField` is a row of boxes for a one-time code of fixed length: a 6-digit sign-in code, a verification code from a text or email, a PIN. For codes of varying length, use [FabricTextField](?path=/docs/components-fabrictextfield--overview); for passwords, [FabricPasswordField](?path=/docs/components-fabricpasswordfield--overview).
+`AjrakOtpField` is a row of boxes for a one-time code of fixed length: a 6-digit sign-in code, a verification code from a text or email, a PIN. For codes of varying length, use [AjrakTextField](?path=/docs/components-ajraktextfield--overview); for passwords, [AjrakPasswordField](?path=/docs/components-ajrakpasswordfield--overview).
 
 ```tsx snippet
-<FabricOtpField label="Verification code" value={code} onChange={setCode} onComplete={verify} />
+<AjrakOtpField label="Verification code" value={code} onChange={setCode} onComplete={verify} />
 ```
 
 <Example of={Stories.Default} />
@@ -43,6 +43,6 @@ import * as Stories from "../../../../../packages/components/src/FabricOtpField/
 
 ## API
 
-MUI has no one-time-code input. `FabricOtpField` is a group of native inputs styled from the theme.
+MUI has no one-time-code input. `AjrakOtpField` is a group of native inputs styled from the theme.
 
-<PropsTable of="FabricOtpField" />
+<PropsTable of="AjrakOtpField" />

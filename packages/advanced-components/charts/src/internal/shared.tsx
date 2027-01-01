@@ -1,41 +1,35 @@
-import {
-  chart as chartTokens,
-  dark,
-  fontSize,
-  fontWeight,
-  spacing,
-} from "@fabric-kit/design-tokens";
-import { radius } from "@fabric-kit/theme";
+import { chart as chartTokens, dark, fontSize, fontWeight, spacing } from "@ajrak/design-tokens";
+import { radius } from "@ajrak/theme";
 import Box from "@mui/material/Box";
 import { type SxProps, type Theme, useColorScheme, useTheme } from "@mui/material/styles";
 import { createContext, type ReactNode, useContext, useMemo } from "react";
 import type { ChartTableData } from "../data";
 
 /** Whether a chart shows its marks or the same data as a table. */
-export type FabricChartView = "chart" | "table";
+export type AjrakChartView = "chart" | "table";
 
-/** Set by `FabricChartCard` so the chart inside follows the card's Chart/Table switch. */
+/** Set by `AjrakChartCard` so the chart inside follows the card's Chart/Table switch. */
 export interface ChartCardContextValue {
-  view: FabricChartView;
+  view: AjrakChartView;
   /** The card's title, used as the chart's accessible name. */
   title?: string;
 }
 
 export const ChartCardContext = createContext<ChartCardContextValue | null>(null);
 
-/** Props every Fabric chart shares. */
-export interface FabricChartBaseProps {
+/** Props every Ajrak chart shares. */
+export interface AjrakChartBaseProps {
   /**
    * What the chart shows, e.g. "Revenue by month". It names the chart for screen
-   * readers and captions the table. Inside a `FabricChartCard` the card's title is used.
+   * readers and captions the table. Inside a `AjrakChartCard` the card's title is used.
    */
   title?: string;
   /**
-   * Show the chart or the same data as a table. Inside a `FabricChartCard` the card's
+   * Show the chart or the same data as a table. Inside a `AjrakChartCard` the card's
    * Chart/Table switch sets it.
    * @default "chart"
    */
-  view?: FabricChartView;
+  view?: AjrakChartView;
   /** Number format for values in tooltips, the table and the value axis. */
   valueFormat?: Intl.NumberFormatOptions;
   /** Locale for numbers and dates. Defaults to the browser's. */
@@ -82,13 +76,13 @@ export function useNumberFormat(options?: Intl.NumberFormatOptions, locale?: str
 }
 
 /** Resolves the view and accessible name from props and the surrounding card. */
-export function useChartFrame(view?: FabricChartView, title?: string) {
+export function useChartFrame(view?: AjrakChartView, title?: string) {
   const card = useContext(ChartCardContext);
   return { view: view ?? card?.view ?? "chart", title: title ?? card?.title };
 }
 
 /**
- * Fabric's look for MUI X Charts: hairline solid grid and axes one step off the
+ * Ajrak's look for MUI X Charts: hairline solid grid and axes one step off the
  * surface, quiet axis text, 2px lines, washed area fills and a surface gap between
  * pie slices. Colors are CSS variables, so light, dark and brand themes all apply.
  */
@@ -248,7 +242,7 @@ export function ChartFrame({
   children,
 }: {
   title?: string;
-  view: FabricChartView;
+  view: AjrakChartView;
   table: ChartTableData;
   loading?: boolean;
   hasData: boolean;

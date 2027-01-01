@@ -145,7 +145,7 @@ const EXAMPLES = "virtual:examples";
 export function docsIndex(repoRoot: string): Plugin {
   let base = "/";
   return {
-    name: "fabric-docs-index",
+    name: "ajrak-docs-index",
     configResolved(config) {
       base = config.base;
     },

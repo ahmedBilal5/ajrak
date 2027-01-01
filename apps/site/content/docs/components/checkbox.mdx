@@ -1,16 +1,16 @@
 ---
 title: Checkbox
 description: Select one or more items from a set, or turn a single setting on or off.
-nav: Components/FabricCheckbox/Overview
-replaces: [components-fabriccheckbox--overview]
+nav: Components/AjrakCheckbox/Overview
+replaces: [components-ajrakcheckbox--overview]
 ---
 
-import * as CheckboxStories from "../../../../../packages/components/src/FabricCheckbox/FabricCheckbox.stories";
+import * as CheckboxStories from "../../../../../packages/components/src/AjrakCheckbox/AjrakCheckbox.stories";
 
-`FabricCheckbox` selects items from a set, or turns a setting on or off, in forms, filters and table rows. It's MUI's `Checkbox` with a `label` prop, so a labeled checkbox doesn't need a `FormControlLabel`, and `onCheckedChange`, which gives you just the boolean. For several checkboxes that answer one question, wrap them in [FabricCheckboxGroup](?path=/docs/components-fabriccheckboxgroup--overview). For a setting that applies at once, use [FabricSwitch](?path=/docs/components-fabricswitch--overview); for one choice from a set, [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview).
+`AjrakCheckbox` selects items from a set, or turns a setting on or off, in forms, filters and table rows. It's MUI's `Checkbox` with a `label` prop, so a labeled checkbox doesn't need a `FormControlLabel`, and `onCheckedChange`, which gives you just the boolean. For several checkboxes that answer one question, wrap them in [AjrakCheckboxGroup](?path=/docs/components-ajrakcheckboxgroup--overview). For a setting that applies at once, use [AjrakSwitch](?path=/docs/components-ajrakswitch--overview); for one choice from a set, [AjrakRadioGroup](?path=/docs/components-ajrakradiogroup--overview).
 
 ```tsx snippet
-<FabricCheckbox label="Email me a weekly summary" checked={weekly} onCheckedChange={setWeekly} />
+<AjrakCheckbox label="Email me a weekly summary" checked={weekly} onCheckedChange={setWeekly} />
 ```
 
 <Example of={CheckboxStories.Default} />
@@ -89,4 +89,4 @@ The label is wrapped in MUI `Typography`. `disableTypography` renders your label
 
 Built on MUI [`Checkbox`](https://mui.com/material-ui/api/checkbox/); every MUI prop works.
 
-<PropsTable of="FabricCheckbox" />
+<PropsTable of="AjrakCheckbox" />

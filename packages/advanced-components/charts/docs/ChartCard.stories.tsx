@@ -1,5 +1,5 @@
-import { FabricButton } from "@fabric-kit/components";
-import { FabricBarChart, FabricChartCard, FabricLineChart } from "@fabric-kit/charts";
+import { AjrakButton } from "@ajrak/components";
+import { AjrakBarChart, AjrakChartCard, AjrakLineChart } from "@ajrak/charts";
 import Box from "@mui/material/Box";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect, useState } from "react";
@@ -8,54 +8,54 @@ import { months, mrrTotal, newCustomers, usd } from "./sampleData";
 
 const meta = {
   title: "Charts/Chart card",
-  component: FabricChartCard,
+  component: AjrakChartCard,
   tags: ["test"],
   parameters: { layout: "padded" },
-} satisfies Meta<typeof FabricChartCard>;
+} satisfies Meta<typeof AjrakChartCard>;
 export default meta;
 type Story = StoryObj;
 
 /** A title, a description and the Chart/Table switch. */
 export const Default: Story = {
   render: () => (
-    <FabricChartCard title="Monthly recurring revenue" description="USD, 2026">
-      <FabricLineChart
+    <AjrakChartCard title="Monthly recurring revenue" description="USD, 2026">
+      <AjrakLineChart
         valueFormat={usd}
         xAxis={[{ data: months }]}
         series={[{ label: "MRR", data: mrrTotal }]}
         area
       />
-    </FabricChartCard>
+    </AjrakChartCard>
   ),
 };
 
 /** An action at the top right, and a footer. */
 export const WithActionAndFooter: Story = {
   render: () => (
-    <FabricChartCard
+    <AjrakChartCard
       title="New customers"
       description="Per month"
       action={
-        <FabricButton size="small" variant="text">
+        <AjrakButton size="small" variant="text">
           View report
-        </FabricButton>
+        </AjrakButton>
       }
       footer="Trials that converted are counted in the month they converted."
     >
-      <FabricBarChart xAxis={[{ data: months }]} series={[{ label: "New customers", data: newCustomers }]} />
-    </FabricChartCard>
+      <AjrakBarChart xAxis={[{ data: months }]} series={[{ label: "New customers", data: newCustomers }]} />
+    </AjrakChartCard>
   ),
 };
 
 /** The switch shows the same numbers as a table, for exact values and screen readers. */
 export const TableView: Story = {
   render: () => (
-    <FabricChartCard title="New customers" description="First half">
-      <FabricBarChart
+    <AjrakChartCard title="New customers" description="First half">
+      <AjrakBarChart
         xAxis={[{ data: months.slice(0, 6) }]}
         series={[{ label: "New customers", data: newCustomers.slice(0, 6) }]}
       />
-    </FabricChartCard>
+    </AjrakChartCard>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -84,12 +84,12 @@ export const Refreshing: Story = {
     }, [loading]);
     return (
       <Box sx={{ display: "grid", gap: 1, justifyItems: "start" }}>
-        <FabricButton size="small" variant="outlined" onClick={() => setLoading(true)} disabled={loading}>
+        <AjrakButton size="small" variant="outlined" onClick={() => setLoading(true)} disabled={loading}>
           Reload
-        </FabricButton>
+        </AjrakButton>
         <Box sx={{ width: "100%" }}>
-          <FabricChartCard title="New customers">
-            <FabricBarChart
+          <AjrakChartCard title="New customers">
+            <AjrakBarChart
               loading={loading}
               xAxis={[{ data: months.slice(0, 6) }]}
               series={[
@@ -99,7 +99,7 @@ export const Refreshing: Story = {
                 },
               ]}
             />
-          </FabricChartCard>
+          </AjrakChartCard>
         </Box>
       </Box>
     );

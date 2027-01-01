@@ -1,13 +1,13 @@
 ---
 title: Empty state
 description: What to show when there's nothing yet, and how to get started.
-nav: Components/FabricEmptyState/Overview
-replaces: [components-fabricemptystate--overview]
+nav: Components/AjrakEmptyState/Overview
+replaces: [components-ajrakemptystate--overview]
 ---
 
-import * as EmptyStories from "../../../../../packages/components/src/FabricEmptyState/FabricEmptyState.stories";
+import * as EmptyStories from "../../../../../packages/components/src/AjrakEmptyState/AjrakEmptyState.stories";
 
-`FabricEmptyState` fills the space where content would be: a list with nothing in it yet, a search with no results, a section that failed to load, a panel with nothing selected. It says what happened and offers the next step. While content loads, use [FabricSkeleton](?path=/docs/components-fabricskeleton--overview). For a whole-page error such as a 404, use [FabricSystemPage](?path=/docs/patterns-system-pages--docs) from `@fabric-kit/patterns`; for a message beside content, [FabricAlert](?path=/docs/components-fabricalert--overview).
+`AjrakEmptyState` fills the space where content would be: a list with nothing in it yet, a search with no results, a section that failed to load, a panel with nothing selected. It says what happened and offers the next step. While content loads, use [AjrakSkeleton](?path=/docs/components-ajrakskeleton--overview). For a whole-page error such as a 404, use [AjrakSystemPage](?path=/docs/patterns-system-pages--docs) from `@ajrak/patterns`; for a message beside content, [AjrakAlert](?path=/docs/components-ajrakalert--overview).
 
 ## First run
 
@@ -16,13 +16,13 @@ Nothing has been created yet. Lead with the action that creates the first item.
 <Example of={EmptyStories.FirstRun} />
 
 ```tsx snippet
-<FabricEmptyState
+<AjrakEmptyState
   title="No invoices yet"
   description="Invoices you create or import show up here."
   actions={
     <>
-      <FabricButton variant="contained" startIcon={<Add />}>New invoice</FabricButton>
-      <FabricButton variant="outlined">Import CSV</FabricButton>
+      <AjrakButton variant="contained" startIcon={<Add />}>New invoice</AjrakButton>
+      <AjrakButton variant="outlined">Import CSV</AjrakButton>
     </>
   }
 />
@@ -73,6 +73,6 @@ Title and description wrap within a readable width.
 
 ## API
 
-MUI has no empty-state component. `FabricEmptyState` is built from Fabric primitives and theme colors.
+MUI has no empty-state component. `AjrakEmptyState` is built from Ajrak primitives and theme colors.
 
-<PropsTable of="FabricEmptyState" />
+<PropsTable of="AjrakEmptyState" />

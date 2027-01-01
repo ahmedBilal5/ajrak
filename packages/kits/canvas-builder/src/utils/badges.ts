@@ -1,8 +1,8 @@
-import { labels } from "@fabric-kit/design-tokens";
+import { labels } from "@ajrak/design-tokens";
 import type { CanvasBadgeInfo, CanvasBadgePalette } from "../types";
 import { tintOver } from "./themeColors";
 
-// FABRIC_TOKEN_MISS: share of text.primary mixed into the badge color so badge text reaches 4.5:1 in light and dark mode.
+// AJRAK_TOKEN_MISS: share of text.primary mixed into the badge color so badge text reaches 4.5:1 in light and dark mode.
 const BADGE_TEXT_CONTRAST_PERCENT = 55;
 
 /** Badge text color: the palette color pulled toward `text.primary` so it stays readable in both color schemes. */
@@ -14,7 +14,7 @@ const solidTint = (color: string) =>
   `color-mix(in srgb, ${color} 14%, var(--mui-palette-background-paper))`;
 
 /**
- * Semantic badge palettes used by `FabricCanvasNode` for optional node badges.
+ * Semantic badge palettes used by `AjrakCanvasNode` for optional node badges.
  */
 export const BADGE_PALETTES: Record<
   CanvasBadgePalette,

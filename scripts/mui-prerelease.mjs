@@ -1,4 +1,4 @@
-// Points every MUI package Fabric uses at its newest release, for the weekly
+// Points every MUI package Ajrak uses at its newest release, for the weekly
 // prerelease workflow (.github/workflows/mui-prerelease.yml).
 //
 // For each package it takes the `next` dist-tag where that is newer than

@@ -1,36 +1,36 @@
 ---
 title: Admin app
-description: A complete example app built only from Fabric, running on mock data in the browser.
+description: A complete example app built only from Ajrak, running on mock data in the browser.
 nav: Examples/Admin app
 replaces: [examples-admin-app--overview]
 ---
 
 import * as Stories from "../../../../admin/docs/AdminApp.stories";
 
-A complete example app built only from Fabric: an app shell, a dashboard, a customer list, a customer page, create and edit forms, settings and a not-found page. It runs on mock data in the browser, with no backend.
+A complete example app built only from Ajrak: an app shell, a dashboard, a customer list, a customer page, create and edit forms, settings and a not-found page. It runs on mock data in the browser, with no backend.
 
-Use it to see how the page patterns fit together, and as a reference when you build your own screens. To start a new app with the same structure, use [`@fabric-kit/create-app`](?path=/docs/examples-starter-app--overview).
+Use it to see how the page patterns fit together, and as a reference when you build your own screens. To start a new app with the same structure, use [`@ajrak/create-app`](?path=/docs/examples-starter-app--overview).
 
 <Example of={Stories.Dashboard} />
 
 ## Try it
 
-- **Live:** [ahmedbilal5.github.io/fabric/admin](https://ahmedbilal5.github.io/fabric/admin/). Switch the brand under **Settings → Appearance**.
+- **Live:** [ahmedbilal5.github.io/ajrak/admin](https://ahmedbilal5.github.io/ajrak/admin/). Switch the brand under **Settings → Appearance**.
 - **Locally:** `pnpm admin:dev` from the repository root.
-- **Source:** [`apps/admin`](https://github.com/ahmedBilal5/fabric/tree/main/apps/admin).
+- **Source:** [`apps/admin`](https://github.com/ahmedBilal5/ajrak/tree/main/apps/admin).
 
 ## What each page uses
 
 | Page | Path | Built from |
 | --- | --- | --- |
-| Dashboard | `/` | `FabricDashboardPage`, `FabricStatCard`, `FabricChartCard`, area, bar and pie charts |
-| Customers | `/customers` | `FabricListPage`, `useFilterParams`, `FabricStatus`, bulk delete with `useConfirm` |
-| Customer | `/customers/:id` | `FabricDetailPage`, `FabricDatagrid`, `FabricMeter`, `FabricActivityFeed` |
-| New and edit customer | `/customers/new`, `/customers/:id/edit` | `FabricFormPage` with `@fabric-kit/forms` fields and a Zod schema |
-| Settings | `/settings/:section` | `FabricSettingsPage`, `FabricForm`, `FabricSwitch` |
-| Not found | anything else | `FabricSystemPage` |
+| Dashboard | `/` | `AjrakDashboardPage`, `AjrakStatCard`, `AjrakChartCard`, area, bar and pie charts |
+| Customers | `/customers` | `AjrakListPage`, `useFilterParams`, `AjrakStatus`, bulk delete with `useConfirm` |
+| Customer | `/customers/:id` | `AjrakDetailPage`, `AjrakDatagrid`, `AjrakMeter`, `AjrakActivityFeed` |
+| New and edit customer | `/customers/new`, `/customers/:id/edit` | `AjrakFormPage` with `@ajrak/forms` fields and a Zod schema |
+| Settings | `/settings/:section` | `AjrakSettingsPage`, `AjrakForm`, `AjrakSwitch` |
+| Not found | anything else | `AjrakSystemPage` |
 
-Around every page: `FabricAppShell` (sidebar, top bar, user menu), `FabricNotificationDrawer`, `FabricToastProvider` and `FabricConfirmProvider`.
+Around every page: `AjrakAppShell` (sidebar, top bar, user menu), `AjrakNotificationDrawer`, `AjrakToastProvider` and `AjrakConfirmProvider`.
 
 <Example of={Stories.Customer} />
 
@@ -38,18 +38,18 @@ Around every page: `FabricAppShell` (sidebar, top bar, user menu), `FabricNotifi
 
 ```
 apps/admin/src
-├── main.tsx          FabricDesignSystemProvider, brand, data and router providers
+├── main.tsx          AjrakDesignSystemProvider, brand, data and router providers
 ├── AdminApp.tsx      the app shell, navigation and one page per route
 ├── routes.ts         paths ⇄ pages (pure functions, unit-tested)
 ├── router.tsx        a tiny hash router
-├── brand.tsx         brand themes from createFabricTheme
+├── brand.tsx         brand themes from createAjrakTheme
 ├── data/             mock customers, filtering, dashboard maths, the form schema
 └── pages/            one file per page
 ```
 
-**Data.** `data/store.tsx` is a pretend backend: async functions with a short delay, so the pages show their real loading and saving states. The pages only call `useData()`, so swapping it for your API client leaves them unchanged. Fabric's patterns never fetch; they take rows, values and callbacks.
+**Data.** `data/store.tsx` is a pretend backend: async functions with a short delay, so the pages show their real loading and saving states. The pages only call `useData()`, so swapping it for your API client leaves them unchanged. Ajrak's patterns never fetch; they take rows, values and callbacks.
 
-**Routing.** A 100-line hash router keeps the example free of extra dependencies and lets the build run from any folder. In your app, use the router you already have. Fabric only needs `href`s for links (or a `linkComponent` for the sidebar) and a way to read and write search params, which `useFilterParams` takes as an adapter:
+**Routing.** A 100-line hash router keeps the example free of extra dependencies and lets the build run from any folder. In your app, use the router you already have. Ajrak only needs `href`s for links (or a `linkComponent` for the sidebar) and a way to read and write search params, which `useFilterParams` takes as an adapter:
 
 ```tsx snippet
 // React Router
@@ -59,7 +59,7 @@ const filters = useFilterParams(FILTERS, {
 });
 ```
 
-**Brands.** Each brand is a theme from `createFabricTheme`, passed to `FabricDesignSystemProvider`. Every page follows the brand and light or dark mode, with no colors of its own.
+**Brands.** Each brand is a theme from `createAjrakTheme`, passed to `AjrakDesignSystemProvider`. Every page follows the brand and light or dark mode, with no colors of its own.
 
 <Example of={Stories.Settings} />
 
