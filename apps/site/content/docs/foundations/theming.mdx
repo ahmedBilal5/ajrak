@@ -70,16 +70,16 @@ The theme picker in the site header switches this site and every live example in
 
 | Theme | Light primary | Dark primary |
 | --- | --- | --- |
-| Ajrak (default) | Blue `#1D5FBF` | `#8AB4F8` |
-| Slate | Slate `#334155` | `#CBD5E1` |
-| Clay | Clay `#B23E2A` | `#EB8E74` |
-| Forest | Green `#2F6B3A` | `#8FD19E` |
+| Darya (default) | Blue `#1D5FBF` | `#8AB4F8` |
+| Loha | Gray `#334155` | `#CBD5E1` |
+| Anar | Red `#B23E2A` | `#EB8E74` |
+| Neem | Green `#2F6B3A` | `#8FD19E` |
 
-Slate, Clay and Forest are built with `createAjrakTheme` exactly as above, and each sets its own neutrals (backgrounds, text and dividers) as well as its accents. Their colors are in [`.storybook/brand-palettes.ts`](https://github.com/ahmedBilal5/ajrak/blob/main/.storybook/brand-palettes.ts).
+Loha, Anar and Neem are built with `createAjrakTheme` exactly as above, and each sets its own neutrals (backgrounds, text and dividers) as well as its accents. Their colors are in [`.storybook/brand-palettes.ts`](https://github.com/ahmedBilal5/ajrak/blob/main/.storybook/brand-palettes.ts).
 
-### Keep the Clay look
+### Keep the Anar look
 
-Clay is the warm look Ajrak's default theme had before version 0.7. To keep it, pass its colors to `createAjrakTheme`. Ajrak derives the hover, table-header and form-control colors from them.
+Anar is the warm look Ajrak's default theme had before version 0.7. To keep it, pass its colors to `createAjrakTheme`. Ajrak derives the hover, table-header and form-control colors from them.
 
 ```tsx
 import { createAjrakTheme } from '@ajrak/theme';
@@ -110,7 +110,7 @@ export const theme = createAjrakTheme({
 
 ### Keep an earlier default
 
-Ajrak's default theme was slate in version 0.8 and neutral gray in 0.7. To keep the slate look, pass its colors to `createAjrakTheme`:
+Ajrak's default theme was slate in version 0.8 and neutral gray in 0.7. To keep that look (the Loha theme), pass its colors to `createAjrakTheme`:
 
 ```tsx
 import { createAjrakTheme } from '@ajrak/theme';

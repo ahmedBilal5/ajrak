@@ -30,7 +30,7 @@ const DEFAULT: Appearance = { mode: "system", brand: DEFAULT_BRAND };
 /** The sample brands, with each one's primary color for its swatch. */
 export const BRANDS = (Object.keys(BRAND_PALETTES) as BrandName[]).map((value) => ({
   value,
-  // "Slate (gray)" → "Slate"
+  // "Loha (gray)" → "Loha"
   label: BRAND_PALETTES[value].title.replace(/\s*\(.*\)$/, ""),
   color: { light: BRAND_PALETTES[value].light.primary, dark: BRAND_PALETTES[value].dark.primary },
 }));

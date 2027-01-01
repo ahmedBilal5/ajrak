@@ -4,22 +4,22 @@ import { parseAppearance, resolveScheme, toggledMode } from "../src/appearance";
 
 describe("parseAppearance", () => {
   it("defaults to system mode and the Ajrak brand", () => {
-    expect(parseAppearance(null)).toEqual({ mode: "system", brand: "ajrak" });
+    expect(parseAppearance(null)).toEqual({ mode: "system", brand: "darya" });
   });
 
   it("reads a saved setting", () => {
-    expect(parseAppearance('{"mode":"dark","brand":"slate"}')).toEqual({
+    expect(parseAppearance('{"mode":"dark","brand":"loha"}')).toEqual({
       mode: "dark",
-      brand: "slate",
+      brand: "loha",
     });
   });
 
   it("replaces unknown values and broken JSON with the defaults", () => {
     expect(parseAppearance('{"mode":"sepia","brand":"acme"}')).toEqual({
       mode: "system",
-      brand: "ajrak",
+      brand: "darya",
     });
-    expect(parseAppearance("{not json")).toEqual({ mode: "system", brand: "ajrak" });
+    expect(parseAppearance("{not json")).toEqual({ mode: "system", brand: "darya" });
   });
 });
 
@@ -69,18 +69,18 @@ describe("APPEARANCE_HEAD_SCRIPT", () => {
   }
 
   it("sets the saved mode and brand", () => {
-    expect(runHead('{"mode":"dark","brand":"slate"}')).toEqual({
+    expect(runHead('{"mode":"dark","brand":"loha"}')).toEqual({
       classes: ["dark"],
-      brand: "slate",
+      brand: "loha",
     });
   });
 
   it("falls back to the system mode and the Ajrak brand", () => {
-    expect(runHead(null, true)).toEqual({ classes: ["dark"], brand: "ajrak" });
+    expect(runHead(null, true)).toEqual({ classes: ["dark"], brand: "darya" });
     expect(runHead('{"mode":"sepia","brand":"acme"}')).toEqual({
       classes: ["light"],
-      brand: "ajrak",
+      brand: "darya",
     });
-    expect(runHead("{not json")).toEqual({ classes: ["light"], brand: "ajrak" });
+    expect(runHead("{not json")).toEqual({ classes: ["light"], brand: "darya" });
   });
 });

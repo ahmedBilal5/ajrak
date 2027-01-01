@@ -1,5 +1,5 @@
 // Theme audit: renders every Storybook story in several brand/mode combos and records
-// render errors, axe color-contrast violations, Clay colors leaking into other brands and
+// render errors, axe color-contrast violations, Anar colors leaking into other brands and
 // light surfaces in dark mode. Usage (after `pnpm storybook:build` and serving it):
 //   node scripts/theme-audit.mjs http://localhost:6006 audit.json [story-id-filter]
 import { readFileSync, writeFileSync } from "node:fs";
@@ -15,16 +15,16 @@ const index = JSON.parse(readFileSync("storybook-static/index.json", "utf8")).en
 let stories = Object.values(index).filter((e) => e.type === "story");
 if (only) stories = stories.filter((s) => s.id.includes(only));
 const COMBOS = [
-  { brand: "ajrak", mode: "light" },
-  { brand: "ajrak", mode: "dark" },
-  { brand: "clay", mode: "light" },
-  { brand: "clay", mode: "dark" },
-  { brand: "slate", mode: "light" },
-  { brand: "slate", mode: "dark" },
+  { brand: "darya", mode: "light" },
+  { brand: "darya", mode: "dark" },
+  { brand: "anar", mode: "light" },
+  { brand: "anar", mode: "dark" },
+  { brand: "loha", mode: "light" },
+  { brand: "loha", mode: "dark" },
 ];
-// The Clay brand's accents: they should appear only when Clay is active, so anywhere
+// The Anar brand's accents: they should appear only when Anar is active, so anywhere
 // else they are a color hardcoded in a component instead of read from the theme.
-const CLAY = [
+const ANAR = [
   "178, 62, 42",
   "154, 51, 34",
   "224, 122, 95",
@@ -73,7 +73,7 @@ async function worker() {
       await page.waitForTimeout(700);
       await page.addScriptTag({ content: axeSource });
       data = await page.evaluate(
-        async ({ clay, brand, mode }) => {
+        async ({ anar, brand, mode }) => {
           const root = document.querySelector("#storybook-root");
           const htmlMode = document.documentElement.classList.contains("dark") ? "dark" : "light";
           const axeRes = await window.axe.run(document, {
@@ -113,7 +113,7 @@ async function worker() {
           );
           for (const el of all) {
             const cs = getComputedStyle(el);
-            if (brand !== "clay") {
+            if (brand !== "anar") {
               for (const prop of [
                 "color",
                 "backgroundColor",
@@ -125,7 +125,7 @@ async function worker() {
                 const v = cs[prop] || "";
                 if (prop.startsWith("border") && cs.borderTopWidth === "0px") continue;
                 if (prop === "outlineColor" && cs.outlineStyle === "none") continue;
-                if (clay.some((c) => v.includes(c))) {
+                if (anar.some((c) => v.includes(c))) {
                   const k = `${desc(el)} ${prop}=${v}`;
                   leaks.set(k, (leaks.get(k) || 0) + 1);
                 }
@@ -157,7 +157,7 @@ async function worker() {
             lightInDark: [...lightInDark.keys()].slice(0, 15),
           };
         },
-        { clay: CLAY, brand: c.brand, mode: c.mode },
+        { anar: ANAR, brand: c.brand, mode: c.mode },
       );
     } catch (e) {
       errors.push(`AUDIT: ${String(e).slice(0, 160)}`);
