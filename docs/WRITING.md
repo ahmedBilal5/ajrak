@@ -1,4 +1,4 @@
-# Writing Fabric's docs
+# Writing Ajrak's docs
 
 These rules cover the docs site (`apps/site/content/docs/`), package READMEs, JSDoc and changesets. How pages are built (frontmatter, `<Example>`, `<PropsTable>`, links between pages, checked code samples) is in the "Docs and stories" section of `CLAUDE.md`.
 
@@ -16,17 +16,17 @@ These rules cover the docs site (`apps/site/content/docs/`), package READMEs, JS
 - Every statement about behavior matches the code, or it comes out. When you edit a page, check each claim against the source; delete what you can't confirm.
 - Code samples compile: `pnpm check:samples` builds every `ts` and `tsx` block against the packages (see "Code samples" in `CLAUDE.md`).
 - Don't quote exact sizes, colors or timings ("26px tall", "#C2410C") unless the reader needs the number to make a decision. They change with the theme and go stale. Where a number is needed, take it from the tokens or the theme.
-- Describe what Fabric adds or changes. Don't re-document MUI: link MUI's page instead.
+- Describe what Ajrak adds or changes. Don't re-document MUI: link MUI's page instead.
 
 ## Words and format
 
 - **Spelling:** US English (color, behavior, center, license, canceled, gray). Prop and token names are spelled as in the code, including MUI's `grey` palette.
 - **Headings:** sentence case ("Loading state", not "Loading State"). Name the task or the feature, not a category ("Show a spinner while saving", or "Loading"; not "Advanced usage").
-- **Names:** components, props and values in code format: `FabricButton`, `loading`, `"outlined"`. Name the component the reader imports (`FabricButton`), not a generic word ("the button component").
+- **Names:** components, props and values in code format: `AjrakButton`, `loading`, `"outlined"`. Name the component the reader imports (`AjrakButton`), not a generic word ("the button component").
 - **Punctuation:** use commas, colons, parentheses or a new sentence instead of em dashes. No exclamation marks.
-- **Links:** link a page the first time it helps the reader, with the page's name as the text. Write internal links as `?path=/docs/<id>`. Link MUI's API page for the MUI component a Fabric component builds on.
+- **Links:** link a page the first time it helps the reader, with the page's name as the text. Write internal links as `?path=/docs/<id>`. Link MUI's API page for the MUI component a Ajrak component builds on.
 - **Sample data:** neutral names and domains: Acme, Northwind, Contoso, example.com, and people such as Jane Doe. No real products, customers or secrets; use `example-key-…` for keys.
-- **Labels in examples:** write button and menu labels in sentence case ("Invite member"). Fabric shows labels as written.
+- **Labels in examples:** write button and menu labels in sentence case ("Invite member"). Ajrak shows labels as written.
 
 ## Examples
 
@@ -37,7 +37,7 @@ These rules cover the docs site (`apps/site/content/docs/`), package READMEs, JS
 
 ## Page templates
 
-Each docs page has frontmatter with `title` (the plain name: "Button", not "FabricButton"), `description` (one sentence saying what it is) and `nav`. The page starts with prose, not a heading.
+Each docs page has frontmatter with `title` (the plain name: "Button", not "AjrakButton"), `description` (one sentence saying what it is) and `nav`. The page starts with prose, not a heading.
 
 ### Component page
 
@@ -47,12 +47,12 @@ For components, primitives, advanced components, charts, form bindings and kit p
 ---
 title: Button
 description: A button for actions such as Save, Delete and Export.
-nav: Components/FabricButton
+nav: Components/AjrakButton
 ---
 
-import * as Stories from "…/FabricButton.stories";
+import * as Stories from "…/AjrakButton.stories";
 
-One or two sentences: what it is, and what Fabric adds to the MUI component.
+One or two sentences: what it is, and what Ajrak adds to the MUI component.
 When to use something else instead, with a link.
 
 <Example of={Stories.Default} />
@@ -60,7 +60,7 @@ When to use something else instead, with a link.
 ## <Feature>
 
 One section per feature or prop group the reader needs (variants, sizes,
-states, controlled use, a feature Fabric adds). Each: a short paragraph,
+states, controlled use, a feature Ajrak adds). Each: a short paragraph,
 then an example or a code sample.
 
 ## Accessibility
@@ -78,7 +78,7 @@ Only when there are some. See "Limitations" below.
 Built on MUI [`Button`](https://mui.com/material-ui/api/button/); every MUI
 prop works.
 
-<PropsTable of="FabricButton" />
+<PropsTable of="AjrakButton" />
 ```
 
 Leave out:
@@ -89,7 +89,7 @@ Leave out:
 
 ### Pattern page
 
-For whole pages in `@fabric-kit/patterns` and the example apps.
+For whole pages in `@ajrak/patterns` and the example apps.
 
 1. **Opening:** what the page is for, and the parts it is made of (with links).
 2. **Example:** the full page, then the smallest code that renders it. Patterns take rows, values and callbacks and never fetch, so the sample shows where the app's data goes.
@@ -122,7 +122,7 @@ The README is the package's page on npm.
 - Say what doesn't work or works only in part, plainly: "Renaming a node has no keyboard shortcut."
 - Link the issue that tracks it. No apology and no promised date.
 - If there is a workaround, give it.
-- If it's a gap Fabric means to close, it has an issue: add it to the [Known limitations](../apps/site/content/docs/foundations/known-limitations.mdx) page too, so every gap is listed in one place. What a component leaves out on purpose (one value, one line) stays on its own page.
+- If it's a gap Ajrak means to close, it has an issue: add it to the [Known limitations](../apps/site/content/docs/foundations/known-limitations.mdx) page too, so every gap is listed in one place. What a component leaves out on purpose (one value, one line) stays on its own page.
 
 ## Changesets and JSDoc
 

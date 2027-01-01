@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes go into the latest published minor version of each `@fabric-kit/*` package.
+Security fixes go into the latest published minor version of each `@ajrak/*` package.
 
 ## Reporting a vulnerability
 

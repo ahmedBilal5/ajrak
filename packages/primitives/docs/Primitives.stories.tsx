@@ -2,17 +2,17 @@ import { useTheme } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type React from "react";
 import {
-  FabricCenter,
-  FabricContainer,
-  FabricDivider,
-  FabricFlex,
-  FabricGrid,
-  FabricGrow,
-  FabricInline,
-  FabricSpacer,
-  FabricStack,
-  FabricSurface,
-  FabricText,
+  AjrakCenter,
+  AjrakContainer,
+  AjrakDivider,
+  AjrakFlex,
+  AjrakGrid,
+  AjrakGrow,
+  AjrakInline,
+  AjrakSpacer,
+  AjrakStack,
+  AjrakSurface,
+  AjrakText,
 } from "../src";
 
 /* Use vars.palette so inline styles respond to dark-mode class toggle */
@@ -138,56 +138,56 @@ const LayoutSection = () => {
   return (
     <>
       <Section
-        title="FabricFlex"
+        title="AjrakFlex"
         description="General-purpose flexbox container. Controls direction, gap, alignment, wrapping — all with token-based spacing."
-        code='<FabricFlex gap="md" align="center" direction="row">'
+        code='<AjrakFlex gap="md" align="center" direction="row">'
       >
-        <FabricFlex gap="sm" direction="column">
+        <AjrakFlex gap="sm" direction="column">
           <DemoBox label='gap="md" (row)'>
-            <FabricFlex gap="md" align="center">
+            <AjrakFlex gap="md" align="center">
               <Chip>Item 1</Chip>
               <Chip>Item 2</Chip>
               <Chip>Item 3</Chip>
-            </FabricFlex>
+            </AjrakFlex>
           </DemoBox>
           <DemoBox label='direction="column" gap="lg"'>
-            <FabricFlex direction="column" gap="lg">
+            <AjrakFlex direction="column" gap="lg">
               <Chip>Row A</Chip>
               <Chip>Row B</Chip>
-            </FabricFlex>
+            </AjrakFlex>
           </DemoBox>
           <DemoBox label='wrap={true} gap="sm"'>
-            <FabricFlex wrap gap="sm" sx={{ maxWidth: 280 }}>
+            <AjrakFlex wrap gap="sm" sx={{ maxWidth: 280 }}>
               {["Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta"].map((s) => (
                 <Chip key={s}>{s}</Chip>
               ))}
-            </FabricFlex>
+            </AjrakFlex>
           </DemoBox>
-        </FabricFlex>
+        </AjrakFlex>
       </Section>
 
       <Section
-        title="FabricStack"
-        description="Vertical stack (column direction) with token gap. Shorthand for FabricFlex direction=column."
-        code='<FabricStack gap="md" align="stretch">'
+        title="AjrakStack"
+        description="Vertical stack (column direction) with token gap. Shorthand for AjrakFlex direction=column."
+        code='<AjrakStack gap="md" align="stretch">'
       >
         <DemoBox label='gap="md"'>
-          <FabricStack gap="md">
+          <AjrakStack gap="md">
             <Chip>First</Chip>
             <Chip>Second</Chip>
             <Chip>Third</Chip>
-          </FabricStack>
+          </AjrakStack>
         </DemoBox>
       </Section>
 
       <Section
-        title="FabricInline"
+        title="AjrakInline"
         description="Horizontal flow that wraps automatically — ideal for tag lists, chips, and toolbars."
-        code='<FabricInline gap="sm">'
+        code='<AjrakInline gap="sm">'
       >
         <DemoBox label='gap="sm" (wraps at container edge)'>
-          <FabricInline gap="sm" sx={{ maxWidth: 320 }}>
-            {["React", "TypeScript", "MUI", "Storybook", "Fabric", "Tokens", "Design System"].map(
+          <AjrakInline gap="sm" sx={{ maxWidth: 320 }}>
+            {["React", "TypeScript", "MUI", "Storybook", "Ajrak", "Tokens", "Design System"].map(
               (tag) => (
                 <div
                   key={tag}
@@ -204,17 +204,17 @@ const LayoutSection = () => {
                 </div>
               ),
             )}
-          </FabricInline>
+          </AjrakInline>
         </DemoBox>
       </Section>
 
       <Section
-        title="FabricCenter"
+        title="AjrakCenter"
         description="Centers children both horizontally and vertically within its bounds."
-        code="<FabricCenter>"
+        code="<AjrakCenter>"
       >
         <DemoBox label="Centers both axes">
-          <FabricCenter sx={{ height: 100 }}>
+          <AjrakCenter sx={{ height: 100 }}>
             <div
               style={{
                 padding: "8px 24px",
@@ -226,17 +226,17 @@ const LayoutSection = () => {
             >
               Centered content
             </div>
-          </FabricCenter>
+          </AjrakCenter>
         </DemoBox>
       </Section>
 
       <Section
-        title="FabricGrid"
+        title="AjrakGrid"
         description="CSS Grid container with token-based gap and template shorthand props."
-        code='<FabricGrid columns="1fr 1fr 1fr" gap="md">'
+        code='<AjrakGrid columns="1fr 1fr 1fr" gap="md">'
       >
         <DemoBox label='columns="repeat(3, 1fr)" gap="sm"'>
-          <FabricGrid columns="repeat(3, 1fr)" gap="sm">
+          <AjrakGrid columns="repeat(3, 1fr)" gap="sm">
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <div
                 key={n}
@@ -253,32 +253,32 @@ const LayoutSection = () => {
                 Cell {n}
               </div>
             ))}
-          </FabricGrid>
+          </AjrakGrid>
         </DemoBox>
       </Section>
 
       <Section
-        title="FabricGrow & FabricSpacer"
-        description="FabricGrow fills available flex space (flex: 1). FabricSpacer creates fixed or flex-based whitespace."
-        code="<FabricSpacer flex /> or <FabricSpacer size=&quot;xl&quot; />"
+        title="AjrakGrow & AjrakSpacer"
+        description="AjrakGrow fills available flex space (flex: 1). AjrakSpacer creates fixed or flex-based whitespace."
+        code="<AjrakSpacer flex /> or <AjrakSpacer size=&quot;xl&quot; />"
       >
-        <FabricStack gap="sm">
-          <DemoBox label="FabricSpacer flex — pushes right">
-            <FabricFlex align="center">
+        <AjrakStack gap="sm">
+          <DemoBox label="AjrakSpacer flex — pushes right">
+            <AjrakFlex align="center">
               <div style={{ fontWeight: 600, color: "var(--mui-palette-text-primary)" }}>Logo</div>
-              <FabricSpacer flex />
+              <AjrakSpacer flex />
               <Chip>Sign In</Chip>
-            </FabricFlex>
+            </AjrakFlex>
           </DemoBox>
-          <DemoBox label='FabricSpacer size="xl" — fixed 24px gap'>
-            <FabricFlex align="center">
+          <DemoBox label='AjrakSpacer size="xl" — fixed 24px gap'>
+            <AjrakFlex align="center">
               <Chip>Before</Chip>
-              <FabricSpacer size="xl" />
+              <AjrakSpacer size="xl" />
               <Chip>After (24px gap)</Chip>
-            </FabricFlex>
+            </AjrakFlex>
           </DemoBox>
-          <DemoBox label="FabricGrow — fills remaining space">
-            <FabricFlex gap="sm">
+          <DemoBox label="AjrakGrow — fills remaining space">
+            <AjrakFlex gap="sm">
               <div
                 style={{
                   padding: 12,
@@ -290,7 +290,7 @@ const LayoutSection = () => {
               >
                 Fixed
               </div>
-              <FabricGrow
+              <AjrakGrow
                 sx={{
                   p: 1.5,
                   borderRadius: "6px",
@@ -301,7 +301,7 @@ const LayoutSection = () => {
                 }}
               >
                 Grows to fill
-              </FabricGrow>
+              </AjrakGrow>
               <div
                 style={{
                   padding: 12,
@@ -313,18 +313,18 @@ const LayoutSection = () => {
               >
                 Fixed
               </div>
-            </FabricFlex>
+            </AjrakFlex>
           </DemoBox>
-        </FabricStack>
+        </AjrakStack>
       </Section>
 
       <Section
-        title="FabricContainer"
+        title="AjrakContainer"
         description="Centered max-width container. Wraps MUI Container for page-level horizontal containment."
-        code="<FabricContainer maxWidth=&quot;md&quot;>"
+        code="<AjrakContainer maxWidth=&quot;md&quot;>"
       >
         <DemoBox label='maxWidth="sm"'>
-          <FabricContainer maxWidth="sm">
+          <AjrakContainer maxWidth="sm">
             <div
               style={{
                 padding: 16,
@@ -337,7 +337,7 @@ const LayoutSection = () => {
             >
               Content constrained to sm breakpoint
             </div>
-          </FabricContainer>
+          </AjrakContainer>
         </DemoBox>
       </Section>
     </>
@@ -353,15 +353,15 @@ const ContentSection = () => {
   return (
     <>
       <Section
-        title="FabricText"
+        title="AjrakText"
         description="Typography primitive with token-based sizing and composite text variants. Wraps MUI Typography."
-        code='<FabricText size="lg"> or <FabricText textVariant="headingMd">'
+        code='<AjrakText size="lg"> or <AjrakText textVariant="headingMd">'
       >
-        <FabricStack gap="sm">
+        <AjrakStack gap="sm">
           <DemoBox label="Size scale (xs → 4xl)">
-            <FabricStack gap="xs">
+            <AjrakStack gap="xs">
               {(["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"] as const).map((s) => (
-                <FabricFlex key={s} gap="sm" align="baseline">
+                <AjrakFlex key={s} gap="sm" align="baseline">
                   <code
                     style={{
                       width: 36,
@@ -372,13 +372,13 @@ const ContentSection = () => {
                   >
                     {s}
                   </code>
-                  <FabricText size={s}>The quick brown fox</FabricText>
-                </FabricFlex>
+                  <AjrakText size={s}>The quick brown fox</AjrakText>
+                </AjrakFlex>
               ))}
-            </FabricStack>
+            </AjrakStack>
           </DemoBox>
           <DemoBox label="Text variants">
-            <FabricStack gap="xs">
+            <AjrakStack gap="xs">
               {(
                 [
                   "headingLg",
@@ -391,7 +391,7 @@ const ContentSection = () => {
                   "uiMd",
                 ] as const
               ).map((v) => (
-                <FabricFlex key={v} gap="sm" align="baseline">
+                <AjrakFlex key={v} gap="sm" align="baseline">
                   <code
                     style={{
                       width: 90,
@@ -402,52 +402,52 @@ const ContentSection = () => {
                   >
                     {v}
                   </code>
-                  <FabricText textVariant={v}>The quick brown fox</FabricText>
-                </FabricFlex>
+                  <AjrakText textVariant={v}>The quick brown fox</AjrakText>
+                </AjrakFlex>
               ))}
-            </FabricStack>
+            </AjrakStack>
           </DemoBox>
           <DemoBox label="truncate">
             <div style={{ maxWidth: 240 }}>
-              <FabricText truncate>
+              <AjrakText truncate>
                 This text will be truncated with an ellipsis when it overflows the container width
-              </FabricText>
+              </AjrakText>
             </div>
           </DemoBox>
-        </FabricStack>
+        </AjrakStack>
       </Section>
 
       <Section
-        title="FabricSurface"
+        title="AjrakSurface"
         description="Semantic background container. Wraps MUI Paper with named variants."
-        code='<FabricSurface variant="outlined">'
+        code='<AjrakSurface variant="outlined">'
       >
-        <FabricFlex gap="md" wrap>
+        <AjrakFlex gap="md" wrap>
           {(["primary", "secondary", "outlined"] as const).map((v) => (
-            <FabricSurface key={v} variant={v} sx={{ p: 2.5, width: 180, borderRadius: "10px" }}>
+            <AjrakSurface key={v} variant={v} sx={{ p: 2.5, width: 180, borderRadius: "10px" }}>
               <code style={{ fontSize: 11, color: "var(--mui-palette-text-secondary)" }}>variant="{v}"</code>
-              <FabricText size="sm" sx={{ mt: 0.5 }}>
+              <AjrakText size="sm" sx={{ mt: 0.5 }}>
                 Content inside a {v} surface
-              </FabricText>
-            </FabricSurface>
+              </AjrakText>
+            </AjrakSurface>
           ))}
-        </FabricFlex>
+        </AjrakFlex>
       </Section>
 
       <Section
-        title="FabricDivider"
+        title="AjrakDivider"
         description="Horizontal rule with token-based vertical spacing. Wraps MUI Divider."
-        code='<FabricDivider spacing="md" />'
+        code='<AjrakDivider spacing="md" />'
       >
-        <FabricStack gap="sm">
+        <AjrakStack gap="sm">
           {(["none", "sm", "md", "lg", "xl"] as const).map((s) => (
             <DemoBox key={s} label={`spacing="${s}"`}>
-              <FabricText size="sm">Content above</FabricText>
-              <FabricDivider spacing={s} />
-              <FabricText size="sm">Content below</FabricText>
+              <AjrakText size="sm">Content above</AjrakText>
+              <AjrakDivider spacing={s} />
+              <AjrakText size="sm">Content below</AjrakText>
             </DemoBox>
           ))}
-        </FabricStack>
+        </AjrakStack>
       </Section>
     </>
   );
@@ -458,17 +458,17 @@ const ContentSection = () => {
 /* ------------------------------------------------------------------ */
 
 const propsData = [
-  { name: "FabricFlex", props: "gap · direction · align · justify · wrap", base: "Box" },
-  { name: "FabricStack", props: "gap · align · justify", base: "Box" },
-  { name: "FabricInline", props: "gap · align", base: "Box" },
-  { name: "FabricCenter", props: "(no custom props)", base: "Box" },
-  { name: "FabricGrow", props: "(flex: 1, minWidth: 0)", base: "Box" },
-  { name: "FabricSpacer", props: "size · flex", base: "Box" },
-  { name: "FabricGrid", props: "gap · columns · rows · align · justify", base: "Box" },
-  { name: "FabricContainer", props: "(MUI Container props)", base: "Container" },
-  { name: "FabricText", props: "size · textVariant · truncate", base: "Typography" },
-  { name: "FabricSurface", props: "variant", base: "Paper" },
-  { name: "FabricDivider", props: "spacing", base: "Divider" },
+  { name: "AjrakFlex", props: "gap · direction · align · justify · wrap", base: "Box" },
+  { name: "AjrakStack", props: "gap · align · justify", base: "Box" },
+  { name: "AjrakInline", props: "gap · align", base: "Box" },
+  { name: "AjrakCenter", props: "(no custom props)", base: "Box" },
+  { name: "AjrakGrow", props: "(flex: 1, minWidth: 0)", base: "Box" },
+  { name: "AjrakSpacer", props: "size · flex", base: "Box" },
+  { name: "AjrakGrid", props: "gap · columns · rows · align · justify", base: "Box" },
+  { name: "AjrakContainer", props: "(MUI Container props)", base: "Container" },
+  { name: "AjrakText", props: "size · textVariant · truncate", base: "Typography" },
+  { name: "AjrakSurface", props: "variant", base: "Paper" },
+  { name: "AjrakDivider", props: "spacing", base: "Divider" },
 ];
 
 const PropsReference = () => {
@@ -550,7 +550,7 @@ const PrimitivesPage = () => {
       >
         Low-level layout and content building blocks. Structure-first, token-driven, fully
         compatible with MUI's <code style={{ fontSize: 12 }}>sx</code> prop. Import from{" "}
-        <code style={{ fontSize: 12 }}>@fabric-kit/primitives</code>.
+        <code style={{ fontSize: 12 }}>@ajrak/primitives</code>.
       </p>
 
       <LayoutSection />

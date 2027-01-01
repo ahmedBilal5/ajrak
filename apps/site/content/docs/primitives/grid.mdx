@@ -1,22 +1,22 @@
 ---
 title: Grid
 description: A CSS grid container with responsive columns, rows and gaps from the spacing scale.
-nav: Primitives/FabricGrid
-replaces: [primitives-fabricgrid--docs, components-fabricgrid--overview]
+nav: Primitives/AjrakGrid
+replaces: [primitives-ajrakgrid--docs, components-ajrakgrid--overview]
 ---
 
-import * as Stories from "../../../../../packages/primitives/docs/FabricGrid.stories";
+import * as Stories from "../../../../../packages/primitives/docs/AjrakGrid.stories";
 
-`FabricGrid` is a CSS grid container: you describe the columns with CSS grid templates. For MUI's 12-column layout (`size={{ xs: 12, md: 6 }}`), use MUI's `Grid` from `@mui/material/Grid`; it picks up the Fabric theme.
+`AjrakGrid` is a CSS grid container: you describe the columns with CSS grid templates. For MUI's 12-column layout (`size={{ xs: 12, md: 6 }}`), use MUI's `Grid` from `@mui/material/Grid`; it picks up the Ajrak theme.
 
 ```tsx
-import { FabricGrid } from "@fabric-kit/primitives";
+import { AjrakGrid } from "@ajrak/primitives";
 
-<FabricGrid columns="1fr 1fr 1fr" gap="lg">
+<AjrakGrid columns="1fr 1fr 1fr" gap="lg">
   <Card />
   <Card />
   <Card />
-</FabricGrid>
+</AjrakGrid>
 ```
 
 <Example of={Stories.ThreeColumn} />
@@ -51,4 +51,4 @@ Screen readers and the Tab key follow the order in the code, not where the grid 
 
 Built on MUI [`Box`](https://mui.com/material-ui/api/box/) with `display: grid`, not on MUI's `Grid`.
 
-<PropsTable of="primitives/FabricGrid" />
+<PropsTable of="primitives/AjrakGrid" />

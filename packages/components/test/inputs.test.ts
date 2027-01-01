@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { describeAccept, matchesAccept, validateFiles } from "../src/FabricFileUpload/validate";
+import { describeAccept, matchesAccept, validateFiles } from "../src/AjrakFileUpload/validate";
 import {
   clampNumber,
   numberFormatter,
   parseNumberInput,
   stepNumber,
-} from "../src/FabricNumberField/numberFormat";
-import { scorePassword } from "../src/FabricPasswordField/strength";
-import { isE164, PHONE_COUNTRIES, parsePhone, toE164 } from "../src/FabricPhoneField/countries";
-import { addTags, splitTags } from "../src/FabricTagInput";
+} from "../src/AjrakNumberField/numberFormat";
+import { scorePassword } from "../src/AjrakPasswordField/strength";
+import { isE164, PHONE_COUNTRIES, parsePhone, toE164 } from "../src/AjrakPhoneField/countries";
+import { addTags, splitTags } from "../src/AjrakTagInput";
 
 describe("number field", () => {
   it("reads numbers typed in a locale", () => {

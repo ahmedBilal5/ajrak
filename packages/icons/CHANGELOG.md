@@ -1,4 +1,4 @@
-# @fabric-kit/icons
+# @ajrak/icons
 
 ## 0.9.0
 

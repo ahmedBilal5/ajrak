@@ -1,20 +1,20 @@
 ---
 title: Date and time picker
 description: Pick a date and a time of day together.
-nav: Advanced Components/FabricDateTimePicker/Overview
-replaces: [advanced-components-fabricdatetimepicker--overview]
+nav: Advanced Components/AjrakDateTimePicker/Overview
+replaces: [advanced-components-ajrakdatetimepicker--overview]
 ---
 
-import * as DateTimePickerStories from "../../../../../packages/advanced-components/date-picker/src/FabricDateTimePicker/FabricDateTimePicker.stories";
+import * as DateTimePickerStories from "../../../../../packages/advanced-components/date-picker/src/AjrakDateTimePicker/AjrakDateTimePicker.stories";
 
-`FabricDateTimePicker` picks a date and a time of day as one value. Its popup has a calendar beside hour, minute and second columns, with a readout of the time and an AM/PM toggle.
+`AjrakDateTimePicker` picks a date and a time of day as one value. Its popup has a calendar beside hour, minute and second columns, with a readout of the time and an AM/PM toggle.
 
-Use it for one moment: when a meeting starts, a cutoff, when something is scheduled to publish. Use something else for a date only ([FabricDatePicker](?path=/docs/advanced-components-fabricdatepicker--overview)), a time only ([FabricTimePicker](?path=/docs/advanced-components-fabrictimepicker--overview)) or a range ([FabricDateRangePicker](?path=/docs/advanced-components-fabricdaterangepicker--overview)).
+Use it for one moment: when a meeting starts, a cutoff, when something is scheduled to publish. Use something else for a date only ([AjrakDatePicker](?path=/docs/advanced-components-ajrakdatepicker--overview)), a time only ([AjrakTimePicker](?path=/docs/advanced-components-ajraktimepicker--overview)) or a range ([AjrakDateRangePicker](?path=/docs/advanced-components-ajrakdaterangepicker--overview)).
 
 <Example of={DateTimePickerStories.Default} />
 
 ```tsx snippet
-<FabricDateTimePicker label="Starts at" value={startsAt} onChange={setStartsAt} />
+<AjrakDateTimePicker label="Starts at" value={startsAt} onChange={setStartsAt} />
 ```
 
 ## How it behaves
@@ -45,6 +45,6 @@ Seconds show by default. Most scheduling only needs minutes: `withSeconds={false
 
 ## API
 
-Built on the free MUI X [`DateTimePicker`](https://mui.com/x/api/date-pickers/date-time-picker/), with Fabric's time panel in place of MUI's clock. Every MUI X prop works, except that `value` and `onChange` use plain dates.
+Built on the free MUI X [`DateTimePicker`](https://mui.com/x/api/date-pickers/date-time-picker/), with Ajrak's time panel in place of MUI's clock. Every MUI X prop works, except that `value` and `onChange` use plain dates.
 
-<PropsTable of="FabricDateTimePicker" />
+<PropsTable of="AjrakDateTimePicker" />

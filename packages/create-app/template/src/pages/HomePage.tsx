@@ -1,11 +1,7 @@
-import { FabricBarChart, FabricChartCard, FabricStatCard } from "@fabric-kit/charts";
-import { FabricButton, FabricMeter } from "@fabric-kit/components";
-import { spacing } from "@fabric-kit/design-tokens";
-import {
-  FabricDashboardGrid,
-  FabricDashboardItem,
-  FabricDashboardPage,
-} from "@fabric-kit/patterns";
+import { AjrakBarChart, AjrakChartCard, AjrakStatCard } from "@ajrak/charts";
+import { AjrakButton, AjrakMeter } from "@ajrak/components";
+import { spacing } from "@ajrak/design-tokens";
+import { AjrakDashboardGrid, AjrakDashboardItem, AjrakDashboardPage } from "@ajrak/patterns";
 import Box from "@mui/material/Box";
 import { useProjects } from "../data";
 import { href, routePath } from "../routes";
@@ -20,43 +16,43 @@ export function HomePage() {
   const spent = open.reduce((sum, p) => sum + p.spent, 0);
 
   return (
-    <FabricDashboardPage
+    <AjrakDashboardPage
       title="Home"
       description="How your projects are doing."
       actions={
-        <FabricButton variant="contained" href={href(routePath({ name: "project-new" }))}>
+        <AjrakButton variant="contained" href={href(routePath({ name: "project-new" }))}>
           New project
-        </FabricButton>
+        </AjrakButton>
       }
     >
-      <FabricDashboardGrid>
-        <FabricDashboardItem size="third">
-          <FabricStatCard
+      <AjrakDashboardGrid>
+        <AjrakDashboardItem size="third">
+          <AjrakStatCard
             label="Open projects"
             value={open.length}
             caption={`${projects.length - open.length} done`}
             href={href(routePath({ name: "projects" }))}
           />
-        </FabricDashboardItem>
-        <FabricDashboardItem size="third">
-          <FabricStatCard label="Budget of open projects" value={budget} valueFormat={usd} />
-        </FabricDashboardItem>
-        <FabricDashboardItem size="third">
-          <FabricStatCard
+        </AjrakDashboardItem>
+        <AjrakDashboardItem size="third">
+          <AjrakStatCard label="Budget of open projects" value={budget} valueFormat={usd} />
+        </AjrakDashboardItem>
+        <AjrakDashboardItem size="third">
+          <AjrakStatCard
             label="Spent so far"
             value={spent}
             valueFormat={usd}
             caption="On open projects"
           />
-        </FabricDashboardItem>
+        </AjrakDashboardItem>
 
-        <FabricDashboardItem size="twoThirds">
-          <FabricChartCard
+        <AjrakDashboardItem size="twoThirds">
+          <AjrakChartCard
             headingLevel="h2"
             title="Budget and spend"
             description="Open projects, USD"
           >
-            <FabricBarChart
+            <AjrakBarChart
               layout="horizontal"
               height={300}
               valueFormat={usd}
@@ -66,13 +62,13 @@ export function HomePage() {
                 { label: "Spent", data: open.map((p) => p.spent) },
               ]}
             />
-          </FabricChartCard>
-        </FabricDashboardItem>
-        <FabricDashboardItem size="third">
-          <FabricChartCard headingLevel="h2" title="Budget used" tableToggle={false}>
+          </AjrakChartCard>
+        </AjrakDashboardItem>
+        <AjrakDashboardItem size="third">
+          <AjrakChartCard headingLevel="h2" title="Budget used" tableToggle={false}>
             <Box sx={{ display: "grid", gap: `${spacing.xlsm}px`, pt: `${spacing.xs}px` }}>
               {open.slice(0, 4).map((p) => (
-                <FabricMeter
+                <AjrakMeter
                   key={p.id}
                   label={p.name}
                   value={p.spent}
@@ -81,9 +77,9 @@ export function HomePage() {
                 />
               ))}
             </Box>
-          </FabricChartCard>
-        </FabricDashboardItem>
-      </FabricDashboardGrid>
-    </FabricDashboardPage>
+          </AjrakChartCard>
+        </AjrakDashboardItem>
+      </AjrakDashboardGrid>
+    </AjrakDashboardPage>
   );
 }

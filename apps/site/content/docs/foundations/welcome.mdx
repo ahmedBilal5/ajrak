@@ -1,24 +1,24 @@
 ---
 title: Welcome
-description: Fabric is a free, open-source design system built on MUI.
+description: Ajrak is a free, open-source design system built on MUI.
 nav: Foundations/Welcome
 ---
 
-Fabric is a free, open-source design system built on MUI. It adds design tokens, a theme with light and dark modes, layout primitives, components with Fabric's defaults and extra props, styled versions of the free MUI X controls, form bindings, charts, and kits for whole features such as an app shell and a search palette.
+Ajrak is a free, open-source design system built on MUI. It adds design tokens, a theme with light and dark modes, layout primitives, components with Ajrak's defaults and extra props, styled versions of the free MUI X controls, form bindings, charts, and kits for whole features such as an app shell and a search palette.
 
-Fabric began as an internal design system used in production. This is its open-source rewrite.
+Ajrak began as an internal design system used in production. This is its open-source rewrite.
 
 ## Start
 
 Create an app with the starter:
 
 ```bash
-npm create @fabric-kit/app@latest
+npm create @ajrak/app@latest
 ```
 
 It sets up a Vite app with the theme, the app shell, a home page, a list page with its detail and form pages, and a settings page. See [what the starter includes](?path=/docs/examples-starter-app--overview).
 
-To add Fabric to an MUI app you already have, follow the [installation guide](?path=/docs/foundations-installation--docs). To see a larger app built only from Fabric, open the [example admin app](https://ahmedbilal5.github.io/fabric/admin/).
+To add Ajrak to an MUI app you already have, follow the [installation guide](?path=/docs/foundations-installation--docs). To see a larger app built only from Ajrak, open the [example admin app](https://ahmedbilal5.github.io/ajrak/admin/).
 
 ## Packages
 
@@ -26,23 +26,23 @@ Each package uses only the packages above it in this table. Hooks and Icons can 
 
 | Package | What it contains |
 | --- | --- |
-| `@fabric-kit/design-tokens` | Color, type, spacing, radii, shadows and motion as plain values. See [Design tokens](?path=/docs/foundations-design-tokens-overview--docs). |
-| `@fabric-kit/theme` | The MUI theme, with light and dark modes, and `createFabricTheme` for your brand. See [Theming](?path=/docs/foundations-theming--docs). |
-| `@fabric-kit/primitives` | Layout and text: Flex, Stack, Inline, Grid, Text, Surface and Divider. See [Primitives](?path=/docs/primitives--index). |
-| `@fabric-kit/components` | Components built on MUI's, with Fabric's defaults and extra props, such as a `loading` button and dialogs with an `actions` list. See [Button](?path=/docs/components-fabricbutton--overview). |
-| `@fabric-kit/datagrid`, `date-picker`, `tree-view` | The free MUI X data grid, date and time pickers and tree view, styled to match. See [Data grid](?path=/docs/advanced-components-fabricdatagrid--overview). |
-| `@fabric-kit/charts` | Bar, line, area, pie and sparkline charts on the free MUI X Charts, a chart card with a table view, and stat cards. See [Charts](?path=/docs/charts-introduction--overview). |
-| `@fabric-kit/forms` | React Hook Form bindings for every Fabric input, form sections and rows, an error summary, a save bar and a wizard. See [Forms](?path=/docs/forms-introduction--overview). |
-| `@fabric-kit/layout`, `global-search`, `chatbot`, `versioning`, `canvas-builder` | Kits: an app shell, a search palette, a chat panel, version history and a workflow canvas. See [Kits](?path=/docs/kits-overview--docs). |
-| `@fabric-kit/patterns` | Whole pages: list, detail, form, settings and dashboard pages, a filter bar, and not-found, forbidden, error and maintenance pages. See [System pages](?path=/docs/patterns-system-pages--docs). |
-| `@fabric-kit/hooks` | Disclosure, debounce, hotkey, clipboard and local-storage hooks, and locale-aware date, number and file-size formatting. See [Hooks and formatting](?path=/docs/foundations-hooks-and-formatting--docs). |
-| `@fabric-kit/icons` | Over 3,300 Material Symbols icons as MUI `SvgIcon` components. Every `@mui/icons-material` name is available too. See [Icons](?path=/docs/foundations-icons-overview--docs). |
-| `@fabric-kit/create-app` | The starter: `npm create @fabric-kit/app@latest`. |
+| `@ajrak/design-tokens` | Color, type, spacing, radii, shadows and motion as plain values. See [Design tokens](?path=/docs/foundations-design-tokens-overview--docs). |
+| `@ajrak/theme` | The MUI theme, with light and dark modes, and `createAjrakTheme` for your brand. See [Theming](?path=/docs/foundations-theming--docs). |
+| `@ajrak/primitives` | Layout and text: Flex, Stack, Inline, Grid, Text, Surface and Divider. See [Primitives](?path=/docs/primitives--index). |
+| `@ajrak/components` | Components built on MUI's, with Ajrak's defaults and extra props, such as a `loading` button and dialogs with an `actions` list. See [Button](?path=/docs/components-ajrakbutton--overview). |
+| `@ajrak/datagrid`, `date-picker`, `tree-view` | The free MUI X data grid, date and time pickers and tree view, styled to match. See [Data grid](?path=/docs/advanced-components-ajrakdatagrid--overview). |
+| `@ajrak/charts` | Bar, line, area, pie and sparkline charts on the free MUI X Charts, a chart card with a table view, and stat cards. See [Charts](?path=/docs/charts-introduction--overview). |
+| `@ajrak/forms` | React Hook Form bindings for every Ajrak input, form sections and rows, an error summary, a save bar and a wizard. See [Forms](?path=/docs/forms-introduction--overview). |
+| `@ajrak/layout`, `global-search`, `chatbot`, `versioning`, `canvas-builder` | Kits: an app shell, a search palette, a chat panel, version history and a workflow canvas. See [Kits](?path=/docs/kits-overview--docs). |
+| `@ajrak/patterns` | Whole pages: list, detail, form, settings and dashboard pages, a filter bar, and not-found, forbidden, error and maintenance pages. See [System pages](?path=/docs/patterns-system-pages--docs). |
+| `@ajrak/hooks` | Disclosure, debounce, hotkey, clipboard and local-storage hooks, and locale-aware date, number and file-size formatting. See [Hooks and formatting](?path=/docs/foundations-hooks-and-formatting--docs). |
+| `@ajrak/icons` | Over 3,300 Material Symbols icons as MUI `SvgIcon` components. Every `@mui/icons-material` name is available too. See [Icons](?path=/docs/foundations-icons-overview--docs). |
+| `@ajrak/create-app` | The starter: `npm create @ajrak/app@latest`. |
 
 ## How the packages behave
 
-- **Built on MUI.** A component built on an MUI component takes that component's props, including `sx`; its props table lists the ones it inherits. Plain MUI components work next to Fabric's and pick up the theme.
+- **Built on MUI.** A component built on an MUI component takes that component's props, including `sx`; its props table lists the ones it inherits. Plain MUI components work next to Ajrak's and pick up the theme.
 - **No backend.** Kits never call an API. Search, chat and version history take async functions, so they work with REST, GraphQL or anything else.
-- **Free.** Fabric is MIT licensed and uses only the free MUI packages. It needs no license key.
+- **Free.** Ajrak is MIT licensed and uses only the free MUI packages. It needs no license key.
 
-For what Fabric doesn't do yet, see [Known limitations](?path=/docs/foundations-known-limitations--docs).
+For what Ajrak doesn't do yet, see [Known limitations](?path=/docs/foundations-known-limitations--docs).

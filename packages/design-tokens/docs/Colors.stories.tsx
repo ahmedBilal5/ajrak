@@ -9,7 +9,7 @@ import {
   statusText,
   surface,
   text,
-} from "@fabric-kit/design-tokens";
+} from "@ajrak/design-tokens";
 import type React from "react";
 import { useState } from "react";
 
@@ -184,8 +184,8 @@ const ColorsPage = () => (
         lineHeight: 1.6,
       }}
     >
-      Semantic color tokens for Fabric. Import from{" "}
-      <code style={{ fontSize: 12 }}>@fabric-kit/design-tokens</code>. Each swatch shows the light
+      Semantic color tokens for Ajrak. Import from{" "}
+      <code style={{ fontSize: 12 }}>@ajrak/design-tokens</code>. Each swatch shows the light
       value on top and the dark-mode override below. Click any value to copy.
     </p>
     <div

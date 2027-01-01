@@ -1,17 +1,17 @@
 ---
 title: Tag
 description: A compact, square-cornered label for metadata, categories and versions.
-nav: Components/FabricTag/Overview
-replaces: [components-fabrictag--overview]
+nav: Components/AjrakTag/Overview
+replaces: [components-ajraktag--overview]
 ---
 
-import * as TagStories from "../../../../../packages/components/src/FabricTag/FabricTag.stories";
+import * as TagStories from "../../../../../packages/components/src/AjrakTag/AjrakTag.stories";
 
-`FabricTag` is a small label with square corners for categories, keywords, statuses and versions. It's built on MUI's `Chip` with four styles of its own. For filters and pill-shaped labels, use [FabricChip](?path=/docs/components-fabricchip--overview); for a status in a table column, [FabricStatus](?path=/docs/components-fabricstatus--overview).
+`AjrakTag` is a small label with square corners for categories, keywords, statuses and versions. It's built on MUI's `Chip` with four styles of its own. For filters and pill-shaped labels, use [AjrakChip](?path=/docs/components-ajrakchip--overview); for a status in a table column, [AjrakStatus](?path=/docs/components-ajrakstatus--overview).
 
 ```tsx snippet
-<FabricTag label="Billing" />
-<FabricTag variant="indicator" color="running" label="Running" />
+<AjrakTag label="Billing" />
+<AjrakTag variant="indicator" color="running" label="Running" />
 ```
 
 <Example of={TagStories.Default} />
@@ -55,6 +55,6 @@ import * as TagStories from "../../../../../packages/components/src/FabricTag/Fa
 
 ## API
 
-Built on MUI [`Chip`](https://mui.com/material-ui/api/chip/); every MUI prop works except `size`, `avatar` and `icon`, and Fabric's own `variant` and `color`.
+Built on MUI [`Chip`](https://mui.com/material-ui/api/chip/); every MUI prop works except `size`, `avatar` and `icon`, and Ajrak's own `variant` and `color`.
 
-<PropsTable of="FabricTag" />
+<PropsTable of="AjrakTag" />

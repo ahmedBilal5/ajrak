@@ -205,7 +205,7 @@ export function describeTrend(
   return `From ${format(first)} to ${format(last)}, ${move}. Low ${format(Math.min(...values))}, high ${format(Math.max(...values))}.`;
 }
 
-/** A pie slice before Fabric folds the smallest ones together. */
+/** A pie slice before Ajrak folds the smallest ones together. */
 export interface FoldableSlice {
   id?: string | number;
   label?: string;

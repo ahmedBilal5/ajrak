@@ -1,20 +1,20 @@
 ---
 title: Installation
-description: Add Fabric to a React app, or start a new app with the starter.
+description: Add Ajrak to a React app, or start a new app with the starter.
 nav: Foundations/Installation
 ---
 
-Install the Fabric packages you need and their peer dependencies (React, MUI and Emotion), then wrap your app in `FabricDesignSystemProvider`.
+Install the Ajrak packages you need and their peer dependencies (React, MUI and Emotion), then wrap your app in `AjrakDesignSystemProvider`.
 
 ## Start a new app
 
 The starter does every step on this page for you, and adds the app shell, a home page, a list page with its detail and form pages, and a settings page:
 
 ```bash
-npm create @fabric-kit/app@latest my-app
+npm create @ajrak/app@latest my-app
 ```
 
-See [Starter app](?path=/docs/examples-starter-app--overview) for what it includes. The rest of this page adds Fabric to an app you already have.
+See [Starter app](?path=/docs/examples-starter-app--overview) for what it includes. The rest of this page adds Ajrak to an app you already have.
 
 ## Requirements
 
@@ -26,16 +26,16 @@ See [Starter app](?path=/docs/examples-starter-app--overview) for what it includ
 | Emotion | 11 |
 | TypeScript (optional) | 5.5 or newer |
 
-Fabric uses only the free, MIT-licensed MUI packages, so it needs no MUI X license key. For what Fabric doesn't do yet, see [Known limitations](?path=/docs/foundations-known-limitations--docs).
+Ajrak uses only the free, MIT-licensed MUI packages, so it needs no MUI X license key. For what Ajrak doesn't do yet, see [Known limitations](?path=/docs/foundations-known-limitations--docs).
 
 ## Version policy
 
-- Fabric supports one MUI major version at a time. Today that's MUI 9 and MUI X 9, with React 18.2 or 19.
-- Support for a new MUI major ships as a new Fabric major. Only the latest Fabric major gets fixes.
-- All `@fabric-kit` packages share one version number, and every release moves all of them, changed or not. Install the same version of each.
+- Ajrak supports one MUI major version at a time. Today that's MUI 9 and MUI X 9, with React 18.2 or 19.
+- Support for a new MUI major ships as a new Ajrak major. Only the latest Ajrak major gets fixes.
+- All `@ajrak` packages share one version number, and every release moves all of them, changed or not. Install the same version of each.
 - Before 1.0, a minor release (0.4 to 0.5) can contain breaking changes, and its changelog says what to change. A range such as `^0.4.0` installs only 0.4 releases, so a breaking minor arrives only when you upgrade. From 1.0, breaking changes come only in a major release.
-- Each package's changes are in its `CHANGELOG.md` and on the [releases page](https://github.com/ahmedBilal5/fabric/releases).
-- An app on MUI 5, 6 or 7 upgrades to MUI 9 first, one major at a time, with MUI's [migration guides](https://mui.com/material-ui/migration/upgrade-to-v9/), then adds Fabric.
+- Each package's changes are in its `CHANGELOG.md` and on the [releases page](https://github.com/ahmedBilal5/ajrak/releases).
+- An app on MUI 5, 6 or 7 upgrades to MUI 9 first, one major at a time, with MUI's [migration guides](https://mui.com/material-ui/migration/upgrade-to-v9/), then adds Ajrak.
 
 ## 1. Install the core
 
@@ -43,26 +43,26 @@ The core is the theme, the components and the icons. React, MUI and Emotion are 
 
 ```bash
 # pnpm
-pnpm add @fabric-kit/theme @fabric-kit/components @fabric-kit/icons \
+pnpm add @ajrak/theme @ajrak/components @ajrak/icons \
   @mui/material @mui/icons-material \
   @emotion/react @emotion/styled
 
 # npm
-npm install @fabric-kit/theme @fabric-kit/components @fabric-kit/icons \
+npm install @ajrak/theme @ajrak/components @ajrak/icons \
   @mui/material @mui/icons-material \
   @emotion/react @emotion/styled
 
 # yarn
-yarn add @fabric-kit/theme @fabric-kit/components @fabric-kit/icons \
+yarn add @ajrak/theme @ajrak/components @ajrak/icons \
   @mui/material @mui/icons-material \
   @emotion/react @emotion/styled
 ```
 
-`@fabric-kit/components` installs the primitives, design tokens and hooks packages with it.
+`@ajrak/components` installs the primitives, design tokens and hooks packages with it.
 
 ## 2. Load the fonts
 
-Fabric's theme uses [Geist](https://vercel.com/font) and Geist Mono. Load them once at your app's entry point:
+Ajrak's theme uses [Geist](https://vercel.com/font) and Geist Mono. Load them once at your app's entry point:
 
 ```bash
 pnpm add @fontsource/geist @fontsource/geist-mono
@@ -80,41 +80,41 @@ To use another font, set it in the theme (see [Theming](?path=/docs/foundations-
 
 ## 3. Add the provider
 
-`FabricDesignSystemProvider` applies the theme and MUI's `CssBaseline`, and manages light and dark mode. The mode follows the operating system until the user chooses one, and the browser keeps the choice.
+`AjrakDesignSystemProvider` applies the theme and MUI's `CssBaseline`, and manages light and dark mode. The mode follows the operating system until the user chooses one, and the browser keeps the choice.
 
 ```tsx
 // main.tsx
 import { createRoot } from 'react-dom/client';
-import { FabricDesignSystemProvider } from '@fabric-kit/theme';
+import { AjrakDesignSystemProvider } from '@ajrak/theme';
 import { App } from './App';
 
 createRoot(document.getElementById('root')!).render(
-  <FabricDesignSystemProvider>
+  <AjrakDesignSystemProvider>
     <App />
-  </FabricDesignSystemProvider>,
+  </AjrakDesignSystemProvider>,
 );
 ```
 
 ## 4. Use a component
 
 ```tsx
-import { FabricButton, FabricTextField } from '@fabric-kit/components';
-import { FabricStack } from '@fabric-kit/primitives';
-import SendIcon from '@fabric-kit/icons/Send';
+import { AjrakButton, AjrakTextField } from '@ajrak/components';
+import { AjrakStack } from '@ajrak/primitives';
+import SendIcon from '@ajrak/icons/Send';
 
 export function App() {
   return (
-    <FabricStack gap="md" sx={{ p: 4, maxWidth: 360 }}>
-      <FabricTextField label="Email" type="email" />
-      <FabricButton variant="contained" endIcon={<SendIcon />}>
+    <AjrakStack gap="md" sx={{ p: 4, maxWidth: 360 }}>
+      <AjrakTextField label="Email" type="email" />
+      <AjrakButton variant="contained" endIcon={<SendIcon />}>
         Invite
-      </FabricButton>
-    </FabricStack>
+      </AjrakButton>
+    </AjrakStack>
   );
 }
 ```
 
-A Fabric component built on an MUI component takes that component's props, including `sx`. Plain MUI components work next to Fabric's and pick up the same theme.
+A Ajrak component built on an MUI component takes that component's props, including `sx`. Plain MUI components work next to Ajrak's and pick up the same theme.
 
 ## Add more packages
 
@@ -122,21 +122,21 @@ Install only the packages you use. The table lists the peer dependencies each on
 
 | Package | What it adds | Extra peers |
 | --- | --- | --- |
-| `@fabric-kit/layout` | App shell, top bar, sidebar, banner, footer, notifications | none |
-| `@fabric-kit/datagrid` | Styled MUI X Data Grid (free tier) | `@mui/x-data-grid` |
-| `@fabric-kit/date-picker` | Date, time, date-time and date-range pickers | `@mui/x-date-pickers` |
-| `@fabric-kit/tree-view` | Styled MUI X Tree View | `@mui/x-tree-view` |
-| `@fabric-kit/charts` | Bar, line, area, pie and sparkline charts, chart cards and stat cards | `@mui/x-charts` |
-| `@fabric-kit/forms` | React Hook Form bindings for every input, form layout, a wizard | `react-hook-form`, `zod`, `@mui/x-date-pickers` |
-| `@fabric-kit/patterns` | Whole pages: list, detail, form, settings, dashboard and system pages | `@mui/x-data-grid`, `@mui/x-date-pickers`, `react-hook-form`, `zod` |
-| `@fabric-kit/hooks` | Disclosure, debounce, hotkey, clipboard and local-storage hooks; date, number and file-size formatting | none |
-| `@fabric-kit/global-search` | Grouped search palette and a results page | `@mui/x-data-grid` |
-| `@fabric-kit/chatbot` | A chat panel that streams replies from your backend | none |
-| `@fabric-kit/versioning` | Version history drawer | `@mui/lab` |
-| `@fabric-kit/canvas-builder` | Node-based workflow canvas | `@xyflow/react`, `react-dnd` |
+| `@ajrak/layout` | App shell, top bar, sidebar, banner, footer, notifications | none |
+| `@ajrak/datagrid` | Styled MUI X Data Grid (free tier) | `@mui/x-data-grid` |
+| `@ajrak/date-picker` | Date, time, date-time and date-range pickers | `@mui/x-date-pickers` |
+| `@ajrak/tree-view` | Styled MUI X Tree View | `@mui/x-tree-view` |
+| `@ajrak/charts` | Bar, line, area, pie and sparkline charts, chart cards and stat cards | `@mui/x-charts` |
+| `@ajrak/forms` | React Hook Form bindings for every input, form layout, a wizard | `react-hook-form`, `zod`, `@mui/x-date-pickers` |
+| `@ajrak/patterns` | Whole pages: list, detail, form, settings, dashboard and system pages | `@mui/x-data-grid`, `@mui/x-date-pickers`, `react-hook-form`, `zod` |
+| `@ajrak/hooks` | Disclosure, debounce, hotkey, clipboard and local-storage hooks; date, number and file-size formatting | none |
+| `@ajrak/global-search` | Grouped search palette and a results page | `@mui/x-data-grid` |
+| `@ajrak/chatbot` | A chat panel that streams replies from your backend | none |
+| `@ajrak/versioning` | Version history drawer | `@mui/lab` |
+| `@ajrak/canvas-builder` | Node-based workflow canvas | `@xyflow/react`, `react-dnd` |
 
 ```bash
-pnpm add @fabric-kit/layout @fabric-kit/datagrid @mui/x-data-grid
+pnpm add @ajrak/layout @ajrak/datagrid @mui/x-data-grid
 ```
 
 The data grid, charts and date pickers are the heaviest parts of an app. See [Bundle size](?path=/docs/foundations-bundle-size--docs) for how to load them only on the pages that use them.
@@ -146,11 +146,11 @@ The data grid, charts and date pickers are the heaviest parts of an app. See [Bu
 Import each icon from its own path. Only the icons you import are bundled.
 
 ```tsx
-import Bookmark from '@fabric-kit/icons/Bookmark';
-import DeleteOutlined from '@fabric-kit/icons/DeleteOutlined';
+import Bookmark from '@ajrak/icons/Bookmark';
+import DeleteOutlined from '@ajrak/icons/DeleteOutlined';
 ```
 
-Every `@mui/icons-material` name also exists under `@fabric-kit/icons/`, so you can change an import path without renaming the icon. Where Fabric has its own icon with that name, you get Fabric's.
+Every `@mui/icons-material` name also exists under `@ajrak/icons/`, so you can change an import path without renaming the icon. Where Ajrak has its own icon with that name, you get Ajrak's.
 
 ## Framework notes
 
@@ -169,10 +169,10 @@ pnpm add @mui/material-nextjs @emotion/cache
 ```tsx
 // app/providers.tsx
 'use client';
-import { FabricDesignSystemProvider } from '@fabric-kit/theme';
+import { AjrakDesignSystemProvider } from '@ajrak/theme';
 
 export function Providers({ children }: { children: React.ReactNode }) {
-  return <FabricDesignSystemProvider>{children}</FabricDesignSystemProvider>;
+  return <AjrakDesignSystemProvider>{children}</AjrakDesignSystemProvider>;
 }
 ```
 
@@ -186,7 +186,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <InitColorSchemeScript attribute="class" modeStorageKey="fabric-theme-mode" />
+        <InitColorSchemeScript attribute="class" modeStorageKey="ajrak-theme-mode" />
         <AppRouterCacheProvider>
           <Providers>{children}</Providers>
         </AppRouterCacheProvider>
@@ -198,24 +198,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 `InitColorSchemeScript` sets the light or dark class before the page paints, so dark-mode users don't see a flash of the light theme. Use the `AppRouterCacheProvider` import that matches your Next.js version (see MUI's [Next.js guide](https://mui.com/material-ui/integrations/nextjs/)).
 
-Fabric's interactive components use hooks, so render them from Client Components (files with `'use client'`).
+Ajrak's interactive components use hooks, so render them from Client Components (files with `'use client'`).
 
 ### Other frameworks
 
-Follow MUI's setup for your framework, then add `FabricDesignSystemProvider` as in step 3.
+Follow MUI's setup for your framework, then add `AjrakDesignSystemProvider` as in step 3.
 
 ## Dark mode
 
-The mode follows the operating system until the user chooses one. `useThemeMode()` returns the chosen `mode` (`'light'`, `'dark'` or `'system'`), the `resolvedMode` shown (`'light'` or `'dark'`) and `setMode`. `FabricThemeModeSwitcher` is an icon button that moves through light, dark and system.
+The mode follows the operating system until the user chooses one. `useThemeMode()` returns the chosen `mode` (`'light'`, `'dark'` or `'system'`), the `resolvedMode` shown (`'light'` or `'dark'`) and `setMode`. `AjrakThemeModeSwitcher` is an icon button that moves through light, dark and system.
 
 ```tsx
-import { FabricThemeModeSwitcher, useThemeMode } from '@fabric-kit/theme';
+import { AjrakThemeModeSwitcher, useThemeMode } from '@ajrak/theme';
 
 function ModeControls() {
   const { mode, setMode } = useThemeMode();
   return (
     <>
-      <FabricThemeModeSwitcher />
+      <AjrakThemeModeSwitcher />
       <button type="button" onClick={() => setMode('system')} disabled={mode === 'system'}>
         Follow the system
       </button>
@@ -230,8 +230,30 @@ To start in a fixed mode, pass `defaultMode="light"` or `"dark"` to the provider
 
 | Symptom | Fix |
 | --- | --- |
-| Components look like plain MUI | Make sure they render inside `FabricDesignSystemProvider`. |
+| Components look like plain MUI | Make sure they render inside `AjrakDesignSystemProvider`. |
 | Text falls back to a system font | Load the Geist fonts (step 2) or set your own font in the theme. |
 | "Invalid hook call" or two copies of React or MUI | Your bundler resolved two versions. Install the peers in your app (step 1) and dedupe (`pnpm dedupe`, `npm dedupe`). |
 | A flash of light theme on load (SSR) | Add `InitColorSchemeScript` as shown in the Next.js notes. |
 | `Module not found: @mui/x-date-pickers` | Install the peer listed for the package you added. |
+
+## Moving from Fabric
+
+Ajrak was called Fabric until 0.10, and its packages were published as `@fabric-kit/*`. Those packages are deprecated and get no more releases. The code is the same; only the names changed:
+
+| Was | Now |
+| --- | --- |
+| `@fabric-kit/components` (and every other package) | `@ajrak/components` |
+| `npm create @fabric-kit/app` | `npm create @ajrak/app` |
+| `FabricButton`, `FabricDataGrid`, … | `AjrakButton`, `AjrakDataGrid`, … |
+| `createFabricTheme`, `fabricTheme`, `useFabricX` | `createAjrakTheme`, `ajrakTheme`, `useAjrakX` |
+| CSS classes and variables starting with `Fabric` or `--fabric-` | `Ajrak` and `--ajrak-` |
+| The saved light/dark choice, `fabric-theme-mode` in local storage | `ajrak-theme-mode` |
+
+To move an app, rename in `package.json` and your source files, then check the diff:
+
+```bash
+grep -rlE 'fabric-kit|Fabric|fabric[A-Z]' package.json src \
+  | xargs perl -pi -e 's#\@fabric-kit/#\@ajrak/#g; s/Fabric/Ajrak/g; s/fabric([A-Z])/ajrak$1/g'
+```
+
+Set each `@ajrak` package in `package.json` to the latest version (the first is 0.10.0), then install. The light/dark choice is saved under a new key, so each user sees the default mode once.

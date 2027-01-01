@@ -3,9 +3,9 @@
  * category are read from `logos/` (multi-color brand marks), all others from `svg/`.
  *
  * Output: one `dist/<Name>.js` per icon, mirroring the `@mui/icons-material/<Name>` paths of the
- * installed MUI version. Fabric icons are `createSvgIcon` components; every other MUI icon is a
- * stub that re-exports MUI's. A Fabric icon replaces the MUI icon of the same name and its
- * Outlined/Rounded/Sharp/TwoTone variants. `dist/index.js` exports the Fabric set only.
+ * installed MUI version. Ajrak icons are `createSvgIcon` components; every other MUI icon is a
+ * stub that re-exports MUI's. A Ajrak icon replaces the MUI icon of the same name and its
+ * Outlined/Rounded/Sharp/TwoTone variants. `dist/index.js` exports the Ajrak set only.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -160,7 +160,7 @@ for (const [category, names] of Object.entries(manifest)) {
   }
 }
 
-// Fabric variants: a Fabric `N` also replaces MUI's `N<Variant>` unless Fabric defines that itself.
+// Ajrak variants: a Ajrak `N` also replaces MUI's `N<Variant>` unless Ajrak defines that itself.
 const written = new Set(icons);
 const muiSet = new Set(muiNames);
 const lowerWritten = new Set(icons.map((n) => n.toLowerCase()));
@@ -180,8 +180,8 @@ let stubs = 0;
 for (const name of muiNames) {
   if (written.has(name)) continue;
   if (lowerWritten.has(name.toLowerCase())) {
-    // Differs only by case from a Fabric icon (e.g. Addchart vs AddChart); Fabric wins.
-    console.warn(`Skipped MUI icon ${name}: case-insensitive clash with a Fabric icon`);
+    // Differs only by case from a Ajrak icon (e.g. Addchart vs AddChart); Ajrak wins.
+    console.warn(`Skipped MUI icon ${name}: case-insensitive clash with a Ajrak icon`);
     continue;
   }
   writeFileSync(
@@ -209,25 +209,25 @@ for (const [category, names] of Object.entries(categories)) {
   );
 }
 writeFileSync(
-  join(dist, "fabric-icons.js"),
-  `export const fabricIconCategories = ${JSON.stringify(categories)};\n`,
+  join(dist, "ajrak-icons.js"),
+  `export const ajrakIconCategories = ${JSON.stringify(categories)};\n`,
 );
 writeFileSync(
-  join(dist, "fabric-icons.d.ts"),
-  "export declare const fabricIconCategories: Record<string, string[]>;\n",
+  join(dist, "ajrak-icons.d.ts"),
+  "export declare const ajrakIconCategories: Record<string, string[]>;\n",
 );
 const loaders = Object.keys(categories)
   .map((c) => `  ${JSON.stringify(c)}: () => import("./categories/${slug(c)}.js"),`)
   .join("\n");
 writeFileSync(
-  join(dist, "fabric-icon-loaders.js"),
-  `export const fabricIconLoaders = {\n${loaders}\n};\n`,
+  join(dist, "ajrak-icon-loaders.js"),
+  `export const ajrakIconLoaders = {\n${loaders}\n};\n`,
 );
 writeFileSync(
-  join(dist, "fabric-icon-loaders.d.ts"),
+  join(dist, "ajrak-icon-loaders.d.ts"),
   `import type { ComponentType } from "react";
 import type { SvgIconProps } from "@mui/material/SvgIcon";
-export declare const fabricIconLoaders: Record<
+export declare const ajrakIconLoaders: Record<
   string,
   () => Promise<Record<string, ComponentType<SvgIconProps>>>
 >;
@@ -235,5 +235,5 @@ export declare const fabricIconLoaders: Record<
 );
 
 console.log(
-  `Generated ${icons.length} Fabric icons, ${variantOverrides} variant overrides, ${stubs} MUI stubs.`,
+  `Generated ${icons.length} Ajrak icons, ${variantOverrides} variant overrides, ${stubs} MUI stubs.`,
 );

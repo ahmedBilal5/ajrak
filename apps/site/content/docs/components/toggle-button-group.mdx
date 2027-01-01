@@ -1,16 +1,16 @@
 ---
 title: Toggle button group
 description: A segmented control for picking one view or option, or several.
-nav: Components/FabricToggleButtonGroup/Overview
-replaces: [components-fabrictogglebuttongroup--overview]
+nav: Components/AjrakToggleButtonGroup/Overview
+replaces: [components-ajraktogglebuttongroup--overview]
 ---
 
-import * as ToggleStories from "../../../../../packages/components/src/FabricToggleButtonGroup/FabricToggleButtonGroup.stories";
+import * as ToggleStories from "../../../../../packages/components/src/AjrakToggleButtonGroup/AjrakToggleButtonGroup.stories";
 
-`FabricToggleButtonGroup` is a row of buttons where one, or several, are pressed: grid or list view, bold and italic, include or exclude. It's MUI's `ToggleButtonGroup` with an `items` list and single choice by default. For a choice in a form, use [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview); to switch between sections of a page, [FabricTabs](?path=/docs/components-fabrictabs--overview).
+`AjrakToggleButtonGroup` is a row of buttons where one, or several, are pressed: grid or list view, bold and italic, include or exclude. It's MUI's `ToggleButtonGroup` with an `items` list and single choice by default. For a choice in a form, use [AjrakRadioGroup](?path=/docs/components-ajrakradiogroup--overview); to switch between sections of a page, [AjrakTabs](?path=/docs/components-ajraktabs--overview).
 
 ```tsx snippet
-<FabricToggleButtonGroup
+<AjrakToggleButtonGroup
   aria-label="View"
   value={view}
   onChange={(_event, next) => next !== null && setView(next)}
@@ -59,4 +59,4 @@ Each item has a `value`, and a `label`, an `icon` or both. An icon-only item nee
 
 Built on MUI [`ToggleButtonGroup`](https://mui.com/material-ui/api/toggle-button-group/); every MUI prop works.
 
-<PropsTable of="FabricToggleButtonGroup" />
+<PropsTable of="AjrakToggleButtonGroup" />

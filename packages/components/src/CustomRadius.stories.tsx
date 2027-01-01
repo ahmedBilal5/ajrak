@@ -1,27 +1,27 @@
-import { createFabricTheme } from "@fabric-kit/theme";
+import { createAjrakTheme } from "@ajrak/theme";
 import CardContent from "@mui/material/CardContent";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
-import { FabricAlert } from "./FabricAlert";
-import { FabricButton } from "./FabricButton";
-import { FabricCard } from "./FabricCard";
-import { FabricSwitch } from "./FabricSwitch";
-import { FabricTag } from "./FabricTag";
-import { FabricTextField } from "./FabricTextField/FabricTextField";
-import { FabricToggleButtonGroup } from "./FabricToggleButtonGroup";
+import { AjrakAlert } from "./AjrakAlert";
+import { AjrakButton } from "./AjrakButton";
+import { AjrakCard } from "./AjrakCard";
+import { AjrakSwitch } from "./AjrakSwitch";
+import { AjrakTag } from "./AjrakTag";
+import { AjrakTextField } from "./AjrakTextField/AjrakTextField";
+import { AjrakToggleButtonGroup } from "./AjrakToggleButtonGroup";
 
-/** Components drawn with the story's theme. Each story sets `shape.borderRadius` through `parameters.fabricTheme`. */
+/** Components drawn with the story's theme. Each story sets `shape.borderRadius` through `parameters.ajrakTheme`. */
 function Corners() {
   return (
     <div style={{ display: "grid", gap: 16, maxWidth: 420 }}>
-        <FabricCard variant="outlined">
+        <AjrakCard variant="outlined">
           <CardContent>Plan renews on May 1.</CardContent>
-        </FabricCard>
-        <FabricTextField label="Company" defaultValue="Acme" />
-        <FabricAlert subVariant="completeSuccess" title="Payment received">
+        </AjrakCard>
+        <AjrakTextField label="Company" defaultValue="Acme" />
+        <AjrakAlert subVariant="completeSuccess" title="Payment received">
           Thanks for your order.
-        </FabricAlert>
-        <FabricToggleButtonGroup
+        </AjrakAlert>
+        <AjrakToggleButtonGroup
           aria-label="Billing period"
           value="month"
           items={[
@@ -30,9 +30,9 @@ function Corners() {
           ]}
         />
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <FabricButton variant="contained">Upgrade</FabricButton>
-          <FabricTag label="Paid" />
-          <FabricSwitch label="Auto-renew" defaultChecked />
+          <AjrakButton variant="contained">Upgrade</AjrakButton>
+          <AjrakTag label="Paid" />
+          <AjrakSwitch label="Auto-renew" defaultChecked />
         </div>
       </div>
   );
@@ -66,9 +66,9 @@ function corners(canvasElement: HTMLElement) {
   };
 }
 
-/** Fabric's default base of 4px: corners match the `radii` tokens, as before the scale. */
+/** Ajrak's default base of 4px: corners match the `radii` tokens, as before the scale. */
 export const Default: Story = {
-  parameters: { fabricTheme: createFabricTheme({ shape: { borderRadius: 4 } }) },
+  parameters: { ajrakTheme: createAjrakTheme({ shape: { borderRadius: 4 } }) },
   play: async ({ canvasElement }) => {
     await expect(corners(canvasElement)).toEqual({
       button: "4px",
@@ -83,7 +83,7 @@ export const Default: Story = {
 
 /** A base of 12px: every corner scales by 3, and the switch track stays a pill. */
 export const Rounded: Story = {
-  parameters: { fabricTheme: createFabricTheme({ shape: { borderRadius: 12 } }) },
+  parameters: { ajrakTheme: createAjrakTheme({ shape: { borderRadius: 12 } }) },
   play: async ({ canvasElement }) => {
     await expect(corners(canvasElement)).toEqual({
       button: "12px",
@@ -98,7 +98,7 @@ export const Rounded: Story = {
 
 /** A base of 0: square corners everywhere except pills. */
 export const Square: Story = {
-  parameters: { fabricTheme: createFabricTheme({ shape: { borderRadius: 0 } }) },
+  parameters: { ajrakTheme: createAjrakTheme({ shape: { borderRadius: 0 } }) },
   play: async ({ canvasElement }) => {
     await expect(corners(canvasElement)).toEqual({
       button: "0px",

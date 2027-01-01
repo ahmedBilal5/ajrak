@@ -7,10 +7,10 @@ replaces: [charts-introduction--overview]
 
 import * as Stories from "../../../../../packages/advanced-components/charts/docs/Overview.stories";
 
-`@fabric-kit/charts` gives you bar, line, area, pie and sparkline charts, a card to frame them, and stat cards for key numbers. They're built on the free, MIT-licensed tier of [MUI X Charts](https://mui.com/x/react-charts/), and take their colors from the theme, so brand themes and dark mode apply.
+`@ajrak/charts` gives you bar, line, area, pie and sparkline charts, a card to frame them, and stat cards for key numbers. They're built on the free, MIT-licensed tier of [MUI X Charts](https://mui.com/x/react-charts/), and take their colors from the theme, so brand themes and dark mode apply.
 
 ```sh
-pnpm add @fabric-kit/charts @mui/x-charts
+pnpm add @ajrak/charts @mui/x-charts
 ```
 
 <Example of={Stories.Showcase} />
@@ -19,14 +19,14 @@ pnpm add @fabric-kit/charts @mui/x-charts
 
 | Piece | Use it for |
 | --- | --- |
-| [`FabricStatCard`](?path=/docs/charts-stat-card--overview) | One key number, its change versus last period, and an optional trend. |
-| [`FabricChartCard`](?path=/docs/charts-chart-card--overview) | A titled card around a chart, with a Chart/Table switch. |
-| [`FabricBarChart`](?path=/docs/charts-bar-chart--overview) | Comparing amounts across categories: months, plans, channels. |
-| [`FabricLineChart`, `FabricAreaChart`](?path=/docs/charts-line-and-area-charts--overview) | Change over time. Areas for totals and parts of a total. |
-| [`FabricPieChart`](?path=/docs/charts-pie-chart--overview) | Parts of a whole at a glance, six slices at most. |
-| [`FabricSparkline`](?path=/docs/charts-sparkline--overview) | The shape of a trend beside a number or in a table row. |
+| [`AjrakStatCard`](?path=/docs/charts-stat-card--overview) | One key number, its change versus last period, and an optional trend. |
+| [`AjrakChartCard`](?path=/docs/charts-chart-card--overview) | A titled card around a chart, with a Chart/Table switch. |
+| [`AjrakBarChart`](?path=/docs/charts-bar-chart--overview) | Comparing amounts across categories: months, plans, channels. |
+| [`AjrakLineChart`, `AjrakAreaChart`](?path=/docs/charts-line-and-area-charts--overview) | Change over time. Areas for totals and parts of a total. |
+| [`AjrakPieChart`](?path=/docs/charts-pie-chart--overview) | Parts of a whole at a glance, six slices at most. |
+| [`AjrakSparkline`](?path=/docs/charts-sparkline--overview) | The shape of a trend beside a number or in a table row. |
 
-For a whole page, see [Patterns › Dashboard page](?path=/docs/patterns-dashboard-page--docs). For usage against a limit ("8 of 10 seats"), use [`FabricMeter`](?path=/docs/components-fabricmeter--overview).
+For a whole page, see [Patterns › Dashboard page](?path=/docs/patterns-dashboard-page--docs). For usage against a limit ("8 of 10 seats"), use [`AjrakMeter`](?path=/docs/components-ajrakmeter--overview).
 
 ## Choosing a chart
 
@@ -34,7 +34,7 @@ For a whole page, see [Patterns › Dashboard page](?path=/docs/patterns-dashboa
 - **Comparing categories?** Bars. Turn them sideways (`layout="horizontal"`) for long names.
 - **Change over time?** A line. Stack areas when the series add up to a meaningful total.
 - **Parts of a whole?** A donut, if there are six parts or fewer and the differences are large. For close values, bars read better.
-- **Two measures with different scales?** Use two charts. Fabric charts don't do two value axes, because the way the scales line up is arbitrary and suggests links that aren't in the data.
+- **Two measures with different scales?** Use two charts. Ajrak charts don't do two value axes, because the way the scales line up is arbitrary and suggests links that aren't in the data.
 
 ## Colors
 
@@ -46,10 +46,10 @@ Keep a series' color tied to what it is: if a filter hides one series, don't reo
 
 Status colors (green, amber, red) are for meaning, such as a change being good or bad, never for "series 4".
 
-To change the palette, pass your own list to `createFabricTheme`. Check the new colors for color-blind separation before you ship them.
+To change the palette, pass your own list to `createAjrakTheme`. Check the new colors for color-blind separation before you ship them.
 
 ```ts snippet
-const theme = createFabricTheme({
+const theme = createAjrakTheme({
   colorSchemes: {
     light: { palette: { chart: { categorical: ["#1D5FBF", "#C2410C", "#0F766E", /* … */] } } },
     dark: { palette: { chart: { categorical: ["#8AB4F8", "#F0915E", "#5EEAD4", /* … */] } } },
@@ -60,7 +60,7 @@ const theme = createFabricTheme({
 ## Accessibility
 
 - Every chart is a `<figure>` named by its `title`, or by the card it sits in.
-- Every chart also renders its data as a table that screen readers can browse. In a `FabricChartCard`, the Table switch shows the same table to everyone.
+- Every chart also renders its data as a table that screen readers can browse. In a `AjrakChartCard`, the Table switch shows the same table to everyone.
 - Values never depend on hover: the table and the axes carry them.
 - The chart can be focused, and arrow keys move between data points; the tooltip follows.
 - Three palette colors (aqua, yellow, pink) are below 3:1 contrast on white. That's why multi-series charts always have a legend and a table. Tracked in [#141]({I}141).
@@ -68,4 +68,4 @@ const theme = createFabricTheme({
 
 ## Relation to MUI X
 
-Each chart takes the same `series`, `xAxis`, `yAxis` and `dataset` props as its MUI X counterpart, and passes every other prop through. To compose a chart the wrappers don't cover, import `ChartsContainer` and the other building blocks from `@mui/x-charts`, which is installed as a peer dependency; they pick up the Fabric theme. Only the free, MIT-licensed charts are used; Pro features such as zoom and funnels are not.
+Each chart takes the same `series`, `xAxis`, `yAxis` and `dataset` props as its MUI X counterpart, and passes every other prop through. To compose a chart the wrappers don't cover, import `ChartsContainer` and the other building blocks from `@mui/x-charts`, which is installed as a peer dependency; they pick up the Ajrak theme. Only the free, MIT-licensed charts are used; Pro features such as zoom and funnels are not.

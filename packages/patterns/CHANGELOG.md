@@ -1,4 +1,4 @@
-# @fabric-kit/patterns
+# @ajrak/patterns
 
 ## 0.9.0
 

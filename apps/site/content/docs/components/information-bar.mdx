@@ -1,17 +1,17 @@
 ---
 title: Information bar
 description: A thin, single-line notice for a page, with an icon, an optional action and a close button.
-nav: Components/FabricInformationBar
+nav: Components/AjrakInformationBar
 ---
 
-import * as Stories from "../../../../../packages/components/src/FabricAlert/InformationBar.stories";
+import * as Stories from "../../../../../packages/components/src/AjrakAlert/InformationBar.stories";
 
-`FabricInformationBar` is a thin bar with one line of text: "Sync paused", "You're viewing an archived version". Use it for passive notices about the page. For a message with a title or more text, use [FabricAlert](?path=/docs/components-fabricalert--overview).
+`AjrakInformationBar` is a thin bar with one line of text: "Sync paused", "You're viewing an archived version". Use it for passive notices about the page. For a message with a title or more text, use [AjrakAlert](?path=/docs/components-ajrakalert--overview).
 
 ```tsx snippet
-<FabricInformationBar variant="warning" action={<FabricButton size="small">Resume</FabricButton>}>
+<AjrakInformationBar variant="warning" action={<AjrakButton size="small">Resume</AjrakButton>}>
   Sync is paused. Changes are saved on this device only.
-</FabricInformationBar>
+</AjrakInformationBar>
 ```
 
 <Example of={Stories.Default} />
@@ -41,6 +41,6 @@ import * as Stories from "../../../../../packages/components/src/FabricAlert/Inf
 
 ## API
 
-MUI has no information bar. `FabricInformationBar` is its own component, styled from the theme.
+MUI has no information bar. `AjrakInformationBar` is its own component, styled from the theme.
 
-<PropsTable of="FabricInformationBar" />
+<PropsTable of="AjrakInformationBar" />

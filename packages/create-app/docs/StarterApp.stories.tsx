@@ -4,7 +4,7 @@ import { App, preloadPages } from "../template/src/App";
 import { ProjectsProvider } from "../template/src/data";
 import { RouterProvider } from "../template/src/router";
 
-/** The app `@fabric-kit/create-app` makes, at a path. Routing stays in memory. */
+/** The app `@ajrak/create-app` makes, at a path. Routing stays in memory. */
 function Starter({ path = "/" }: { path?: string }) {
   return (
     <ProjectsProvider>

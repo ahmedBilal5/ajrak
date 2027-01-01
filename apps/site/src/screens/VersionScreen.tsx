@@ -1,11 +1,11 @@
-import { FabricStack, FabricText } from "@fabric-kit/primitives";
-import { type FabricVersion, FabricVersionHistoryDrawer } from "@fabric-kit/versioning";
+import { AjrakStack, AjrakText } from "@ajrak/primitives";
+import { type AjrakVersion, AjrakVersionHistoryDrawer } from "@ajrak/versioning";
 import { useState } from "react";
 
 const hoursAgo = (h: number) => new Date(Date.now() - h * 3_600_000);
 
 // Sample history for the concept screen.
-const VERSIONS: FabricVersion[] = [
+const VERSIONS: AjrakVersion[] = [
   { id: "d2", status: "draft", author: "Priya Shah", updatedAt: hoursAgo(0.3) },
   { id: "d1", status: "draft", author: "Marcus Lee", updatedAt: hoursAgo(2) },
   {
@@ -29,18 +29,18 @@ const VERSIONS: FabricVersion[] = [
 export function VersionScreen() {
   const [versions, setVersions] = useState(VERSIONS);
   return (
-    <FabricStack
+    <AjrakStack
       sx={{ height: "100%", bgcolor: "background.paper", p: 4, pr: { sm: "380px" } }}
       gap="md"
     >
-      <FabricText textVariant="headingLg" component="h3" sx={{ m: 0 }}>
+      <AjrakText textVariant="headingLg" component="h3" sx={{ m: 0 }}>
         Spring launch email
-      </FabricText>
-      <FabricText textVariant="bodyMd" color="text.secondary">
+      </AjrakText>
+      <AjrakText textVariant="bodyMd" color="text.secondary">
         Our new collection arrives March 3. Members get early access a week before, with free
         shipping on every order over $50.
-      </FabricText>
-      <FabricVersionHistoryDrawer
+      </AjrakText>
+      <AjrakVersionHistoryDrawer
         open
         variant="permanent"
         onClose={() => {}}
@@ -53,6 +53,6 @@ export function VersionScreen() {
         }
         onDuplicate={() => {}}
       />
-    </FabricStack>
+    </AjrakStack>
   );
 }

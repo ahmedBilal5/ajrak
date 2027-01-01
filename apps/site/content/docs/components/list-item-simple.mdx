@@ -1,16 +1,16 @@
 ---
 title: Simple list
 description: A compact single-selection list for sub-navigation and pick-lists.
-nav: Components/FabricListItemSimple/Overview
-replaces: [components-fabriclistitemsimple--overview]
+nav: Components/AjrakListItemSimple/Overview
+replaces: [components-ajraklistitemsimple--overview]
 ---
 
-import * as ListStories from "../../../../../packages/components/src/FabricListItemSimple/FabricListItemSimple.stories";
+import * as ListStories from "../../../../../packages/components/src/AjrakListItemSimple/AjrakListItemSimple.stories";
 
-`FabricListItemSimple` is a list where one item is selected, for the sections of a settings page or another sub-navigation. Each item has a label and an optional icon. For views of the same content, use [FabricTabs](?path=/docs/components-fabrictabs--overview); for an app's main navigation, `FabricSidebar` from the [layout kit](?path=/docs/kits-layout-overview--docs).
+`AjrakListItemSimple` is a list where one item is selected, for the sections of a settings page or another sub-navigation. Each item has a label and an optional icon. For views of the same content, use [AjrakTabs](?path=/docs/components-ajraktabs--overview); for an app's main navigation, `AjrakSidebar` from the [layout kit](?path=/docs/kits-layout-overview--docs).
 
 ```tsx snippet
-<FabricListItemSimple
+<AjrakListItemSimple
   aria-label="Settings sections"
   value={section}
   onChange={setSection}
@@ -60,4 +60,4 @@ sx={{
 
 Built from MUI [`List`](https://mui.com/material-ui/api/list/), `ListItem` and `ListItemButton`, with selection set by `value` and `onChange`.
 
-<PropsTable of="FabricListItemSimple" />
+<PropsTable of="AjrakListItemSimple" />

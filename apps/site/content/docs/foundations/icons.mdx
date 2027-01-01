@@ -7,15 +7,15 @@ nav: Foundations/Icons/Overview
 import * as IconStories from "../../../../../packages/icons/docs/Icons.stories";
 import { IconGallery } from "../../../src/docs/IconGallery";
 
-`@fabric-kit/icons` gives you 3,300+ [Material Symbols](https://fonts.google.com/icons) as React components. Each icon is a React component with a PascalCase name (`bookmark` → `Bookmark`, `3d_rotation` → `ThreeDRotation`).
+`@ajrak/icons` gives you 3,300+ [Material Symbols](https://fonts.google.com/icons) as React components. Each icon is a React component with a PascalCase name (`bookmark` → `Bookmark`, `3d_rotation` → `ThreeDRotation`).
 
 Icons are Material Symbols **weight 300, 24px grid**. They work exactly like `@mui/icons-material` icons.
 
 ## Use an icon
 
 ```tsx
-import Bookmark from '@fabric-kit/icons/Bookmark';
-import Description from '@fabric-kit/icons/Description';
+import Bookmark from '@ajrak/icons/Bookmark';
+import Description from '@ajrak/icons/Description';
 
 <Bookmark />
 ```
@@ -43,13 +43,13 @@ By default an icon uses the current text color.
 
 ## Names shared with MUI
 
-Every `@mui/icons-material/<Name>` path also exists as `@fabric-kit/icons/<Name>`, generated from the installed MUI version. When a Fabric icon has the same name as an MUI icon (for example `Add`, `Search`, `Delete`), the Fabric icon wins, including its `Outlined`, `Rounded`, `Sharp` and `TwoTone` names. Other MUI names, such as `AddCircleOutline`, come from MUI. Other Fabric packages must import icons from here, not from `@mui/icons-material`.
+Every `@mui/icons-material/<Name>` path also exists as `@ajrak/icons/<Name>`, generated from the installed MUI version. When a Ajrak icon has the same name as an MUI icon (for example `Add`, `Search`, `Delete`), the Ajrak icon wins, including its `Outlined`, `Rounded`, `Sharp` and `TwoTone` names. Other MUI names, such as `AddCircleOutline`, come from MUI. Other Ajrak packages must import icons from here, not from `@mui/icons-material`.
 
 ## Add or update an icon
 
 1. Put a 24×24 SVG in `packages/icons/svg/<snake_name>.svg`, with no fill colors.
 2. Add the name to its category in `packages/icons/icons.manifest.json`.
-3. Run `pnpm --filter @fabric-kit/icons build`.
+3. Run `pnpm --filter @ajrak/icons build`.
 
 ## License
 

@@ -1,16 +1,16 @@
 ---
 title: Relative time
 description: A time shown as "3 minutes ago", with the exact date on hover, kept up to date.
-nav: Components/FabricRelativeTime/Overview
-replaces: [components-fabricrelativetime--overview]
+nav: Components/AjrakRelativeTime/Overview
+replaces: [components-ajrakrelativetime--overview]
 ---
 
-import * as TimeStories from "../../../../../packages/components/src/FabricRelativeTime/FabricRelativeTime.stories";
+import * as TimeStories from "../../../../../packages/components/src/AjrakRelativeTime/AjrakRelativeTime.stories";
 
-`FabricRelativeTime` shows a time as "3 minutes ago" and keeps it current, in a `time` element; hover or focus shows the exact date and time. Use it for when something was created, updated, sent or last seen. Show dates people plan around, such as due dates and meetings, as dates with `formatDate` from [`@fabric-kit/hooks`](?path=/docs/foundations-hooks-and-formatting--docs).
+`AjrakRelativeTime` shows a time as "3 minutes ago" and keeps it current, in a `time` element; hover or focus shows the exact date and time. Use it for when something was created, updated, sent or last seen. Show dates people plan around, such as due dates and meetings, as dates with `formatDate` from [`@ajrak/hooks`](?path=/docs/foundations-hooks-and-formatting--docs).
 
 ```tsx snippet
-<FabricRelativeTime date={comment.createdAt} />
+<AjrakRelativeTime date={comment.createdAt} />
 ```
 
 <Example of={TimeStories.Default} />
@@ -43,6 +43,6 @@ The text re-renders every 10 seconds for times under a minute, every 30 seconds 
 
 ## API
 
-MUI has no relative-time component. `FabricRelativeTime` is `useRelativeTime` from `@fabric-kit/hooks` in a `time` element with a [FabricTooltip](?path=/docs/components-fabrictooltip--overview). Use the hook when you need the text elsewhere.
+MUI has no relative-time component. `AjrakRelativeTime` is `useRelativeTime` from `@ajrak/hooks` in a `time` element with a [AjrakTooltip](?path=/docs/components-ajraktooltip--overview). Use the hook when you need the text elsewhere.
 
-<PropsTable of="FabricRelativeTime" />
+<PropsTable of="AjrakRelativeTime" />

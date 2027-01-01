@@ -1,16 +1,16 @@
 ---
 title: Activity feed
 description: A dated list of what happened to a record: who did what, to what, and when.
-nav: Components/FabricActivityFeed/Overview
-replaces: [components-fabricactivityfeed--overview]
+nav: Components/AjrakActivityFeed/Overview
+replaces: [components-ajrakactivityfeed--overview]
 ---
 
-import * as FeedStories from "../../../../../packages/components/src/FabricActivityFeed/FabricActivityFeed.stories";
+import * as FeedStories from "../../../../../packages/components/src/AjrakActivityFeed/AjrakActivityFeed.stories";
 
-`FabricActivityFeed` is a dated list of what happened to a record: who did what, to what, and when. Use it for the history panel on a detail page, a project's recent activity or a person's recent actions. For a conversation people reply to, use [FabricComments](?path=/docs/components-fabriccomments--overview).
+`AjrakActivityFeed` is a dated list of what happened to a record: who did what, to what, and when. Use it for the history panel on a detail page, a project's recent activity or a person's recent actions. For a conversation people reply to, use [AjrakComments](?path=/docs/components-ajrakcomments--overview).
 
 ```tsx snippet
-<FabricActivityFeed
+<AjrakActivityFeed
   items={[
     { id: 1, actor: { name: 'Jane Doe' }, action: 'changed the status to', target: 'Paid', date: paidAt },
     { id: 2, actor: 'System', icon: <Sync />, action: 'synced with', target: 'Northwind ERP', date: syncedAt },
@@ -26,7 +26,7 @@ import * as FeedStories from "../../../../../packages/components/src/FabricActiv
 | --- | --- |
 | `actor` | Who did it. A name or `{ name, avatarSrc }` shows an avatar; any other node is shown as is. |
 | `action` | What they did, in muted text: "changed the status to". |
-| `target` | What it was done to, emphasized: "Paid", "INV-2041", or a `FabricStatus`. |
+| `target` | What it was done to, emphasized: "Paid", "INV-2041", or a `AjrakStatus`. |
 | `date` | When. Shown as "3 minutes ago", with the exact time on hover. |
 | `icon`, `color` | An icon marker instead of the avatar, for system events or kinds of change. |
 | `content` | A block under the line: a comment, a before/after value, an attachment. |
@@ -62,6 +62,6 @@ Events are grouped under "Today", "Yesterday" and dated headings. The feed doesn
 
 ## API
 
-Built from MUI `Box` and Fabric's avatar and relative time, not on MUI Lab's `Timeline`.
+Built from MUI `Box` and Ajrak's avatar and relative time, not on MUI Lab's `Timeline`.
 
-<PropsTable of="FabricActivityFeed" />
+<PropsTable of="AjrakActivityFeed" />

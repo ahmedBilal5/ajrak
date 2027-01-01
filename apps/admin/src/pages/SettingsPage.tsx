@@ -1,26 +1,26 @@
 import {
-  FabricButton,
-  FabricSelect,
-  FabricSwitch,
-  FabricToggleButtonGroup,
+  AjrakButton,
+  AjrakSelect,
+  AjrakSwitch,
+  AjrakToggleButtonGroup,
   useConfirm,
   useToast,
-} from "@fabric-kit/components";
-import { spacing } from "@fabric-kit/design-tokens";
+} from "@ajrak/components";
+import { spacing } from "@ajrak/design-tokens";
 import {
-  FabricForm,
-  FabricFormActions,
-  FabricFormRow,
-  FabricFormSelect,
-  FabricFormTextField,
+  AjrakForm,
+  AjrakFormActions,
+  AjrakFormRow,
+  AjrakFormSelect,
+  AjrakFormTextField,
   zodResolver,
-} from "@fabric-kit/forms";
-import BusinessOutlined from "@fabric-kit/icons/BusinessOutlined";
-import NotificationsOutlined from "@fabric-kit/icons/NotificationsOutlined";
-import PaletteOutlined from "@fabric-kit/icons/PaletteOutlined";
-import PersonOutlined from "@fabric-kit/icons/PersonOutlined";
-import { FabricSettingsGroup, FabricSettingsPage, FabricSettingsRow } from "@fabric-kit/patterns";
-import { useSafeThemeMode } from "@fabric-kit/theme";
+} from "@ajrak/forms";
+import BusinessOutlined from "@ajrak/icons/BusinessOutlined";
+import NotificationsOutlined from "@ajrak/icons/NotificationsOutlined";
+import PaletteOutlined from "@ajrak/icons/PaletteOutlined";
+import PersonOutlined from "@ajrak/icons/PersonOutlined";
+import { AjrakSettingsGroup, AjrakSettingsPage, AjrakSettingsRow } from "@ajrak/patterns";
+import { useSafeThemeMode } from "@ajrak/theme";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -48,11 +48,11 @@ function ProfileSection() {
     mode: "onTouched",
   });
   return (
-    <FabricSettingsGroup
+    <AjrakSettingsGroup
       title="Personal details"
       description="Shown to your team on activity and assignments."
     >
-      <FabricForm
+      <AjrakForm
         form={form}
         aria-label="Personal details"
         errorSummary={false}
@@ -64,19 +64,19 @@ function ProfileSection() {
         }}
         sx={{ py: `${spacing.xlsm}px` }}
       >
-        <FabricFormRow>
-          <FabricFormTextField<Profile> name="name" label="Name" autoComplete="name" />
-          <FabricFormTextField<Profile>
+        <AjrakFormRow>
+          <AjrakFormTextField<Profile> name="name" label="Name" autoComplete="name" />
+          <AjrakFormTextField<Profile>
             name="email"
             label="Email"
             type="email"
             autoComplete="email"
           />
-        </FabricFormRow>
-        <FabricFormTextField<Profile> name="title" label="Job title" helperText="Optional" />
-        <FabricFormActions disableUntilDirty onCancel={() => form.reset()} />
-      </FabricForm>
-    </FabricSettingsGroup>
+        </AjrakFormRow>
+        <AjrakFormTextField<Profile> name="title" label="Job title" helperText="Optional" />
+        <AjrakFormActions disableUntilDirty onCancel={() => form.reset()} />
+      </AjrakForm>
+    </AjrakSettingsGroup>
   );
 }
 
@@ -98,8 +98,8 @@ function WorkspaceSection() {
   });
   return (
     <>
-      <FabricSettingsGroup title="General">
-        <FabricForm
+      <AjrakSettingsGroup title="General">
+        <AjrakForm
           form={form}
           aria-label="Workspace"
           errorSummary={false}
@@ -111,9 +111,9 @@ function WorkspaceSection() {
           }}
           sx={{ py: `${spacing.xlsm}px` }}
         >
-          <FabricFormTextField<Workspace> name="name" label="Workspace name" />
-          <FabricFormRow>
-            <FabricFormSelect<Workspace>
+          <AjrakFormTextField<Workspace> name="name" label="Workspace name" />
+          <AjrakFormRow>
+            <AjrakFormSelect<Workspace>
               name="currency"
               label="Reporting currency"
               options={[
@@ -122,7 +122,7 @@ function WorkspaceSection() {
                 { value: "GBP", label: "Pound sterling (GBP)" },
               ]}
             />
-            <FabricFormSelect<Workspace>
+            <AjrakFormSelect<Workspace>
               name="weekStart"
               label="Weeks start on"
               options={[
@@ -130,16 +130,16 @@ function WorkspaceSection() {
                 { value: "sunday", label: "Sunday" },
               ]}
             />
-          </FabricFormRow>
-          <FabricFormActions disableUntilDirty onCancel={() => form.reset()} />
-        </FabricForm>
-      </FabricSettingsGroup>
-      <FabricSettingsGroup title="Danger zone" description="These can't be undone." danger>
-        <FabricSettingsRow
+          </AjrakFormRow>
+          <AjrakFormActions disableUntilDirty onCancel={() => form.reset()} />
+        </AjrakForm>
+      </AjrakSettingsGroup>
+      <AjrakSettingsGroup title="Danger zone" description="These can't be undone." danger>
+        <AjrakSettingsRow
           label="Reset the sample data"
           description="Puts back the original customers and removes your changes."
         >
-          <FabricButton
+          <AjrakButton
             variant="outlined"
             color="error"
             onClick={async () => {
@@ -155,9 +155,9 @@ function WorkspaceSection() {
             }}
           >
             Reset data
-          </FabricButton>
-        </FabricSettingsRow>
-      </FabricSettingsGroup>
+          </AjrakButton>
+        </AjrakSettingsRow>
+      </AjrakSettingsGroup>
     </>
   );
 }
@@ -167,29 +167,29 @@ function AppearanceSection() {
   const mode = useSafeThemeMode();
   if (!brand || !mode)
     return (
-      <FabricSettingsGroup
+      <AjrakSettingsGroup
         title="Theme"
         description="Here the host sets the theme. In Storybook, use the toolbar's Theme menu and light or dark switch."
       >
         {null}
-      </FabricSettingsGroup>
+      </AjrakSettingsGroup>
     );
   return (
-    <FabricSettingsGroup title="Theme" description="Only for you, on this browser.">
-      <FabricSettingsRow
+    <AjrakSettingsGroup title="Theme" description="Only for you, on this browser.">
+      <AjrakSettingsRow
         label="Brand"
-        description="Each brand is a theme from createFabricTheme. Every page follows it."
+        description="Each brand is a theme from createAjrakTheme. Every page follows it."
       >
-        <FabricSelect
+        <AjrakSelect
           aria-label="Brand"
           value={brand.brand}
           onChange={(e) => brand.setBrand(e.target.value as BrandName)}
           options={BRANDS}
           sx={{ minWidth: 180 }}
         />
-      </FabricSettingsRow>
-      <FabricSettingsRow label="Mode" description="System follows your device's setting.">
-        <FabricToggleButtonGroup
+      </AjrakSettingsRow>
+      <AjrakSettingsRow label="Mode" description="System follows your device's setting.">
+        <AjrakToggleButtonGroup
           aria-label="Mode"
           exclusive
           size="small"
@@ -201,8 +201,8 @@ function AppearanceSection() {
             { value: "system", label: "System" },
           ]}
         />
-      </FabricSettingsRow>
-    </FabricSettingsGroup>
+      </AjrakSettingsRow>
+    </AjrakSettingsGroup>
   );
 }
 
@@ -210,29 +210,29 @@ function NotificationsSection() {
   const [prefs, setPrefs] = useState({ overdue: true, trials: true, weekly: false });
   const toggle = (k: keyof typeof prefs) => setPrefs((p) => ({ ...p, [k]: !p[k] }));
   return (
-    <FabricSettingsGroup title="Email" description="Changes save as you make them.">
-      <FabricSettingsRow
+    <AjrakSettingsGroup title="Email" description="Changes save as you make them.">
+      <AjrakSettingsRow
         label="Overdue invoices"
         description="A customer's invoice is a week late."
         htmlFor="n-overdue"
       >
-        <FabricSwitch id="n-overdue" checked={prefs.overdue} onChange={() => toggle("overdue")} />
-      </FabricSettingsRow>
-      <FabricSettingsRow
+        <AjrakSwitch id="n-overdue" checked={prefs.overdue} onChange={() => toggle("overdue")} />
+      </AjrakSettingsRow>
+      <AjrakSettingsRow
         label="New trials"
         description="Someone starts a trial in your region."
         htmlFor="n-trials"
       >
-        <FabricSwitch id="n-trials" checked={prefs.trials} onChange={() => toggle("trials")} />
-      </FabricSettingsRow>
-      <FabricSettingsRow
+        <AjrakSwitch id="n-trials" checked={prefs.trials} onChange={() => toggle("trials")} />
+      </AjrakSettingsRow>
+      <AjrakSettingsRow
         label="Weekly summary"
         description="Revenue and sign-ups, every Monday."
         htmlFor="n-weekly"
       >
-        <FabricSwitch id="n-weekly" checked={prefs.weekly} onChange={() => toggle("weekly")} />
-      </FabricSettingsRow>
-    </FabricSettingsGroup>
+        <AjrakSwitch id="n-weekly" checked={prefs.weekly} onChange={() => toggle("weekly")} />
+      </AjrakSettingsRow>
+    </AjrakSettingsGroup>
   );
 }
 
@@ -271,7 +271,7 @@ export function SettingsPage({ section }: { section?: string }) {
   const { navigate } = useRouter();
   const current = SECTIONS.find((s) => s.id === section)?.id ?? SECTIONS[0].id;
   return (
-    <FabricSettingsPage
+    <AjrakSettingsPage
       title="Settings"
       description="Your account and the Acme workspace."
       sections={SECTIONS}

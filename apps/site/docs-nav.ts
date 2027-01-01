@@ -12,9 +12,9 @@
 
 /** A docs page that Storybook still hosts. */
 export interface StoryDoc {
-  /** Storybook title, e.g. `Components/FabricButton`. */
+  /** Storybook title, e.g. `Components/AjrakButton`. */
   title: string;
-  /** Storybook docs id, e.g. `components-fabricbutton--overview`. */
+  /** Storybook docs id, e.g. `components-ajrakbutton--overview`. */
   id: string;
 }
 
@@ -97,15 +97,15 @@ export const ORDER: Order = [
   ],
   "Primitives",
   [
-    "FabricFlex",
-    "FabricStack",
-    "FabricInline",
-    "FabricGrid",
-    "FabricText",
-    "FabricSurface",
-    "FabricDivider",
+    "AjrakFlex",
+    "AjrakStack",
+    "AjrakInline",
+    "AjrakGrid",
+    "AjrakText",
+    "AjrakSurface",
+    "AjrakDivider",
     "Utilities",
-    "FabricVisibility",
+    "AjrakVisibility",
     "*",
   ],
   "Components",
@@ -130,12 +130,12 @@ export const ORDER: Order = [
     "Layout",
     [
       "Overview",
-      "FabricAppShell",
-      "FabricTopBar",
-      "FabricSidebar",
-      "FabricPageHeader",
-      "FabricBanner",
-      "FabricNotificationDrawer",
+      "AjrakAppShell",
+      "AjrakTopBar",
+      "AjrakSidebar",
+      "AjrakPageHeader",
+      "AjrakBanner",
+      "AjrakNotificationDrawer",
       "*",
     ],
     "Global Search",
@@ -145,7 +145,7 @@ export const ORDER: Order = [
     "Versioning",
     ["Overview", "*"],
     "Canvas Builder",
-    ["FabricCanvasBuilder", ["Overview", "*"], "*"],
+    ["AjrakCanvasBuilder", ["Overview", "*"], "*"],
     "*",
   ],
   "Patterns",
@@ -173,19 +173,19 @@ export function toStoryId(title: string, name: string): string {
   return `${clean(title)}--${clean(name)}`;
 }
 
-const stripFabric = (s: string) => s.replace(/^Fabric(?=[A-Z])/, "");
+const stripAjrak = (s: string) => s.replace(/^Ajrak(?=[A-Z])/, "");
 const squash = (s: string) => s.toLowerCase().replace(/\s+/g, "");
 
 /**
  * The sidebar label for a title: the parts after the section, without a trailing
- * "Overview" or the `Fabric` prefix. `Kits/Layout/FabricPageHeader` → "Layout / PageHeader".
+ * "Overview" or the `Ajrak` prefix. `Kits/Layout/AjrakPageHeader` → "Layout / PageHeader".
  */
 export function navLabel(title: string): string {
   const parts = title.split("/").slice(1);
   if (parts.length > 1 && parts.at(-1) === "Overview") parts.pop();
   if (parts.length === 0) return "Overview";
   const out: string[] = [];
-  for (const part of parts.map(stripFabric)) {
+  for (const part of parts.map(stripAjrak)) {
     // "Canvas Builder / CanvasBuilder" says the same thing twice.
     if (out.length && squash(out.at(-1) as string) === squash(part)) continue;
     out.push(part);

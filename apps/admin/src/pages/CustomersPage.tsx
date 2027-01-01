@@ -1,13 +1,13 @@
 import {
-  FabricButton,
-  FabricStatus,
-  type FabricStatusColor,
+  AjrakButton,
+  AjrakStatus,
+  type AjrakStatusColor,
   useConfirm,
   useToast,
-} from "@fabric-kit/components";
-import Add from "@fabric-kit/icons/Add";
-import Delete from "@fabric-kit/icons/Delete";
-import { type FabricFilterDef, FabricListPage, useFilterParams } from "@fabric-kit/patterns";
+} from "@ajrak/components";
+import Add from "@ajrak/icons/Add";
+import Delete from "@ajrak/icons/Delete";
+import { type AjrakFilterDef, AjrakListPage, useFilterParams } from "@ajrak/patterns";
 import type { GridColDef } from "@mui/x-data-grid";
 import { useMemo } from "react";
 import {
@@ -26,14 +26,14 @@ import { useData } from "../data/store";
 import { useRouter } from "../router";
 import { href, routePath } from "../routes";
 
-export const STATUS_COLORS: Record<CustomerStatus, FabricStatusColor> = {
+export const STATUS_COLORS: Record<CustomerStatus, AjrakStatusColor> = {
   active: "success",
   trial: "running",
   past_due: "error",
   churned: "archived",
 };
 
-const FILTERS: FabricFilterDef[] = [
+const FILTERS: AjrakFilterDef[] = [
   { id: "status", label: "Status", multiple: true, options: options(STATUSES) },
   { id: "plan", label: "Plan", multiple: true, options: options(PLANS) },
   { id: "owner", label: "Owner", options: OWNERS.map((o) => ({ value: o, label: o })) },
@@ -66,7 +66,7 @@ const COLUMNS: GridColDef<Customer>[] = [
     headerName: "Status",
     width: 130,
     renderCell: ({ row }) => (
-      <FabricStatus status={STATUS_COLORS[row.status]} label={STATUSES[row.status].label} />
+      <AjrakStatus status={STATUS_COLORS[row.status]} label={STATUSES[row.status].label} />
     ),
   },
   {
@@ -115,17 +115,17 @@ export function CustomersPage() {
   );
 
   return (
-    <FabricListPage<Customer>
+    <AjrakListPage<Customer>
       title="Customers"
       description="Every account in your workspace, newest first."
       primaryAction={
-        <FabricButton
+        <AjrakButton
           variant="contained"
           startIcon={<Add />}
           href={href(routePath({ name: "customer-new" }))}
         >
           New customer
-        </FabricButton>
+        </AjrakButton>
       }
       filterBar={{
         filters: FILTERS,
@@ -142,7 +142,7 @@ export function CustomersPage() {
       noun={["customer", "customers"]}
       exportable
       bulkActions={(ids, clear) => (
-        <FabricButton
+        <AjrakButton
           variant="outlined"
           size="small"
           color="error"
@@ -163,7 +163,7 @@ export function CustomersPage() {
           }}
         >
           Delete
-        </FabricButton>
+        </AjrakButton>
       )}
       gridProps={{
         initialState: { pagination: { paginationModel: { pageSize: 25 } } },

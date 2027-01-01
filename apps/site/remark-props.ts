@@ -1,5 +1,5 @@
 /**
- * A remark plugin for the docs MDX: fills in `<PropsTable of="FabricButton" />` with the
+ * A remark plugin for the docs MDX: fills in `<PropsTable of="AjrakButton" />` with the
  * component's props, read from its types at build time (see `props.ts`).
  *
  * The first page compiled reads every component any page asks for, in one TypeScript

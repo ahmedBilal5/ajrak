@@ -1,17 +1,17 @@
 ---
 title: Responsive design
-description: Breakpoints, responsive props, visibility helpers and fluid type, so Fabric layouts work on every screen by default.
+description: Breakpoints, responsive props, visibility helpers and fluid type, so Ajrak layouts work on every screen by default.
 nav: Foundations/Responsive Design
 ---
 
 import * as ResponsiveStories from "../../../../../packages/primitives/docs/Responsive.stories";
 import { ResponsiveDemo } from "../../../src/docs/ResponsiveDemo";
 
-Fabric makes responsive layouts the default: breakpoint tokens, responsive props on the primitives, CSS-only visibility helpers and fluid type.
+Ajrak makes responsive layouts the default: breakpoint tokens, responsive props on the primitives, CSS-only visibility helpers and fluid type.
 
 ## Breakpoint tokens
 
-All breakpoints are defined in `@fabric-kit/design-tokens` and wired into the MUI theme. Use them everywhere instead of pixel values.
+All breakpoints are defined in `@ajrak/design-tokens` and wired into the MUI theme. Use them everywhere instead of pixel values.
 
 | Token | px | Target | Notes |
 | --- | --- | --- | --- |
@@ -37,50 +37,50 @@ The code for this layout is in the [Responsive Design story](?path=/story/founda
 
 ## Responsive props on primitives
 
-Every layout primitive (`FabricFlex`, `FabricStack`, `FabricInline`, `FabricGrid`, `FabricText`) takes **responsive objects** on its core props. Pass a single value for every breakpoint, or a `{ breakpoint: value }` object to change it at specific breakpoints.
+Every layout primitive (`AjrakFlex`, `AjrakStack`, `AjrakInline`, `AjrakGrid`, `AjrakText`) takes **responsive objects** on its core props. Pass a single value for every breakpoint, or a `{ breakpoint: value }` object to change it at specific breakpoints.
 
 ```tsx
-import { FabricFlex, FabricStack, FabricGrid, FabricText } from '@fabric-kit/primitives';
+import { AjrakFlex, AjrakStack, AjrakGrid, AjrakText } from '@ajrak/primitives';
 
 // A column on phones, a row on desktops
-<FabricFlex
+<AjrakFlex
   direction={{ xs: 'column', md: 'row' }}
   gap={{ xs: 'sm', md: 'lg' }}
 >
   <Panel />
   <Panel />
-</FabricFlex>
+</AjrakFlex>
 
 // 1 column on phones, 3 on desktops
-<FabricGrid
+<AjrakGrid
   columns={{ xs: '1fr', md: '1fr 1fr 1fr' }}
   gap={{ xs: 'sm', lg: 'xl' }}
 >
   <Card /><Card /><Card />
-</FabricGrid>
+</AjrakGrid>
 
 // Text size changes at breakpoints
-<FabricText size={{ xs: 'lg', md: '2xl' }}>
+<AjrakText size={{ xs: 'lg', md: '2xl' }}>
   Responsive heading
-</FabricText>
+</AjrakText>
 ```
 
 ### Responsive props
 
 | Primitive | Responsive props |
 | --- | --- |
-| `FabricFlex` | `direction`, `gap`, `align`, `justify`, `wrap` |
-| `FabricStack` | `gap`, `align`, `justify` |
-| `FabricInline` | `gap`, `align` |
-| `FabricGrid` | `gap`, `columns`, `rows`, `align`, `justify` |
-| `FabricText` | `size` |
+| `AjrakFlex` | `direction`, `gap`, `align`, `justify`, `wrap` |
+| `AjrakStack` | `gap`, `align`, `justify` |
+| `AjrakInline` | `gap`, `align` |
+| `AjrakGrid` | `gap`, `columns`, `rows`, `align`, `justify` |
+| `AjrakText` | `size` |
 
 ### TypeScript
 
-`@fabric-kit/primitives` exports the `ResponsiveValue<T>` type:
+`@ajrak/primitives` exports the `ResponsiveValue<T>` type:
 
 ```tsx
-import type { ResponsiveValue, Space, Breakpoint } from '@fabric-kit/primitives';
+import type { ResponsiveValue, Space, Breakpoint } from '@ajrak/primitives';
 
 // ResponsiveValue<T> = T | Partial<Record<Breakpoint, T>>
 const gap: ResponsiveValue<Space> = { xs: 'sm', md: 'lg' };
@@ -88,10 +88,10 @@ const gap: ResponsiveValue<Space> = { xs: 'sm', md: 'lg' };
 
 ## The useBreakpoint hook
 
-A typed wrapper around MUI's `useMediaQuery`, tied to Fabric's breakpoint tokens. Import it from `@fabric-kit/theme` instead of using `useMediaQuery` directly.
+A typed wrapper around MUI's `useMediaQuery`, tied to Ajrak's breakpoint tokens. Import it from `@ajrak/theme` instead of using `useMediaQuery` directly.
 
 ```tsx
-import { useBreakpoint } from '@fabric-kit/theme';
+import { useBreakpoint } from '@ajrak/theme';
 
 function MyComponent() {
   const isMobile = useBreakpoint('down', 'md');
@@ -114,25 +114,25 @@ function MyComponent() {
 
 ## Showing and hiding components
 
-`FabricShow` and `FabricHide` show or hide their children at breakpoints with CSS (`display: none`): no JavaScript and no layout shift.
+`AjrakShow` and `AjrakHide` show or hide their children at breakpoints with CSS (`display: none`): no JavaScript and no layout shift.
 
 ```tsx
-import { FabricShow, FabricHide } from '@fabric-kit/primitives';
+import { AjrakShow, AjrakHide } from '@ajrak/primitives';
 
 // The sidebar only on desktops
-<FabricShow above="md">
+<AjrakShow above="md">
   <Sidebar />
-</FabricShow>
+</AjrakShow>
 
 // The menu button only on phones
-<FabricShow below="md">
+<AjrakShow below="md">
   <HamburgerButton />
-</FabricShow>
+</AjrakShow>
 
 // Hide advanced filters on small screens
-<FabricHide below="sm">
+<AjrakHide below="sm">
   <AdvancedFilters />
-</FabricHide>
+</AjrakHide>
 ```
 
 | Prop | Type | Effect |
@@ -158,7 +158,7 @@ Heading variants (`h1` to `h5`, `subtitle1`) use `clamp()` font sizes that scale
 Body text, labels and captions stay fixed: they're already small enough for phones.
 
 ```tsx
-import { fluidFontSize } from '@fabric-kit/design-tokens';
+import { fluidFontSize } from '@ajrak/design-tokens';
 
 // Use it in your own styles
 const heroStyle = { fontSize: fluidFontSize['4xl'] };
@@ -172,8 +172,8 @@ Some components adapt on their own:
 
 | Component | Prop | Default | Behavior |
 | --- | --- | --- | --- |
-| `FabricDialog` | `responsiveFullScreen` | `true` | Goes full-screen below 600px |
-| `FabricDatagrid` | `responsiveDensity` | `true` | Compact rows (36px) and headers (32px) below 600px |
+| `AjrakDialog` | `responsiveFullScreen` | `true` | Goes full-screen below 600px |
+| `AjrakDatagrid` | `responsiveDensity` | `true` | Compact rows (36px) and headers (32px) below 600px |
 
 The theme also adapts these for every app:
 
@@ -186,7 +186,7 @@ The component props default to `true`, so apps get responsive behavior for free.
 
 ## Responsive values in sx
 
-Every Fabric component takes MUI's responsive `sx` objects, for any CSS property:
+Every Ajrak component takes MUI's responsive `sx` objects, for any CSS property:
 
 ```tsx
 <Box
@@ -199,4 +199,4 @@ Every Fabric component takes MUI's responsive `sx` objects, for any CSS property
 />
 ```
 
-> **Prefer typed responsive props over raw `sx`.** Write `<FabricFlex direction={{ xs: 'column', md: 'row' }}>` rather than `sx={{ flexDirection: { xs: 'column', md: 'row' } }}`: the typed props autocomplete and are checked when you compile.
+> **Prefer typed responsive props over raw `sx`.** Write `<AjrakFlex direction={{ xs: 'column', md: 'row' }}>` rather than `sx={{ flexDirection: { xs: 'column', md: 'row' } }}`: the typed props autocomplete and are checked when you compile.

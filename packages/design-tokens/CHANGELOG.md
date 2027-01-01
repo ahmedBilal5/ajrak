@@ -1,4 +1,4 @@
-# @fabric-kit/design-tokens
+# @ajrak/design-tokens
 
 ## 0.9.0
 

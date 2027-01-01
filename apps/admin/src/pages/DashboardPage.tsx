@@ -1,18 +1,14 @@
 import {
-  FabricAreaChart,
-  FabricBarChart,
-  FabricChartCard,
-  FabricPieChart,
-  FabricStatCard,
-} from "@fabric-kit/charts";
-import { FabricButton, FabricEmptyState, FabricSelect, FabricStatus } from "@fabric-kit/components";
-import type { FabricDateRange } from "@fabric-kit/date-picker";
-import { spacing } from "@fabric-kit/design-tokens";
-import {
-  FabricDashboardGrid,
-  FabricDashboardItem,
-  FabricDashboardPage,
-} from "@fabric-kit/patterns";
+  AjrakAreaChart,
+  AjrakBarChart,
+  AjrakChartCard,
+  AjrakPieChart,
+  AjrakStatCard,
+} from "@ajrak/charts";
+import { AjrakButton, AjrakEmptyState, AjrakSelect, AjrakStatus } from "@ajrak/components";
+import type { AjrakDateRange } from "@ajrak/date-picker";
+import { spacing } from "@ajrak/design-tokens";
+import { AjrakDashboardGrid, AjrakDashboardItem, AjrakDashboardPage } from "@ajrak/patterns";
 import Box from "@mui/material/Box";
 import { useEffect, useMemo, useState } from "react";
 import { addDays, type Customer, customerMrr, OWNERS } from "../data/customers";
@@ -33,7 +29,7 @@ const FORMATS = {
 export function DashboardPage() {
   const { customers, ready, today } = useData();
   const { navigate } = useRouter();
-  const [range, setRange] = useState<FabricDateRange>(() => ({
+  const [range, setRange] = useState<AjrakDateRange>(() => ({
     start: addDays(today, -89),
     end: today,
   }));
@@ -67,19 +63,19 @@ export function DashboardPage() {
   const overdue = pastDue(scoped).slice(0, 5);
 
   return (
-    <FabricDashboardPage
+    <AjrakDashboardPage
       title="Dashboard"
       description="Revenue and customers across your workspace."
       actions={
-        <FabricButton variant="contained" href={href(routePath({ name: "customer-new" }))}>
+        <AjrakButton variant="contained" href={href(routePath({ name: "customer-new" }))}>
           New customer
-        </FabricButton>
+        </AjrakButton>
       }
       dateRange={range}
       onDateRangeChange={setRange}
       today={today}
       filters={
-        <FabricSelect
+        <AjrakSelect
           label="Account owner"
           value={owner}
           onChange={(e) => setOwner(String(e.target.value))}
@@ -94,9 +90,9 @@ export function DashboardPage() {
       onRefresh={() => setRefreshing(true)}
       refreshing={refreshing}
     >
-      <FabricDashboardGrid>
-        <FabricDashboardItem size="quarter">
-          <FabricStatCard
+      <AjrakDashboardGrid>
+        <AjrakDashboardItem size="quarter">
+          <AjrakStatCard
             label="Monthly recurring revenue"
             value={metrics?.mrr.value ?? null}
             previousValue={metrics?.mrr.previous}
@@ -106,18 +102,18 @@ export function DashboardPage() {
             loading={loading}
             href={href(routePath({ name: "customers" }))}
           />
-        </FabricDashboardItem>
-        <FabricDashboardItem size="quarter">
-          <FabricStatCard
+        </AjrakDashboardItem>
+        <AjrakDashboardItem size="quarter">
+          <AjrakStatCard
             label="Paying customers"
             value={metrics?.paying.value ?? null}
             previousValue={metrics?.paying.previous}
             comparisonLabel="vs start of period"
             loading={loading}
           />
-        </FabricDashboardItem>
-        <FabricDashboardItem size="quarter">
-          <FabricStatCard
+        </AjrakDashboardItem>
+        <AjrakDashboardItem size="quarter">
+          <AjrakStatCard
             label="Sign-ups"
             value={metrics?.signups.value ?? null}
             previousValue={metrics?.signups.previous}
@@ -126,9 +122,9 @@ export function DashboardPage() {
             trendType="bar"
             loading={loading}
           />
-        </FabricDashboardItem>
-        <FabricDashboardItem size="quarter">
-          <FabricStatCard
+        </AjrakDashboardItem>
+        <AjrakDashboardItem size="quarter">
+          <AjrakStatCard
             label="Cancellations"
             value={metrics?.churned.value ?? null}
             previousValue={metrics?.churned.previous}
@@ -136,51 +132,51 @@ export function DashboardPage() {
             comparisonLabel="vs previous period"
             loading={loading}
           />
-        </FabricDashboardItem>
+        </AjrakDashboardItem>
 
-        <FabricDashboardItem size="twoThirds">
-          <FabricChartCard
+        <AjrakDashboardItem size="twoThirds">
+          <AjrakChartCard
             headingLevel="h2"
             title="Monthly recurring revenue"
             description={`At the end of each ${per}, USD`}
           >
-            <FabricAreaChart
+            <AjrakAreaChart
               loading={busy}
               height={280}
               valueFormat={usd}
               xAxis={[{ data: series.map((p) => p.start), valueFormatter: format }]}
               series={[{ label: "Revenue", data: series.map((p) => p.mrr) }]}
             />
-          </FabricChartCard>
-        </FabricDashboardItem>
-        <FabricDashboardItem size="third">
-          <FabricChartCard headingLevel="h2" title="Paying customers by plan">
-            <FabricPieChart
+          </AjrakChartCard>
+        </AjrakDashboardItem>
+        <AjrakDashboardItem size="third">
+          <AjrakChartCard headingLevel="h2" title="Paying customers by plan">
+            <AjrakPieChart
               loading={busy}
               data={metrics?.byPlan ?? []}
               centerLabel="Customers"
               height={240}
             />
-          </FabricChartCard>
-        </FabricDashboardItem>
+          </AjrakChartCard>
+        </AjrakDashboardItem>
 
-        <FabricDashboardItem size="half">
-          <FabricChartCard headingLevel="h2" title="Sign-ups" description={`Per ${per}`}>
-            <FabricBarChart
+        <AjrakDashboardItem size="half">
+          <AjrakChartCard headingLevel="h2" title="Sign-ups" description={`Per ${per}`}>
+            <AjrakBarChart
               loading={busy}
               height={240}
               xAxis={[{ data: series.map((p) => p.start), valueFormatter: format }]}
               series={[{ label: "Sign-ups", data: series.map((p) => p.signups) }]}
             />
-          </FabricChartCard>
-        </FabricDashboardItem>
-        <FabricDashboardItem size="half">
-          <FabricChartCard
+          </AjrakChartCard>
+        </AjrakDashboardItem>
+        <AjrakDashboardItem size="half">
+          <AjrakChartCard
             headingLevel="h2"
             title="Revenue by industry"
             description="At the end of the period, USD"
           >
-            <FabricBarChart
+            <AjrakBarChart
               loading={busy}
               layout="horizontal"
               height={240}
@@ -188,26 +184,26 @@ export function DashboardPage() {
               yAxis={[{ data: (metrics?.byIndustry ?? []).map((i) => i.label) }]}
               series={[{ label: "Revenue", data: (metrics?.byIndustry ?? []).map((i) => i.value) }]}
             />
-          </FabricChartCard>
-        </FabricDashboardItem>
+          </AjrakChartCard>
+        </AjrakDashboardItem>
 
-        <FabricDashboardItem size="full">
-          <FabricChartCard
+        <AjrakDashboardItem size="full">
+          <AjrakChartCard
             headingLevel="h2"
             title="Overdue accounts"
             description="Customers whose latest invoice is unpaid, largest first"
             tableToggle={false}
             action={
-              <FabricButton
+              <AjrakButton
                 size="small"
                 onClick={() => navigate(`${routePath({ name: "customers" })}?status=past_due`)}
               >
                 View all
-              </FabricButton>
+              </AjrakButton>
             }
           >
             {overdue.length === 0 ? (
-              <FabricEmptyState
+              <AjrakEmptyState
                 size="sm"
                 title="Nothing overdue"
                 description="Every account is paid up."
@@ -215,10 +211,10 @@ export function DashboardPage() {
             ) : (
               <OverdueList customers={overdue} />
             )}
-          </FabricChartCard>
-        </FabricDashboardItem>
-      </FabricDashboardGrid>
-    </FabricDashboardPage>
+          </AjrakChartCard>
+        </AjrakDashboardItem>
+      </AjrakDashboardGrid>
+    </AjrakDashboardPage>
   );
 }
 
@@ -245,7 +241,7 @@ function OverdueList({ customers }: { customers: Customer[] }) {
           >
             {c.name}
           </Box>
-          <FabricStatus status="error" label="Past due" size="sm" />
+          <AjrakStatus status="error" label="Past due" size="sm" />
           <Box sx={{ width: 96, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
             {money.format(customerMrr(c))}
           </Box>

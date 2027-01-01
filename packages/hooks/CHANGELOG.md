@@ -1,4 +1,4 @@
-# @fabric-kit/hooks
+# @ajrak/hooks
 
 ## 0.9.0
 

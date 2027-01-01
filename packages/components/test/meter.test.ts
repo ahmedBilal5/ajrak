@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { meterState, meterValueText } from "../src/FabricMeter/meter";
+import { meterState, meterValueText } from "../src/AjrakMeter/meter";
 
 describe("meterState", () => {
   const thresholds = { warning: 0.8, critical: 1 };

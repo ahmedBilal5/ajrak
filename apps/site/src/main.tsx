@@ -11,7 +11,7 @@ import { App } from "./App";
 import { useAppearance, useScheme } from "./appearance";
 import { brandTheme, SyncScheme } from "./themes";
 
-// The live screens use Fabric's theme in the mode and brand chosen in the header. No
+// The live screens use Ajrak's theme in the mode and brand chosen in the header. No
 // CssBaseline: the page's own stylesheet owns the body, and the screens style themselves.
 function Root() {
   const { brand } = useAppearance();

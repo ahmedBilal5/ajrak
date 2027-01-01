@@ -1,6 +1,6 @@
-import { FabricButton, FabricStatus, useConfirm, useToast } from "@fabric-kit/components";
-import Add from "@fabric-kit/icons/Add";
-import { type FabricFilterDef, FabricListPage, useFilterParams } from "@fabric-kit/patterns";
+import { AjrakButton, AjrakStatus, useConfirm, useToast } from "@ajrak/components";
+import Add from "@ajrak/icons/Add";
+import { type AjrakFilterDef, AjrakListPage, useFilterParams } from "@ajrak/patterns";
 import type { GridColDef } from "@mui/x-data-grid";
 import { useMemo } from "react";
 import { OWNERS, type Project, type ProjectStatus, STATUS_LABELS, useProjects } from "../data";
@@ -8,7 +8,7 @@ import { useRouter } from "../router";
 import { href, routePath } from "../routes";
 import { formatDay, formatMoney, STATUS_COLORS } from "./format";
 
-const FILTERS: FabricFilterDef[] = [
+const FILTERS: AjrakFilterDef[] = [
   {
     id: "status",
     label: "Status",
@@ -42,7 +42,7 @@ const COLUMNS: GridColDef<Project>[] = [
     headerName: "Status",
     width: 140,
     renderCell: ({ row }) => (
-      <FabricStatus status={STATUS_COLORS[row.status]} label={STATUS_LABELS[row.status]} />
+      <AjrakStatus status={STATUS_COLORS[row.status]} label={STATUS_LABELS[row.status]} />
     ),
   },
   { field: "owner", headerName: "Owner", width: 130 },
@@ -79,16 +79,16 @@ export function ProjectsPage() {
   }, [projects, filters.search, filters.values]);
 
   return (
-    <FabricListPage<Project>
+    <AjrakListPage<Project>
       title="Projects"
       primaryAction={
-        <FabricButton
+        <AjrakButton
           variant="contained"
           startIcon={<Add />}
           href={href(routePath({ name: "project-new" }))}
         >
           New project
-        </FabricButton>
+        </AjrakButton>
       }
       filterBar={{
         filters: FILTERS,
@@ -104,7 +104,7 @@ export function ProjectsPage() {
       noun={["project", "projects"]}
       exportable
       bulkActions={(ids, clear) => (
-        <FabricButton
+        <AjrakButton
           variant="outlined"
           size="small"
           color="error"
@@ -124,7 +124,7 @@ export function ProjectsPage() {
           }}
         >
           Delete
-        </FabricButton>
+        </AjrakButton>
       )}
     />
   );

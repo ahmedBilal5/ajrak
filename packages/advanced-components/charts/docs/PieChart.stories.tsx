@@ -1,4 +1,4 @@
-import { FabricChartCard, FabricPieChart } from "@fabric-kit/charts";
+import { AjrakChartCard, AjrakPieChart } from "@ajrak/charts";
 import Box from "@mui/material/Box";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
@@ -6,10 +6,10 @@ import { customersByPlan, revenueByRegion, usd } from "./sampleData";
 
 const meta = {
   title: "Charts/Pie chart",
-  component: FabricPieChart,
+  component: AjrakPieChart,
   tags: ["test"],
   parameters: { layout: "padded" },
-} satisfies Meta<typeof FabricPieChart>;
+} satisfies Meta<typeof AjrakPieChart>;
 export default meta;
 type Story = StoryObj;
 
@@ -17,9 +17,9 @@ type Story = StoryObj;
 export const Default: Story = {
   render: () => (
     <Box sx={{ maxWidth: 480 }}>
-      <FabricChartCard title="Customers by plan">
-        <FabricPieChart data={customersByPlan} centerLabel="Customers" />
-      </FabricChartCard>
+      <AjrakChartCard title="Customers by plan">
+        <AjrakPieChart data={customersByPlan} centerLabel="Customers" />
+      </AjrakChartCard>
     </Box>
   ),
 };
@@ -28,9 +28,9 @@ export const Default: Story = {
 export const Pie: Story = {
   render: () => (
     <Box sx={{ maxWidth: 480 }}>
-      <FabricChartCard title="Customers by plan">
-        <FabricPieChart variant="pie" data={customersByPlan} />
-      </FabricChartCard>
+      <AjrakChartCard title="Customers by plan">
+        <AjrakPieChart variant="pie" data={customersByPlan} />
+      </AjrakChartCard>
     </Box>
   ),
 };
@@ -39,9 +39,9 @@ export const Pie: Story = {
 export const FoldedSlices: Story = {
   render: () => (
     <Box sx={{ maxWidth: 520 }}>
-      <FabricChartCard title="Revenue by region" description="This year, USD">
-        <FabricPieChart data={revenueByRegion} valueFormat={usd} centerLabel="Revenue" categoryLabel="Region" />
-      </FabricChartCard>
+      <AjrakChartCard title="Revenue by region" description="This year, USD">
+        <AjrakPieChart data={revenueByRegion} valueFormat={usd} centerLabel="Revenue" categoryLabel="Region" />
+      </AjrakChartCard>
     </Box>
   ),
   play: async ({ canvasElement }) => {

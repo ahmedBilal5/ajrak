@@ -1,16 +1,16 @@
 ---
 title: Tabs
 description: Switch between views of the same content without leaving the page.
-nav: Components/FabricTabs/Overview
-replaces: [components-fabrictabs--overview]
+nav: Components/AjrakTabs/Overview
+replaces: [components-ajraktabs--overview]
 ---
 
-import * as TabsStories from "../../../../../packages/components/src/FabricTabs/FabricTabs.stories";
+import * as TabsStories from "../../../../../packages/components/src/AjrakTabs/AjrakTabs.stories";
 
-`FabricTabs` switches between views at the same level of a page: a record's Overview, Activity and Settings. It's MUI's `Tabs` with a `tabs` list and six looks. It draws only the tab strip; you render the panel. For sections that open and close, use [FabricAccordion](?path=/docs/components-fabricaccordion--overview); for a choice that filters or changes a view, [FabricToggleButtonGroup](?path=/docs/components-fabrictogglebuttongroup--overview).
+`AjrakTabs` switches between views at the same level of a page: a record's Overview, Activity and Settings. It's MUI's `Tabs` with a `tabs` list and six looks. It draws only the tab strip; you render the panel. For sections that open and close, use [AjrakAccordion](?path=/docs/components-ajrakaccordion--overview); for a choice that filters or changes a view, [AjrakToggleButtonGroup](?path=/docs/components-ajraktogglebuttongroup--overview).
 
 ```tsx snippet
-<FabricTabs
+<AjrakTabs
   aria-label="Project sections"
   value={tab}
   onChange={(_event, next) => setTab(next)}
@@ -67,4 +67,4 @@ Labels don't wrap. When the tabs don't fit, use `variant="scrollable"` with `scr
 
 Built on MUI [`Tabs`](https://mui.com/material-ui/api/tabs/); every MUI prop works. MUI's `variant` (`standard`, `scrollable`, `fullWidth`) still sets the layout.
 
-<PropsTable of="FabricTabs" />
+<PropsTable of="AjrakTabs" />

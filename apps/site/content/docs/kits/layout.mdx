@@ -4,12 +4,12 @@ description: An application frame: a collapsible sidebar, a top bar, an optional
 nav: Kits/Layout/Overview
 ---
 
-import * as AppShellStories from "../../../../../packages/kits/layout/docs/FabricAppShell.stories";
+import * as AppShellStories from "../../../../../packages/kits/layout/docs/AjrakAppShell.stories";
 
-`@fabric-kit/layout` gives you a complete application frame: a collapsible sidebar, a top bar, an optional banner and footer, and a notification drawer. Put your page inside `FabricAppShell` for a responsive shell that follows dark mode. For the top of each page, use [FabricPageHeader](?path=/docs/kits-layout-fabricpageheader--docs).
+`@ajrak/layout` gives you a complete application frame: a collapsible sidebar, a top bar, an optional banner and footer, and a notification drawer. Put your page inside `AjrakAppShell` for a responsive shell that follows dark mode. For the top of each page, use [AjrakPageHeader](?path=/docs/kits-layout-ajrakpageheader--docs).
 
 ```bash
-pnpm add @fabric-kit/layout @fabric-kit/theme @mui/material @emotion/react @emotion/styled
+pnpm add @ajrak/layout @ajrak/theme @mui/material @emotion/react @emotion/styled
 ```
 
 <Example of={AppShellStories.Default} />
@@ -18,21 +18,21 @@ pnpm add @fabric-kit/layout @fabric-kit/theme @mui/material @emotion/react @emot
 
 | Component | What it does |
 | --- | --- |
-| `FabricAppShell` | Composes the sidebar, top bar, banner and footer around your page. Manages the sidebar state for you, or lets you control it. |
-| `FabricSidebar` | Navigation rail: 240px open, 66px collapsed on desktop, a temporary overlay on mobile. Optional logo and workspace switcher. |
-| `FabricTopBar` | App title, a search slot, custom action buttons, notifications, a theme toggle, an app switcher and a user menu. |
-| `FabricPageHeader` | The top of each page: breadcrumbs, title, status, actions with an overflow menu, and optional tabs. |
-| `FabricBanner` | A one-line, full-width notice above the shell (info, success, warning or error) with an optional action. |
-| `FabricFooter` | Links, a logo slot and an optional copyright line. |
-| `FabricNotificationDrawer` | A right-hand list of notifications with an unread count, a close button, mark-all-read, load-more and per-item actions. |
-| `FabricUserMenu`, `FabricAppSwitcher` | The top bar's menus, exported for custom headers. |
+| `AjrakAppShell` | Composes the sidebar, top bar, banner and footer around your page. Manages the sidebar state for you, or lets you control it. |
+| `AjrakSidebar` | Navigation rail: 240px open, 66px collapsed on desktop, a temporary overlay on mobile. Optional logo and workspace switcher. |
+| `AjrakTopBar` | App title, a search slot, custom action buttons, notifications, a theme toggle, an app switcher and a user menu. |
+| `AjrakPageHeader` | The top of each page: breadcrumbs, title, status, actions with an overflow menu, and optional tabs. |
+| `AjrakBanner` | A one-line, full-width notice above the shell (info, success, warning or error) with an optional action. |
+| `AjrakFooter` | Links, a logo slot and an optional copyright line. |
+| `AjrakNotificationDrawer` | A right-hand list of notifications with an unread count, a close button, mark-all-read, load-more and per-item actions. |
+| `AjrakUserMenu`, `AjrakAppSwitcher` | The top bar's menus, exported for custom headers. |
 
 ## Quick start
 
 ```tsx
-import { FabricAppShell, type NavigationItem } from '@fabric-kit/layout';
-import DashboardOutlined from '@fabric-kit/icons/DashboardOutlined';
-import SettingsOutlined from '@fabric-kit/icons/SettingsOutlined';
+import { AjrakAppShell, type NavigationItem } from '@ajrak/layout';
+import DashboardOutlined from '@ajrak/icons/DashboardOutlined';
+import SettingsOutlined from '@ajrak/icons/SettingsOutlined';
 
 const nav: NavigationItem[] = [
   { key: 'dashboard', label: 'Dashboard', icon: <DashboardOutlined />, path: '/' },
@@ -43,7 +43,7 @@ export function App() {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
 
   return (
-    <FabricAppShell
+    <AjrakAppShell
       sidebarProps={{ items: nav, selectedKey: 'dashboard' }}
       topBarProps={{
         appTitle: 'Acme Analytics',
@@ -54,12 +54,12 @@ export function App() {
       }}
     >
       <Dashboard />
-    </FabricAppShell>
+    </AjrakAppShell>
   );
 }
 ```
 
-`FabricAppShell` keeps the sidebar's open state. To control it, pass `sidebarOpen` and `onSidebarOpenChange`.
+`AjrakAppShell` keeps the sidebar's open state. To control it, pass `sidebarOpen` and `onSidebarOpenChange`.
 
 ## Routing
 
@@ -67,9 +67,9 @@ Each navigation item takes a `path` and an optional `onClick`. To render items a
 
 ```tsx
 import { Link } from 'react-router-dom';
-import { FabricAppShell } from '@fabric-kit/layout';
+import { AjrakAppShell } from '@ajrak/layout';
 
-<FabricAppShell sidebarProps={{ ...sidebar, linkComponent: Link }} {...rest} />
+<AjrakAppShell sidebarProps={{ ...sidebar, linkComponent: Link }} {...rest} />
 ```
 
 ## Top bar actions
@@ -86,28 +86,28 @@ topBarProps={{
 }}
 ```
 
-Pass `renderSearch` to put a search field in the bar (for example `FabricGlobalSearch` from `@fabric-kit/global-search`), and `showThemeToggle` with `themeMode` and `onThemeToggleClick` to add a light/dark switch.
+Pass `renderSearch` to put a search field in the bar (for example `AjrakGlobalSearch` from `@ajrak/global-search`), and `showThemeToggle` with `themeMode` and `onThemeToggleClick` to add a light/dark switch.
 
 <Example of={AppShellStories.WithSearchAndWorkspaces} />
 
 ## Banners and footers
 
 ```tsx snippet
-<FabricAppShell
+<AjrakAppShell
   bannerSlot={
-    <FabricBanner
+    <AjrakBanner
       fixed={false}
       severity="warning"
       message="Scheduled maintenance on Saturday from 02:00 to 04:00 UTC."
       action={{ label: 'Details', onClick: openStatusPage }}
     />
   }
-  footerSlot={<FabricFooter companyName="Acme Inc." links={[{ label: 'Privacy', href: '/privacy' }]} />}
+  footerSlot={<AjrakFooter companyName="Acme Inc." links={[{ label: 'Privacy', href: '/privacy' }]} />}
   {...props}
 />
 ```
 
-Inside the shell, pass `fixed={false}`: the shell measures the banner and pushes the sidebar and content down. On its own, a `FabricBanner` is fixed to the top of the viewport.
+Inside the shell, pass `fixed={false}`: the shell measures the banner and pushes the sidebar and content down. On its own, a `AjrakBanner` is fixed to the top of the viewport.
 
 <Example of={AppShellStories.WithBanner} />
 
@@ -125,6 +125,6 @@ Inside the shell, pass `fixed={false}`: the shell measures the banner and pushes
 
 ## API
 
-MUI has no app shell. It's built from Fabric components and MUI layout pieces (the sidebar is an MUI `Drawer`). The top bar, sidebar, banner, footer and drawer each take the props listed under `FabricAppShell`'s `topBarProps` and `sidebarProps`, or can be used on their own.
+MUI has no app shell. It's built from Ajrak components and MUI layout pieces (the sidebar is an MUI `Drawer`). The top bar, sidebar, banner, footer and drawer each take the props listed under `AjrakAppShell`'s `topBarProps` and `sidebarProps`, or can be used on their own.
 
-<PropsTable of="FabricAppShell" />
+<PropsTable of="AjrakAppShell" />

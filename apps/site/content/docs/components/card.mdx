@@ -1,20 +1,20 @@
 ---
 title: Card
 description: A surface for content and actions about one subject.
-nav: Components/FabricCard/Overview
-replaces: [components-fabriccard--overview]
+nav: Components/AjrakCard/Overview
+replaces: [components-ajrakcard--overview]
 ---
 
-import * as CardStories from "../../../../../packages/components/src/FabricCard/FabricCard.stories";
-import * as RecipeStories from "../../../../../packages/components/src/FabricCard/FabricCard.Recipes.stories";
+import * as CardStories from "../../../../../packages/components/src/AjrakCard/AjrakCard.stories";
+import * as RecipeStories from "../../../../../packages/components/src/AjrakCard/AjrakCard.Recipes.stories";
 
-`FabricCard` holds content and actions about one subject: a project, an app, a metric. It's MUI's `Card` with 8px corners, a soft shadow, `interactive` and `selected` states, and background tints. Fill it with Fabric's card parts, `FabricCardHeader` and `FabricCardRows`, and MUI's `CardContent`, `CardActions` and `CardMedia`. For a plain themed area, use [FabricSurface](?path=/docs/primitives-fabricsurface--docs); for a modal, [FabricDialog](?path=/docs/components-fabricdialog--overview).
+`AjrakCard` holds content and actions about one subject: a project, an app, a metric. It's MUI's `Card` with 8px corners, a soft shadow, `interactive` and `selected` states, and background tints. Fill it with Ajrak's card parts, `AjrakCardHeader` and `AjrakCardRows`, and MUI's `CardContent`, `CardActions` and `CardMedia`. For a plain themed area, use [AjrakSurface](?path=/docs/primitives-ajraksurface--docs); for a modal, [AjrakDialog](?path=/docs/components-ajrakdialog--overview).
 
 <Example of={CardStories.Default} />
 
 ## Header
 
-`FabricCardHeader` is MUI's `CardHeader` with Fabric's title and description styles: an icon in `avatar`, a 16px `title`, a smaller `subheader` and an `action`. `size="large"` makes the title 24px, for metric cards.
+`AjrakCardHeader` is MUI's `CardHeader` with Ajrak's title and description styles: an icon in `avatar`, a 16px `title`, a smaller `subheader` and an `action`. `size="large"` makes the title 24px, for metric cards.
 
 <Example of={CardStories.AppCard} />
 <Example of={CardStories.WithHeader} />
@@ -29,7 +29,7 @@ import * as RecipeStories from "../../../../../packages/components/src/FabricCar
 
 ## Rows
 
-`FabricCardRows` shows label and value pairs as a description list. Set `emphasized` on the row that is the total. `size="compact"` gives smaller rows with no padding, for a list item.
+`AjrakCardRows` shows label and value pairs as a description list. Set `emphasized` on the row that is the total. `size="compact"` gives smaller rows with no padding, for a list item.
 
 <Example of={CardStories.MetricCard} />
 
@@ -91,14 +91,14 @@ Common layouts to copy: a card that adds an item, an app launcher, a collection 
 
 Built on MUI [`Card`](https://mui.com/material-ui/api/card/); every MUI prop works.
 
-<PropsTable of="FabricCard" />
+<PropsTable of="AjrakCard" />
 
-### FabricCardHeader
+### AjrakCardHeader
 
 Built on MUI [`CardHeader`](https://mui.com/material-ui/api/card-header/).
 
-<PropsTable of="FabricCardHeader" />
+<PropsTable of="AjrakCardHeader" />
 
-### FabricCardRows
+### AjrakCardRows
 
-<PropsTable of="FabricCardRows" />
+<PropsTable of="AjrakCardRows" />

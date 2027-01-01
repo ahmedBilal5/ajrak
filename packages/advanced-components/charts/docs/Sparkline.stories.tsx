@@ -1,4 +1,4 @@
-import { FabricSparkline } from "@fabric-kit/charts";
+import { AjrakSparkline } from "@ajrak/charts";
 import Box from "@mui/material/Box";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
@@ -6,10 +6,10 @@ import { newCustomers, topAccounts, weeklyActive } from "./sampleData";
 
 const meta = {
   title: "Charts/Sparkline",
-  component: FabricSparkline,
+  component: AjrakSparkline,
   tags: ["test"],
   parameters: { layout: "padded" },
-} satisfies Meta<typeof FabricSparkline>;
+} satisfies Meta<typeof AjrakSparkline>;
 export default meta;
 type Story = StoryObj;
 
@@ -17,7 +17,7 @@ type Story = StoryObj;
 export const Default: Story = {
   render: () => (
     <Box sx={{ width: 200 }}>
-      <FabricSparkline data={weeklyActive} title="Weekly active users" />
+      <AjrakSparkline data={weeklyActive} title="Weekly active users" />
     </Box>
   ),
 };
@@ -26,7 +26,7 @@ export const Default: Story = {
 export const Bars: Story = {
   render: () => (
     <Box sx={{ width: 200 }}>
-      <FabricSparkline plotType="bar" data={newCustomers} title="New customers per month" />
+      <AjrakSparkline plotType="bar" data={newCustomers} title="New customers per month" />
     </Box>
   ),
 };
@@ -54,7 +54,7 @@ export const InATable: Story = {
             <tr key={a.name}>
               <td>{a.name}</td>
               <td>
-                <FabricSparkline data={trends[i]} width={120} height={28} title={`${a.name} seats`} />
+                <AjrakSparkline data={trends[i]} width={120} height={28} title={`${a.name} seats`} />
               </td>
             </tr>
           ))}
@@ -68,7 +68,7 @@ export const InATable: Story = {
 export const ScreenReaderSummary: Story = {
   render: () => (
     <Box sx={{ width: 200 }}>
-      <FabricSparkline data={[120, 98, 140, 134]} title="Signups" locale="en-US" />
+      <AjrakSparkline data={[120, 98, 140, 134]} title="Signups" locale="en-US" />
     </Box>
   ),
   play: async ({ canvasElement }) => {

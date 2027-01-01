@@ -1,20 +1,20 @@
-# @fabric-kit/layout
+# @ajrak/layout
 
-A complete application frame: `FabricAppShell` with a collapsible sidebar, top bar, banner, footer and notification drawer.
+A complete application frame: `AjrakAppShell` with a collapsible sidebar, top bar, banner, footer and notification drawer.
 
-Part of [Fabric](https://ahmedbilal5.github.io/fabric/), a free, open-source design system on top of MUI.
+Part of [Ajrak](https://ahmedbilal5.github.io/ajrak/), a free, open-source design system on top of MUI.
 
 ```bash
-pnpm add @fabric-kit/layout @fabric-kit/icons @mui/icons-material @mui/material @emotion/react @emotion/styled
+pnpm add @ajrak/layout @ajrak/icons @mui/icons-material @mui/material @emotion/react @emotion/styled
 ```
 
-Set up the theme first: see [Installation](https://ahmedbilal5.github.io/fabric/docs/foundations/installation/).
+Set up the theme first: see [Installation](https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/).
 
 ```tsx
-import Home from "@fabric-kit/icons/Home";
-import { FabricAppShell } from "@fabric-kit/layout";
+import Home from "@ajrak/icons/Home";
+import { AjrakAppShell } from "@ajrak/layout";
 
-<FabricAppShell
+<AjrakAppShell
   sidebarProps={{
     items: [{ key: "home", label: "Home", icon: <Home />, path: "/" }],
     selectedKey: "home",
@@ -22,10 +22,10 @@ import { FabricAppShell } from "@fabric-kit/layout";
   topBarProps={{ appTitle: "Acme" }}
 >
   <HomePage />
-</FabricAppShell>;
+</AjrakAppShell>;
 ```
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/kits/layout/](https://ahmedbilal5.github.io/fabric/docs/kits/layout/)
+Documentation: [https://ahmedbilal5.github.io/ajrak/docs/kits/layout/](https://ahmedbilal5.github.io/ajrak/docs/kits/layout/)
 
 ## License
 

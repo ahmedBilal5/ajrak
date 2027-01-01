@@ -36,7 +36,7 @@ type Story = StoryObj<typeof meta>;
 
 const body = () => within(document.body);
 
-/** Revenue, customers and sign-ups for a date range, from `FabricDashboardPage`. */
+/** Revenue, customers and sign-ups for a date range, from `AjrakDashboardPage`. */
 export const Dashboard: Story = {
   args: { path: "/" },
   play: async ({ canvasElement }) => {
@@ -49,7 +49,7 @@ export const Dashboard: Story = {
   },
 };
 
-/** Every customer, with search, filters, export and bulk delete, from `FabricListPage`. */
+/** Every customer, with search, filters, export and bulk delete, from `AjrakListPage`. */
 export const Customers: Story = { args: { path: "/customers" } };
 
 /** Filters live in the URL, so this link opens the list already filtered. */
@@ -63,19 +63,19 @@ export const FilteredCustomers: Story = {
   },
 };
 
-/** One customer: summary, invoices, usage and activity, from `FabricDetailPage`. */
+/** One customer: summary, invoices, usage and activity, from `AjrakDetailPage`. */
 export const Customer: Story = { args: { path: "/customers/c-1010" } };
 
-/** A create form with validation and a live price, from `FabricFormPage`. */
+/** A create form with validation and a live price, from `AjrakFormPage`. */
 export const NewCustomer: Story = { args: { path: "/customers/new" } };
 
 /** The same form, filled in from the record. */
 export const EditCustomer: Story = { args: { path: "/customers/c-1010/edit" } };
 
-/** Profile, workspace, appearance and notifications, from `FabricSettingsPage`. */
+/** Profile, workspace, appearance and notifications, from `AjrakSettingsPage`. */
 export const Settings: Story = { args: { path: "/settings/workspace" } };
 
-/** Unknown paths and deleted records show `FabricSystemPage`. */
+/** Unknown paths and deleted records show `AjrakSystemPage`. */
 export const NotFound: Story = {
   args: { path: "/customers/c-9999" },
   play: async ({ canvasElement }) => {

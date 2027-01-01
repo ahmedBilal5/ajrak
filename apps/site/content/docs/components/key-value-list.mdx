@@ -1,16 +1,16 @@
 ---
 title: Key-value list
 description: Labelled values for a record's details, in one or more columns.
-nav: Components/FabricKeyValueList/Overview
-replaces: [components-fabrickeyvaluelist--overview]
+nav: Components/AjrakKeyValueList/Overview
+replaces: [components-ajrakkeyvaluelist--overview]
 ---
 
-import * as KVStories from "../../../../../packages/components/src/FabricKeyValueList/FabricKeyValueList.stories";
+import * as KVStories from "../../../../../packages/components/src/AjrakKeyValueList/AjrakKeyValueList.stories";
 
-`FabricKeyValueList` shows label and value pairs that summarize a record: an invoice's customer, amount and due date, or a server's region and IP address. Use it in detail pages, side panels and confirmation screens. For values people edit, use form fields; for values compared across many records, a table.
+`AjrakKeyValueList` shows label and value pairs that summarize a record: an invoice's customer, amount and due date, or a server's region and IP address. Use it in detail pages, side panels and confirmation screens. For values people edit, use form fields; for values compared across many records, a table.
 
 ```tsx snippet
-<FabricKeyValueList
+<AjrakKeyValueList
   items={[
     { label: 'Customer', value: 'Northwind Traders' },
     { label: 'Invoice ID', value: 'INV-2041', copyable: true },
@@ -61,6 +61,6 @@ Labels and values wrap, including long unbroken strings such as keys and URLs.
 
 ## API
 
-MUI has no description-list component. `FabricKeyValueList` is built from MUI `Box`. Values can be any content, such as a `FabricStatus` or a `FabricRelativeTime`.
+MUI has no description-list component. `AjrakKeyValueList` is built from MUI `Box`. Values can be any content, such as a `AjrakStatus` or a `AjrakRelativeTime`.
 
-<PropsTable of="FabricKeyValueList" />
+<PropsTable of="AjrakKeyValueList" />

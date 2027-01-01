@@ -1,18 +1,18 @@
 ---
 title: Icon button
 description: A compact button with only an icon, for toolbars and rows.
-nav: Components/FabricIconButton/Overview
-replaces: [components-fabriciconbutton--overview]
+nav: Components/AjrakIconButton/Overview
+replaces: [components-ajrakiconbutton--overview]
 ---
 
-import * as IconButtonStories from "../../../../../packages/components/src/FabricIconButton/FabricIconButton.stories";
+import * as IconButtonStories from "../../../../../packages/components/src/AjrakIconButton/AjrakIconButton.stories";
 
-`FabricIconButton` is a 26px button with only an icon, for toolbars, rows and close buttons. It's MUI's `IconButton` with [FabricButton](?path=/docs/components-fabricbutton--overview)'s look, the same `variant` and `shape` props, and a required `aria-label`. For an action with a text label, use `FabricButton`; for an icon that opens a menu, [FabricMenuButton](?path=/docs/components-fabricmenubutton--overview).
+`AjrakIconButton` is a 26px button with only an icon, for toolbars, rows and close buttons. It's MUI's `IconButton` with [AjrakButton](?path=/docs/components-ajrakbutton--overview)'s look, the same `variant` and `shape` props, and a required `aria-label`. For an action with a text label, use `AjrakButton`; for an icon that opens a menu, [AjrakMenuButton](?path=/docs/components-ajrakmenubutton--overview).
 
 ```tsx snippet
-<FabricIconButton aria-label="Delete" color="error" onClick={remove}>
+<AjrakIconButton aria-label="Delete" color="error" onClick={remove}>
   <Delete />
-</FabricIconButton>
+</AjrakIconButton>
 ```
 
 <Example of={IconButtonStories.Default} />
@@ -31,7 +31,7 @@ import * as IconButtonStories from "../../../../../packages/components/src/Fabri
 
 ## Colors
 
-`color` is `primary` (the default), `error`, `info`, `success` or `warning`, with the same states as `FabricButton`'s colors. MUI's other `color` values aren't accepted.
+`color` is `primary` (the default), `error`, `info`, `success` or `warning`, with the same states as `AjrakButton`'s colors. MUI's other `color` values aren't accepted.
 
 <Example of={IconButtonStories.Colors} />
 
@@ -49,6 +49,6 @@ import * as IconButtonStories from "../../../../../packages/components/src/Fabri
 
 ## API
 
-Built on MUI [`IconButton`](https://mui.com/material-ui/api/icon-button/); every MUI prop works except `color`, which takes Fabric's colors. Both MUI `size` values render at 26px.
+Built on MUI [`IconButton`](https://mui.com/material-ui/api/icon-button/); every MUI prop works except `color`, which takes Ajrak's colors. Both MUI `size` values render at 26px.
 
-<PropsTable of="FabricIconButton" />
+<PropsTable of="AjrakIconButton" />

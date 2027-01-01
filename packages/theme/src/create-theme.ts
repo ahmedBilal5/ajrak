@@ -32,7 +32,7 @@ import {
   text,
   textVariant,
   zIndex,
-} from "@fabric-kit/design-tokens";
+} from "@ajrak/design-tokens";
 import {
   alpha,
   createTheme,
@@ -123,15 +123,15 @@ const chipTone = (scheme: "light" | "dark", color: string, disabled: boolean) =>
 const chipVariantVars = (variant: string, tone: ChipTone) => {
   if (variant === "outlined") {
     return {
-      "--fabric-chip-bg": "transparent",
-      "--fabric-chip-fg": tone.text,
-      "--fabric-chip-border": tone.border,
+      "--ajrak-chip-bg": "transparent",
+      "--ajrak-chip-fg": tone.text,
+      "--ajrak-chip-border": tone.border,
     };
   }
   if (variant === "filledAlt") {
-    return { "--fabric-chip-bg": tone.solid, "--fabric-chip-fg": tone.onSolid };
+    return { "--ajrak-chip-bg": tone.solid, "--ajrak-chip-fg": tone.onSolid };
   }
-  return { "--fabric-chip-bg": tone.bg, "--fabric-chip-fg": tone.text };
+  return { "--ajrak-chip-bg": tone.bg, "--ajrak-chip-fg": tone.text };
 };
 
 /**
@@ -142,9 +142,9 @@ const chipVariantVars = (variant: string, tone: ChipTone) => {
 const chipColorStyles = (theme: Theme, variant: string, light: ChipTone, night: ChipTone) => ({
   ...chipVariantVars(variant, light),
   ...theme.applyStyles("dark", chipVariantVars(variant, night)),
-  backgroundColor: "var(--fabric-chip-bg)",
-  color: "var(--fabric-chip-fg)",
-  ...(variant === "outlined" ? { borderColor: "var(--fabric-chip-border)" } : { border: "none" }),
+  backgroundColor: "var(--ajrak-chip-bg)",
+  color: "var(--ajrak-chip-fg)",
+  ...(variant === "outlined" ? { borderColor: "var(--ajrak-chip-border)" } : { border: "none" }),
 });
 
 const lightPalette = {
@@ -611,7 +611,7 @@ const baseThemeOptions: ThemeOptions = {
       },
     },
     // Fields: 8px radius, 1px border that only changes for
-    // focus (Fabric addition) and error, 16/24 value text, 8 padding (40px, small 32px).
+    // focus (Ajrak addition) and error, 16/24 value text, 8 padding (40px, small 32px).
     MuiOutlinedInput: {
       styleOverrides: {
         root: ({ theme }) => ({
@@ -1143,7 +1143,7 @@ const baseThemeOptions: ThemeOptions = {
           fontFamily: t.typography.fontFamily,
           fontSize: textVariant.bodyLg.fontSize,
           lineHeight: textVariant.bodyLg.lineHeight,
-          // MUI removes the top padding after a title; Fabric keeps the full 24px.
+          // MUI removes the top padding after a title; Ajrak keeps the full 24px.
           ".MuiDialogTitle-root + &": { paddingTop: spacing.xl },
         }),
       },
@@ -1345,17 +1345,17 @@ function deepmerge<T>(target: T, source: unknown): T {
   return out as T;
 }
 
-/** Fabric's default theme. */
+/** Ajrak's default theme. */
 export const theme = createTheme(baseThemeOptions);
 
 /**
- * Builds a Fabric theme with your overrides deep-merged over Fabric's options.
+ * Builds a Ajrak theme with your overrides deep-merged over Ajrak's options.
  * Use it to change the brand color, fonts, radii or any component override,
- * then pass the result to `FabricDesignSystemProvider`'s `theme` prop.
+ * then pass the result to `AjrakDesignSystemProvider`'s `theme` prop.
  *
  * @example
  * ```ts
- * const brandTheme = createFabricTheme({
+ * const brandTheme = createAjrakTheme({
  *   colorSchemes: {
  *     light: { palette: { primary: { main: "#2563EB" } } },
  *     dark: { palette: { primary: { main: "#93C5FD" } } },
@@ -1364,10 +1364,10 @@ export const theme = createTheme(baseThemeOptions);
  * });
  * ```
  */
-export function createFabricTheme(overrides: ThemeOptions = {}, ...args: object[]): Theme {
+export function createAjrakTheme(overrides: ThemeOptions = {}, ...args: object[]): Theme {
   const merged = deepmerge(baseThemeOptions, overrides);
 
-  // Fabric sets a font on every text variant, so a `typography.fontFamily` of your own
+  // Ajrak sets a font on every text variant, so a `typography.fontFamily` of your own
   // replaces it in each variant you don't set a font for yourself.
   const userTypography =
     typeof overrides.typography === "object" ? overrides.typography : undefined;
@@ -1394,13 +1394,13 @@ export function createFabricTheme(overrides: ThemeOptions = {}, ...args: object[
     const palette = mergedSchemes[scheme]?.palette;
     if (!user || !palette) continue;
 
-    // A palette color you override replaces Fabric's whole color, so MUI derives
-    // matching light/dark/contrast shades instead of keeping Fabric's.
+    // A palette color you override replaces Ajrak's whole color, so MUI derives
+    // matching light/dark/contrast shades instead of keeping Ajrak's.
     for (const key of ["primary", "secondary"] as const) {
       if (user[key]) palette[key] = { ...user[key] };
     }
 
-    // Values Fabric derives from its brand color follow your primary color.
+    // Values Ajrak derives from its brand color follow your primary color.
     const main = user.primary?.main;
     if (typeof main === "string") {
       palette.action = {
@@ -1426,7 +1426,7 @@ export function createFabricTheme(overrides: ThemeOptions = {}, ...args: object[
     }
 
     // Control neutrals follow your text and divider colors. The mix ratios reproduce
-    // Fabric's own control colors from Fabric's text and divider colors.
+    // Ajrak's own control colors from Ajrak's text and divider colors.
     if (user.text || user.divider) {
       const t = palette.text as { primary: string; secondary: string; disabled: string };
       const line = palette.divider as string;
@@ -1444,7 +1444,7 @@ export function createFabricTheme(overrides: ThemeOptions = {}, ...args: object[
   return createTheme(merged, ...args);
 }
 
-/** The palette keys `createFabricTheme` reads and adjusts. */
+/** The palette keys `createAjrakTheme` reads and adjusts. */
 interface PaletteLike {
   primary?: { main?: string; [key: string]: unknown };
   secondary?: { main?: string; [key: string]: unknown };

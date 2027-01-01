@@ -1,25 +1,25 @@
 import {
-  FabricActivityFeed,
-  FabricAvatar,
-  FabricButton,
-  FabricConfirmProvider,
-  FabricDialog,
-  FabricSelect,
-  FabricStatus,
-  FabricSwitch,
-  FabricTextField,
-  FabricToastProvider,
+  AjrakActivityFeed,
+  AjrakAvatar,
+  AjrakButton,
+  AjrakConfirmProvider,
+  AjrakDialog,
+  AjrakSelect,
+  AjrakStatus,
+  AjrakSwitch,
+  AjrakTextField,
+  AjrakToastProvider,
   useConfirm,
   useToast,
-} from "@fabric-kit/components";
-import PersonAddOutlined from "@fabric-kit/icons/PersonAddOutlined";
+} from "@ajrak/components";
+import PersonAddOutlined from "@ajrak/icons/PersonAddOutlined";
 import {
-  FabricDetailPage,
-  type FabricFilterDef,
-  FabricListPage,
+  AjrakDetailPage,
+  type AjrakFilterDef,
+  AjrakListPage,
   useFilterParams,
-} from "@fabric-kit/patterns";
-import { FabricInline, FabricStack, FabricText } from "@fabric-kit/primitives";
+} from "@ajrak/patterns";
+import { AjrakInline, AjrakStack, AjrakText } from "@ajrak/primitives";
 import Link from "@mui/material/Link";
 import type { GridColDef } from "@mui/x-data-grid";
 import { useMemo, useState } from "react";
@@ -64,7 +64,7 @@ const MEMBERS: Member[] = [
 const STATUS = { Active: "success", Invited: "queued", Suspended: "cancelled" } as const;
 const ROLES: Role[] = ["Owner", "Admin", "Editor", "Viewer"];
 
-const FILTERS: FabricFilterDef[] = [
+const FILTERS: AjrakFilterDef[] = [
   {
     id: "role",
     label: "Role",
@@ -80,14 +80,14 @@ const FILTERS: FabricFilterDef[] = [
 
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
 
-/** A team admin screen: FabricListPage for the members, FabricDetailPage for one member. */
+/** A team admin screen: AjrakListPage for the members, AjrakDetailPage for one member. */
 export function AdminConsole() {
   return (
-    <FabricConfirmProvider>
-      <FabricToastProvider>
+    <AjrakConfirmProvider>
+      <AjrakToastProvider>
         <Team />
-      </FabricToastProvider>
-    </FabricConfirmProvider>
+      </AjrakToastProvider>
+    </AjrakConfirmProvider>
   );
 }
 
@@ -127,9 +127,9 @@ function Team() {
       flex: 1,
       minWidth: 220,
       renderCell: ({ row }) => (
-        <FabricInline gap="sm" align="center" sx={{ minWidth: 0 }}>
-          <FabricAvatar name={row.name} size="md" />
-          <FabricStack sx={{ minWidth: 0, lineHeight: 1.4 }}>
+        <AjrakInline gap="sm" align="center" sx={{ minWidth: 0 }}>
+          <AjrakAvatar name={row.name} size="md" />
+          <AjrakStack sx={{ minWidth: 0, lineHeight: 1.4 }}>
             <Link
               component="button"
               type="button"
@@ -138,11 +138,11 @@ function Team() {
             >
               {row.name}
             </Link>
-            <FabricText textVariant="bodySm" color="text.secondary" truncate>
+            <AjrakText textVariant="bodySm" color="text.secondary" truncate>
               {row.email}
-            </FabricText>
-          </FabricStack>
-        </FabricInline>
+            </AjrakText>
+          </AjrakStack>
+        </AjrakInline>
       ),
     },
     { field: "role", headerName: "Role", width: 100 },
@@ -152,7 +152,7 @@ function Team() {
       headerName: "Two-factor",
       width: 110,
       renderCell: ({ row }) => (
-        <FabricSwitch
+        <AjrakSwitch
           size="small"
           checked={row.twoFactor}
           slotProps={{ input: { "aria-label": `Two-factor for ${row.name}` } }}
@@ -165,24 +165,24 @@ function Team() {
       display: "flex",
       headerName: "Status",
       width: 120,
-      renderCell: ({ row }) => <FabricStatus status={STATUS[row.status]} label={row.status} />,
+      renderCell: ({ row }) => <AjrakStatus status={STATUS[row.status]} label={row.status} />,
     },
   ];
 
   return (
-    <FabricListPage<Member>
+    <AjrakListPage<Member>
       title="Team"
       headerProps={{ titleComponent: "h3" }}
       description="Who can sign in to Acme, and what they can do."
       primaryAction={
         <>
-          <FabricButton
+          <AjrakButton
             variant="contained"
             startIcon={<PersonAddOutlined />}
             onClick={() => setInviting(true)}
           >
             Invite member
-          </FabricButton>
+          </AjrakButton>
           <InviteDialog
             open={inviting}
             onClose={() => setInviting(false)}
@@ -218,7 +218,7 @@ function Team() {
       columns={columns}
       noun={["member", "members"]}
       bulkActions={(ids, clear) => (
-        <FabricButton
+        <AjrakButton
           variant="outlined"
           size="small"
           color="error"
@@ -239,7 +239,7 @@ function Team() {
           }}
         >
           Suspend
-        </FabricButton>
+        </AjrakButton>
       )}
       gridProps={{ rowHeight: 60, hideFooter: true, sx: { height: "100%" } }}
       // Fill the sheet and let the grid scroll inside it: the sheet has a fixed
@@ -274,7 +274,7 @@ function InviteDialog({
     onClose();
   };
   return (
-    <FabricDialog
+    <AjrakDialog
       open={open}
       onClose={close}
       // Stay inside the sheet instead of covering the landing page.
@@ -297,8 +297,8 @@ function InviteDialog({
         },
       ]}
     >
-      <FabricStack gap="md">
-        <FabricTextField
+      <AjrakStack gap="md">
+        <AjrakTextField
           label="Email"
           type="email"
           value={email}
@@ -307,15 +307,15 @@ function InviteDialog({
           autoFocus
           fullWidth
         />
-        <FabricSelect
+        <AjrakSelect
           label="Role"
           value={role}
           options={ROLES.filter((r) => r !== "Owner").map((r) => ({ value: r, label: r }))}
           onValueChange={(value) => setRole(value as Role)}
           fullWidth
         />
-      </FabricStack>
-    </FabricDialog>
+      </AjrakStack>
+    </AjrakDialog>
   );
 }
 
@@ -331,15 +331,15 @@ function MemberPage({
   const toast = useToast();
   const suspended = member.status === "Suspended";
   return (
-    <FabricDetailPage
+    <AjrakDetailPage
       title={member.name}
       titleComponent="h3"
       onBack={onBack}
       backLabel="Back to team"
-      status={<FabricStatus status={STATUS[member.status]} label={member.status} />}
+      status={<AjrakStatus status={STATUS[member.status]} label={member.status} />}
       meta={`${member.role} · ${member.email}`}
       actions={
-        <FabricButton
+        <AjrakButton
           variant="outlined"
           onClick={() => {
             onChange(member.id, { status: suspended ? "Active" : "Suspended" });
@@ -347,7 +347,7 @@ function MemberPage({
           }}
         >
           {suspended ? "Reactivate" : "Suspend"}
-        </FabricButton>
+        </AjrakButton>
       }
       summary={[
         { label: "Email", value: member.email, copyable: true },
@@ -360,7 +360,7 @@ function MemberPage({
           value: "activity",
           label: "Activity",
           content: (
-            <FabricActivityFeed
+            <AjrakActivityFeed
               dense
               dayHeadingComponent="h4"
               items={[
@@ -393,7 +393,7 @@ function MemberPage({
           value: "security",
           label: "Security",
           content: (
-            <FabricSwitch
+            <AjrakSwitch
               label="Require two-factor sign-in"
               checked={member.twoFactor}
               onChange={(_, checked) => onChange(member.id, { twoFactor: checked })}

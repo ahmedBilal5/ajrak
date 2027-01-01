@@ -1,13 +1,13 @@
 ---
 title: Circular progress
 description: A spinner for work in progress, or a ring that fills as it completes.
-nav: Components/FabricCircularProgress/Overview
-replaces: [components-fabriccircularprogress--overview]
+nav: Components/AjrakCircularProgress/Overview
+replaces: [components-ajrakcircularprogress--overview]
 ---
 
-import * as CircularProgressStories from "../../../../../packages/components/src/FabricCircularProgress/FabricCircularProgress.stories";
+import * as CircularProgressStories from "../../../../../packages/components/src/AjrakCircularProgress/AjrakCircularProgress.stories";
 
-`FabricCircularProgress` is a spinner for work that's in progress, or a ring that fills as it completes. It's MUI's `CircularProgress` with a default `size` of 24px instead of 40px, to fit rows and dense layouts. For a button that's saving, use [FabricButton](?path=/docs/components-fabricbutton--overview)'s `loading`; while the content's layout is known, show [FabricSkeleton](?path=/docs/components-fabricskeleton--overview) instead.
+`AjrakCircularProgress` is a spinner for work that's in progress, or a ring that fills as it completes. It's MUI's `CircularProgress` with a default `size` of 24px instead of 40px, to fit rows and dense layouts. For a button that's saving, use [AjrakButton](?path=/docs/components-ajrakbutton--overview)'s `loading`; while the content's layout is known, show [AjrakSkeleton](?path=/docs/components-ajrakskeleton--overview) instead.
 
 <Example of={CircularProgressStories.Default} />
 
@@ -53,13 +53,13 @@ To show the percentage, place text over the ring.
 - Name it with `aria-label` to say what's loading, unless text beside it already does.
 
 ```tsx snippet
-<FabricCircularProgress aria-label="Loading products" />
+<AjrakCircularProgress aria-label="Loading products" />
 ```
 
-- For work that goes on after the reader has moved elsewhere, tell them when it's done with a [FabricSnackbar](?path=/docs/components-fabricsnackbar--overview).
+- For work that goes on after the reader has moved elsewhere, tell them when it's done with a [AjrakSnackbar](?path=/docs/components-ajraksnackbar--overview).
 
 ## API
 
 Built on MUI [`CircularProgress`](https://mui.com/material-ui/api/circular-progress/); every MUI prop works.
 
-<PropsTable of="FabricCircularProgress" />
+<PropsTable of="AjrakCircularProgress" />

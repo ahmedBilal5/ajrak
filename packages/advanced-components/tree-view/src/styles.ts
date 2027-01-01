@@ -42,23 +42,23 @@ export const columnHeaderRowSx: SxProps<Theme> = {
 };
 
 /**
- * Ready-made sx presets for {@link FabricTreeView}.
+ * Ready-made sx presets for {@link AjrakTreeView}.
  *
  * Usage:
  * ```tsx
- * import { fabricTreeViewStyles } from '@fabric-kit/tree-view';
- * <FabricTreeView sx={fabricTreeViewStyles.rowList} nodes={nodes} />
+ * import { ajrakTreeViewStyles } from '@ajrak/tree-view';
+ * <AjrakTreeView sx={ajrakTreeViewStyles.rowList} nodes={nodes} />
  * ```
  *
  * Mix with your own overrides:
  * ```tsx
- * <FabricTreeView sx={{ ...fabricTreeViewStyles.rowList, width: 280 }} />
+ * <AjrakTreeView sx={{ ...ajrakTreeViewStyles.rowList, width: 280 }} />
  * ```
  *
  * All values are plain SxProps objects — no styles are applied by the
  * component itself, so consumers have full control.
  */
-export const fabricTreeViewStyles = {
+export const ajrakTreeViewStyles = {
   /**
    * Row-list — each item looks like a table row.
    * 48px height, bottom divider, hover shadow, selected background.

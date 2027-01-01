@@ -4,7 +4,7 @@
  * meta's decorators around it.
  *
  * Storybook's own `composeStory` does this too, but brings its test library (about
- * 1 MB) into every example frame. Fabric's stories only use args, `render` and
+ * 1 MB) into every example frame. Ajrak's stories only use args, `render` and
  * decorators; loaders, `play` and globals belong to Storybook and don't run here.
  */
 

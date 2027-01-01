@@ -6,7 +6,7 @@ import {
   getMentionedIds,
   mentionsToDisplay,
   parseMentions,
-} from "../src/FabricComments/mentions";
+} from "../src/AjrakComments/mentions";
 
 const jane = { id: "u1", name: "Jane Doe", description: "jane@example.com" };
 const janet = { id: "u2", name: "Janet", description: "Finance" };

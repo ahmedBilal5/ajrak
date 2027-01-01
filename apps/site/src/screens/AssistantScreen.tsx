@@ -1,7 +1,7 @@
-import { FabricChatbot, type FabricChatbotSendHandler } from "@fabric-kit/chatbot";
-import { FabricBreadcrumbs } from "@fabric-kit/components";
-import { spacing } from "@fabric-kit/design-tokens";
-import { FabricDivider, FabricStack, FabricText } from "@fabric-kit/primitives";
+import { AjrakChatbot, type AjrakChatbotSendHandler } from "@ajrak/chatbot";
+import { AjrakBreadcrumbs } from "@ajrak/components";
+import { spacing } from "@ajrak/design-tokens";
+import { AjrakDivider, AjrakStack, AjrakText } from "@ajrak/primitives";
 
 function wait(ms: number, signal: AbortSignal) {
   return new Promise<void>((resolve, reject) => {
@@ -21,7 +21,7 @@ const ANSWERS: Record<string, string> = {
     "Go to Reports, pick a date range, then Export. You can download a CSV or schedule a weekly email to your team.",
 };
 
-const sendDemo: FabricChatbotSendHandler = async (question, { signal, onToken }) => {
+const sendDemo: AjrakChatbotSendHandler = async (question, { signal, onToken }) => {
   await wait(500, signal);
   const answer = /refund/i.test(question)
     ? ANSWERS.refund
@@ -35,32 +35,32 @@ const sendDemo: FabricChatbotSendHandler = async (question, { signal, onToken })
   return { sources: [{ label: "Help center", href: "https://example.com/help" }] };
 };
 
-/** Concept screen: a help article with the Fabric assistant open beside it. */
+/** Concept screen: a help article with the Ajrak assistant open beside it. */
 export function AssistantScreen() {
   return (
-    <FabricStack
+    <AjrakStack
       sx={{ height: "100%", bgcolor: "background.paper", p: 4, pr: { md: "460px" } }}
       gap="md"
     >
-      <FabricBreadcrumbs
+      <AjrakBreadcrumbs
         items={[{ label: "Help center", href: "#assistant" }, { label: "Orders" }]}
       />
-      <FabricText textVariant="headingLg" component="h3" sx={{ m: 0 }}>
+      <AjrakText textVariant="headingLg" component="h3" sx={{ m: 0 }}>
         Managing orders
-      </FabricText>
-      <FabricText textVariant="bodyMd" color="text.secondary">
+      </AjrakText>
+      <AjrakText textVariant="bodyMd" color="text.secondary">
         Track every order from checkout to delivery: change items, send updates and handle returns
         from one place.
-      </FabricText>
-      <FabricDivider />
-      <FabricText textVariant="headingSm" component="h4" sx={{ m: 0 }}>
+      </AjrakText>
+      <AjrakDivider />
+      <AjrakText textVariant="headingSm" component="h4" sx={{ m: 0 }}>
         Edit an order
-      </FabricText>
-      <FabricText textVariant="bodyMd">
+      </AjrakText>
+      <AjrakText textVariant="bodyMd">
         Orders can be edited until they ship. Open the order, change quantities or the address, and
         save.
-      </FabricText>
-      <FabricChatbot
+      </AjrakText>
+      <AjrakChatbot
         defaultOpen
         hideable={false}
         initialMessage="Hi Jane. Ask me anything about your store."
@@ -74,6 +74,6 @@ export function AssistantScreen() {
           "& > [role=dialog]": { width: { xs: "100%", sm: 400 }, height: "100%" },
         }}
       />
-    </FabricStack>
+    </AjrakStack>
   );
 }

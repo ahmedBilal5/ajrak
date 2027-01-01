@@ -1,20 +1,20 @@
 {
-  "name": "@fabric-kit/theme",
+  "name": "@ajrak/theme",
   "version": "0.9.0",
-  "description": "MUI theme built from Fabric design tokens, with light and dark color schemes.",
+  "description": "MUI theme built from Ajrak design tokens, with light and dark color schemes.",
   "license": "MIT",
   "author": "Ahmed Bilal",
-  "homepage": "https://ahmedbilal5.github.io/fabric/",
+  "homepage": "https://ahmedbilal5.github.io/ajrak/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ahmedBilal5/fabric.git",
+    "url": "git+https://github.com/ahmedBilal5/ajrak.git",
     "directory": "packages/theme"
   },
   "bugs": {
-    "url": "https://github.com/ahmedBilal5/fabric/issues"
+    "url": "https://github.com/ahmedBilal5/ajrak/issues"
   },
   "keywords": [
-    "fabric",
+    "ajrak",
     "mui",
     "material-ui",
     "react",
@@ -44,7 +44,7 @@
     "test": "vitest run --config vitest.config.ts"
   },
   "dependencies": {
-    "@fabric-kit/design-tokens": "workspace:^"
+    "@ajrak/design-tokens": "workspace:^"
   },
   "peerDependencies": {
     "@emotion/react": "^11.0.0",

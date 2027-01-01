@@ -1,4 +1,4 @@
-# @fabric-kit/date-picker
+# @ajrak/date-picker
 
 ## 0.9.0
 

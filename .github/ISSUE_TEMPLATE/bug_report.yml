@@ -1,12 +1,12 @@
 name: Bug report
-description: Something in a Fabric package doesn't work as documented.
+description: Something in a Ajrak package doesn't work as documented.
 labels: [bug]
 body:
   - type: input
     id: package
     attributes:
       label: Package and version
-      placeholder: "@fabric-kit/components 0.1.0"
+      placeholder: "@ajrak/components 0.1.0"
     validations:
       required: true
   - type: textarea

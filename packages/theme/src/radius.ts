@@ -1,19 +1,19 @@
-import { radii } from "@fabric-kit/design-tokens";
+import { radii } from "@ajrak/design-tokens";
 
 // The theme's base radius, `theme.shape.borderRadius`, as the CSS variable MUI emits for it.
-// The fallback keeps corners right when a component renders without Fabric's theme.
+// The fallback keeps corners right when a component renders without Ajrak's theme.
 const BASE = `var(--mui-shape-borderRadius, ${radii.md}px)`;
 
 const times = (factor: number) => `calc(${BASE} * ${factor})`;
 
 /**
  * Corner radii that follow the theme's `shape.borderRadius`, for `sx`, `styled` and style
- * overrides. Each step is a fixed multiple of the base, so with Fabric's default base of 4px they
+ * overrides. Each step is a fixed multiple of the base, so with Ajrak's default base of 4px they
  * match the `radii` tokens: `sm` 2px, `md` 4px, `lg` 8px, `xl` 12px, `2xl` 16px, `3xl` 24px.
  * `none` and `full` (pills and circles) don't scale.
  *
- * Use `radius` in components so an app's `createFabricTheme({ shape: { borderRadius } })` rounds
- * them. Use the `radii` tokens from `@fabric-kit/design-tokens` for a corner that must stay fixed.
+ * Use `radius` in components so an app's `createAjrakTheme({ shape: { borderRadius } })` rounds
+ * them. Use the `radii` tokens from `@ajrak/design-tokens` for a corner that must stay fixed.
  *
  * @example
  * <Box sx={{ borderRadius: radius.lg }} />

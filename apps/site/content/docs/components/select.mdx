@@ -1,16 +1,16 @@
 ---
 title: Select
 description: Choose one option from a dropdown list.
-nav: Components/FabricSelect/Overview
-replaces: [components-fabricselect--overview]
+nav: Components/AjrakSelect/Overview
+replaces: [components-ajrakselect--overview]
 ---
 
-import * as SelectStories from "../../../../../packages/components/src/FabricSelect/FabricSelect.stories";
+import * as SelectStories from "../../../../../packages/components/src/AjrakSelect/AjrakSelect.stories";
 
-`FabricSelect` picks one value from a list that opens on click: an assignee, a country, a filter. It's MUI's `Select` with an `options` list (with icons), a `label`, `helperText` and `error` built in, and `onValueChange`. For a few options that should all stay visible, use [FabricRadioGroup](?path=/docs/components-fabricradiogroup--overview); to type and filter, or to choose several, use [FabricAutocomplete](?path=/docs/components-fabricautocomplete--overview).
+`AjrakSelect` picks one value from a list that opens on click: an assignee, a country, a filter. It's MUI's `Select` with an `options` list (with icons), a `label`, `helperText` and `error` built in, and `onValueChange`. For a few options that should all stay visible, use [AjrakRadioGroup](?path=/docs/components-ajrakradiogroup--overview); to type and filter, or to choose several, use [AjrakAutocomplete](?path=/docs/components-ajrakautocomplete--overview).
 
 ```tsx snippet
-<FabricSelect
+<AjrakSelect
   label="Assignee"
   value={assignee}
   onValueChange={setAssignee}
@@ -72,10 +72,10 @@ The closed select shows the chosen option's label. `showValue` adds the value in
 
 ## Limitations
 
-- **One value.** The value is a string. For several values, use [FabricAutocomplete](?path=/docs/components-fabricautocomplete--overview) with `multiple`.
+- **One value.** The value is a string. For several values, use [AjrakAutocomplete](?path=/docs/components-ajrakautocomplete--overview) with `multiple`.
 
 ## API
 
 Built on MUI [`Select`](https://mui.com/material-ui/api/select/) inside a `FormControl`; every `Select` prop works.
 
-<PropsTable of="FabricSelect" />
+<PropsTable of="AjrakSelect" />

@@ -15,10 +15,10 @@
     "typecheck:stories": {
       "dependsOn": ["build", "^build"]
     },
-    "@fabric-kit/icons#typecheck": {
+    "@ajrak/icons#typecheck": {
       "dependsOn": ["build"]
     },
-    "@fabric-kit/site#build": {
+    "@ajrak/site#build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"],
       "env": ["SITE_BASE"]

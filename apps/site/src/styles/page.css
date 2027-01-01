@@ -1,11 +1,11 @@
 /* Hallmark · shape: Workbench · genre: modern-minimal · theme: Coral (deal 2/3, seed fabric-free-open-source-react-f829·e1f41879·2026-11-07·r0) · job: sign up · draw: 7bbe24
- * hero: Banner · nav: search-led bar · footer: statement · imagery: the product · signature: a live Fabric analytics app laid on the desk as a cotton sheet, clickable
+ * hero: Banner · nav: search-led bar · footer: statement · imagery: the product · signature: a live Ajrak analytics app laid on the desk as a cotton sheet, clickable
  * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the argument is "the rest of the app is built", so every screen is a whole working app, never a component sample */
 /* Hallmark · waive 79 · guard: the showcase sheet begins 40px under the hero, so the fold shows the live dashboard · reason: Banner posture, the product is the first section */
 /* Hallmark · waive 44c · guard: the live analytics dashboard sheet fills the first screen under the hero · reason: the Banner hero hands the screen to the dashboard, the page's signature */
 /* Hallmark · waive 75 · guard: the 10px text is status chips inside the live product screens, not page copy · reason: app density inside a product capture */
-/* Hallmark · waive 39b · guard: the off-size controls are inside the live dashboard and admin console sheets · reason: those screens show Fabric app controls at their real 26 to 40px app size */
+/* Hallmark · waive 39b · guard: the off-size controls are inside the live dashboard and admin console sheets · reason: those screens show Ajrak app controls at their real 26 to 40px app size */
 /* Hallmark · answered 40 · MUI draws a field's edge on the sibling notched-outline fieldset, now 45% of the text color (about 3.4:1); the measured <input> is borderless by design */
 /* Hallmark · swap: job "try" from the draw became "sign up"; a developer library's action is its install command */
 @import url("./tokens.css");
@@ -51,15 +51,15 @@
   text-decoration: none;
   justify-self: start;
 }
-.wordmark__weft {
-  /* Lighter than the accent in light mode, so the weft reads against the dark warp,
-   * as the accent does against the light warp in dark mode. */
+.wordmark__star {
+  /* Lighter than the accent in light mode, so the star reads against the dark tile,
+   * as the accent does against the light tile in dark mode. */
   fill: color-mix(in oklab, var(--color-accent-2) 65%, var(--color-paper));
 }
-:root.dark .wordmark__weft {
+:root.dark .wordmark__star {
   fill: var(--color-accent-2);
 }
-.wordmark__warp {
+.wordmark__tile {
   fill: var(--color-ink);
 }
 .nav__end {
@@ -571,7 +571,7 @@
   transform: translateZ(0);
   isolation: isolate;
 }
-/* The screens follow the Fabric theme's mode; the page around them stays light. */
+/* The screens follow the Ajrak theme's mode; the page around them stays light. */
 .dark .sheet__screen {
   color: var(--mui-palette-text-primary);
   background: var(--mui-palette-background-default);

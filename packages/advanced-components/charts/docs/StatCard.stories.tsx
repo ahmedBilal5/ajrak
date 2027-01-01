@@ -1,5 +1,5 @@
-import { FabricStatCard } from "@fabric-kit/charts";
-import PeopleIcon from "@fabric-kit/icons/PeopleOutlined";
+import { AjrakStatCard } from "@ajrak/charts";
+import PeopleIcon from "@ajrak/icons/PeopleOutlined";
 import Box from "@mui/material/Box";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
@@ -7,10 +7,10 @@ import { churnRate, mrrTotal, newCustomers, usd } from "./sampleData";
 
 const meta = {
   title: "Charts/Stat card",
-  component: FabricStatCard,
+  component: AjrakStatCard,
   tags: ["test"],
   parameters: { layout: "padded" },
-} satisfies Meta<typeof FabricStatCard>;
+} satisfies Meta<typeof AjrakStatCard>;
 export default meta;
 type Story = StoryObj;
 
@@ -24,7 +24,7 @@ const Row = ({ children }: { children: React.ReactNode }) => (
 export const Default: Story = {
   render: () => (
     <Box sx={{ maxWidth: 300 }}>
-      <FabricStatCard
+      <AjrakStatCard
         label="Monthly recurring revenue"
         value={mrrTotal[11]}
         previousValue={mrrTotal[10]}
@@ -41,7 +41,7 @@ export const Row4: Story = {
   name: "Row of stats",
   render: () => (
     <Row>
-      <FabricStatCard
+      <AjrakStatCard
         label="Monthly recurring revenue"
         value={mrrTotal[11]}
         previousValue={mrrTotal[10]}
@@ -49,7 +49,7 @@ export const Row4: Story = {
         valueFormat={usd}
         trend={mrrTotal}
       />
-      <FabricStatCard
+      <AjrakStatCard
         label="New customers"
         value={newCustomers[11]}
         previousValue={newCustomers[10]}
@@ -57,7 +57,7 @@ export const Row4: Story = {
         trend={newCustomers}
         trendType="bar"
       />
-      <FabricStatCard
+      <AjrakStatCard
         label="Churn"
         value={churnRate[11]}
         previousValue={churnRate[10]}
@@ -67,7 +67,7 @@ export const Row4: Story = {
         valueFormat={{ style: "percent", maximumFractionDigits: 1 }}
         trend={churnRate}
       />
-      <FabricStatCard
+      <AjrakStatCard
         label="Active seats"
         value={4_212}
         previousValue={4_212}
@@ -83,9 +83,9 @@ export const Row4: Story = {
 export const Simple: Story = {
   render: () => (
     <Row>
-      <FabricStatCard label="Open tickets" value={38} change={0.12} goodDirection="down" comparisonLabel="vs last week" />
-      <FabricStatCard label="Average first reply" value="1h 42m" change={-0.08} goodDirection="down" comparisonLabel="vs last week" />
-      <FabricStatCard label="Page views" value={182_340} change={0.034} goodDirection="neutral" comparisonLabel="vs last week" />
+      <AjrakStatCard label="Open tickets" value={38} change={0.12} goodDirection="down" comparisonLabel="vs last week" />
+      <AjrakStatCard label="Average first reply" value="1h 42m" change={-0.08} goodDirection="down" comparisonLabel="vs last week" />
+      <AjrakStatCard label="Page views" value={182_340} change={0.034} goodDirection="neutral" comparisonLabel="vs last week" />
     </Row>
   ),
 };
@@ -94,8 +94,8 @@ export const Simple: Story = {
 export const Loading: Story = {
   render: () => (
     <Row>
-      <FabricStatCard label="Monthly recurring revenue" value={null} loading />
-      <FabricStatCard label="New customers" value={null} loading />
+      <AjrakStatCard label="Monthly recurring revenue" value={null} loading />
+      <AjrakStatCard label="New customers" value={null} loading />
     </Row>
   ),
 };
@@ -104,7 +104,7 @@ export const Loading: Story = {
 export const Clickable: Story = {
   render: () => (
     <Box sx={{ maxWidth: 300 }}>
-      <FabricStatCard
+      <AjrakStatCard
         label="New customers"
         value={92}
         previousValue={77}
@@ -125,7 +125,7 @@ export const Clickable: Story = {
 export const ScreenReaderText: Story = {
   render: () => (
     <Box sx={{ maxWidth: 300 }}>
-      <FabricStatCard label="Churn" value={0.018} previousValue={0.019} goodDirection="down" comparisonLabel="vs last month" valueFormat={{ style: "percent", maximumFractionDigits: 1 }} locale="en-US" />
+      <AjrakStatCard label="Churn" value={0.018} previousValue={0.019} goodDirection="down" comparisonLabel="vs last month" valueFormat={{ style: "percent", maximumFractionDigits: 1 }} locale="en-US" />
     </Box>
   ),
   play: async ({ canvasElement }) => {

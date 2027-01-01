@@ -1,4 +1,4 @@
-# @fabric-kit/charts
+# @ajrak/charts
 
 ## 0.9.0
 

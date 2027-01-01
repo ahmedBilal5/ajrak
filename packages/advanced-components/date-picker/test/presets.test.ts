@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dateRangePresets, matchPreset } from "../src/FabricDateRangePicker/presets";
+import { dateRangePresets, matchPreset } from "../src/AjrakDateRangePicker/presets";
 
 const ymd = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 const range = (p: { getRange: (t: Date) => { start: Date; end: Date } }, today: Date) => {

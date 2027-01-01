@@ -16,7 +16,7 @@ const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 const siteRoot = fileURLToPath(new URL(".", import.meta.url)).replace(/\\/g, "/");
 
 // Code colours are CSS variables (set in styles/docs.css), so they follow the site's tokens.
-const codeTheme = createCssVariablesTheme({ name: "fabric", variablePrefix: "--code-" });
+const codeTheme = createCssVariablesTheme({ name: "ajrak", variablePrefix: "--code-" });
 
 /** React and MUI in long-lived chunks; the live screens are split by `React.lazy`. */
 const CHUNKS: [name: string, test: RegExp][] = [
@@ -34,10 +34,10 @@ function vendorChunk(id: string) {
   return CHUNKS.find(([, test]) => test.test(id))?.[0];
 }
 
-// Served from GitHub Pages at https://ahmedbilal5.github.io/fabric/: the landing page at
+// Served from GitHub Pages at https://ahmedbilal5.github.io/ajrak/: the landing page at
 // the root, the docs under docs/, and Storybook under storybook/ (added by the Pages build).
 export default defineConfig({
-  base: process.env.SITE_BASE ?? "/fabric/",
+  base: process.env.SITE_BASE ?? "/ajrak/",
   plugins: [
     {
       enforce: "pre",
@@ -64,7 +64,7 @@ export default defineConfig({
     docsIndex(repoRoot),
     {
       // Every page and example frame sets light or dark before it paints.
-      name: "fabric-appearance-head",
+      name: "ajrak-appearance-head",
       transformIndexHtml: () => [
         { tag: "script", children: APPEARANCE_HEAD_SCRIPT, injectTo: "head-prepend" },
       ],
@@ -72,7 +72,7 @@ export default defineConfig({
     {
       // Stories import their test helpers; the example frame only needs `fn`, and
       // `play` functions never run there. Storybook's own modules keep the real one.
-      name: "fabric-stories-test-helpers",
+      name: "ajrak-stories-test-helpers",
       enforce: "pre",
       resolveId(source, importer) {
         if (source === "storybook/test" && importer && /\.stories\.tsx?$/.test(importer))
@@ -80,14 +80,14 @@ export default defineConfig({
       },
     },
     {
-      // Stories (and the package code they import) use Fabric packages their own package
-      // may not depend on: Storybook finds them with aliases. Resolve every Fabric import
+      // Stories (and the package code they import) use Ajrak packages their own package
+      // may not depend on: Storybook finds them with aliases. Resolve every Ajrak import
       // from outside the site as the site would, so it builds and the example frame
       // shares one copy of each package (one theme, one set of contexts).
-      name: "fabric-packages-from-site",
+      name: "ajrak-packages-from-site",
       enforce: "pre",
       resolveId(source, importer) {
-        if (!source.startsWith("@fabric-kit/") || !importer) return;
+        if (!source.startsWith("@ajrak/") || !importer) return;
         const file = importer.replace(/\\/g, "/");
         if (!file.startsWith(repoRoot.replace(/\\/g, "/")) || file.startsWith(siteRoot)) return;
         return this.resolve(source, `${siteRoot}index.html`, { skipSelf: true });

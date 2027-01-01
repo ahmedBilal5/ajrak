@@ -4,12 +4,12 @@ description: A drawer that shows a document's saved versions, with preview, rena
 nav: Kits/Versioning/Overview
 ---
 
-import * as Stories from "../../../../../packages/kits/versioning/docs/FabricVersionHistoryDrawer.stories";
+import * as Stories from "../../../../../packages/kits/versioning/docs/AjrakVersionHistoryDrawer.stories";
 
-`FabricVersionHistoryDrawer` shows a document's saved versions on a timeline, like the version history in a docs or design tool. Published versions show their names; runs of autosaved drafts collapse into a single group. Each version has a menu for **Preview**, **Rename**, **Restore**, **Duplicate** and **Delete**.
+`AjrakVersionHistoryDrawer` shows a document's saved versions on a timeline, like the version history in a docs or design tool. Published versions show their names; runs of autosaved drafts collapse into a single group. Each version has a menu for **Preview**, **Rename**, **Restore**, **Duplicate** and **Delete**.
 
 ```bash
-pnpm add @fabric-kit/versioning
+pnpm add @ajrak/versioning
 ```
 
 <Example of={Stories.Default} />
@@ -19,9 +19,9 @@ pnpm add @fabric-kit/versioning
 You own the data. Pass the versions (newest first) and a handler for each action you support. An action only appears when its handler is set.
 
 ```tsx
-import { FabricVersionHistoryDrawer, type FabricVersion } from '@fabric-kit/versioning';
+import { AjrakVersionHistoryDrawer, type AjrakVersion } from '@ajrak/versioning';
 
-<FabricVersionHistoryDrawer
+<AjrakVersionHistoryDrawer
   open={open}
   onClose={() => setOpen(false)}
   versions={versions}
@@ -39,7 +39,7 @@ Handlers can return a promise. While it runs, the confirm button shows a spinner
 ## The version object
 
 ```ts
-interface FabricVersion {
+interface AjrakVersion {
   id: string;
   status: 'published' | 'draft';
   label?: string;        // name of a published version
@@ -70,7 +70,7 @@ Set `readOnly` to hide everything except Preview, for example for viewers withou
 ```tsx snippet
 function DocumentPreview({ versionId }: { versionId: string }) {
   const { data, isLoading } = useQuery(['version', versionId], () => api.getVersion(versionId));
-  if (isLoading) return <FabricCircularProgress />;
+  if (isLoading) return <AjrakCircularProgress />;
   return <RichTextViewer value={data.content} />;
 }
 ```
@@ -80,7 +80,7 @@ function DocumentPreview({ versionId }: { versionId: string }) {
 Every string is in `labels`, including the autosave group heading:
 
 ```tsx snippet
-<FabricVersionHistoryDrawer
+<AjrakVersionHistoryDrawer
   labels={{ title: 'Historique', autosaved: (n) => `${n} enregistrements automatiques` }}
   {...props}
 />
@@ -94,6 +94,6 @@ Every string is in `labels`, including the autosave group heading:
 
 ## API
 
-MUI has no version history. It's built from [FabricDrawer](?path=/docs/components-fabricdrawer--overview), with Fabric menus and dialogs.
+MUI has no version history. It's built from [AjrakDrawer](?path=/docs/components-ajrakdrawer--overview), with Ajrak menus and dialogs.
 
-<PropsTable of="FabricVersionHistoryDrawer" />
+<PropsTable of="AjrakVersionHistoryDrawer" />

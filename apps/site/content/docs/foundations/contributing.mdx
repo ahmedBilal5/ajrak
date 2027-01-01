@@ -1,21 +1,21 @@
 ---
 title: Contribution guidelines
-description: How to add components, patterns and kits to Fabric, and how to open a pull request.
+description: How to add components, patterns and kits to Ajrak, and how to open a pull request.
 nav: Foundations/Contribution Guidelines
 ---
 
-Fabric is open source, and contributions are welcome. Comment on an issue before you start, so work isn't done twice. The [roadmap issue](https://github.com/ahmedBilal5/fabric/issues/42) lists everything planned.
+Ajrak is open source, and contributions are welcome. Comment on an issue before you start, so work isn't done twice. The [roadmap issue](https://github.com/ahmedBilal5/ajrak/issues/42) lists everything planned.
 
 ## Start with the right layer
 
-Fabric is built in layers. Each layer may use the ones below it, never above. Put new work in the lowest layer that can own it, and keep app-specific behavior out of the foundations.
+Ajrak is built in layers. Each layer may use the ones below it, never above. Put new work in the lowest layer that can own it, and keep app-specific behavior out of the foundations.
 
 | Layer | Packages | Use it for |
 | --- | --- | --- |
 | Tokens | `design-tokens` | Shared values: color, type, spacing, radius, elevation, motion, sizes and breakpoints. |
 | Theme | `theme` | The MUI theme, CSS variables, providers and theme-aware hooks. |
-| Primitives | `primitives` | Layout and text: `FabricFlex`, `FabricStack`, `FabricInline`, `FabricGrid`, `FabricText`, `FabricSurface`. |
-| Components | `components` | Reusable controls and Fabric wrappers around MUI: buttons, dialogs, menus, drawers, fields and surfaces. |
+| Primitives | `primitives` | Layout and text: `AjrakFlex`, `AjrakStack`, `AjrakInline`, `AjrakGrid`, `AjrakText`, `AjrakSurface`. |
+| Components | `components` | Reusable controls and Ajrak wrappers around MUI: buttons, dialogs, menus, drawers, fields and surfaces. |
 | Data controls and forms | `datagrid`, `date-picker`, `tree-view`, `charts`, `forms` | The free MUI X controls, styled, and form bindings and layout. |
 | Kits | `layout`, `global-search`, `chatbot`, `versioning`, `canvas-builder` | Whole app features. Kits take async functions instead of calling an API, and never depend on each other. |
 | Patterns | `patterns` | Whole pages: list, detail, form, settings, dashboard and system pages. |
@@ -24,23 +24,23 @@ Fabric is built in layers. Each layer may use the ones below it, never above. Pu
 
 ## Design the API
 
-- Prefix exported React components with `Fabric`.
+- Prefix exported React components with `Ajrak`.
 - Keep props small, typed and specific to real use cases.
 - Prefer composition, slots and clear callbacks over broad configuration objects.
 - Name states and variants by intent, not by implementation detail.
 - Plan keyboard and focus behavior, labels, and the loading, empty, error, disabled and selected states before coding.
 - Decide what changes below `md` and below `sm` before coding.
 
-## Build with Fabric first
+## Build with Ajrak first
 
-Use existing Fabric layers before reaching for raw MUI or custom CSS.
+Use existing Ajrak layers before reaching for raw MUI or custom CSS.
 
 - Use the primitives for layout, and MUI's `Box` for a plain box with `sx`.
-- Use component-layer building blocks where they fit: `FabricButton`, `FabricIconButton`, `FabricMenu`, `FabricDrawer`, `FabricDialog`, `FabricAvatar`, `FabricBadge` and the form controls.
-- Import raw MUI only when Fabric doesn't already provide what you need.
+- Use component-layer building blocks where they fit: `AjrakButton`, `AjrakIconButton`, `AjrakMenu`, `AjrakDrawer`, `AjrakDialog`, `AjrakAvatar`, `AjrakBadge` and the form controls.
+- Import raw MUI only when Ajrak doesn't already provide what you need.
 - Use MUI CSS variables for colors, for example `var(--mui-palette-text-primary)`, so dark mode works.
-- Use Fabric tokens or theme values for spacing, radii, font sizes, font weights and font families.
-- Use `FabricText` with `textVariant` and `truncate` instead of hand-made typography and ellipsis styles.
+- Use Ajrak tokens or theme values for spacing, radii, font sizes, font weights and font families.
+- Use `AjrakText` with `textVariant` and `truncate` instead of hand-made typography and ellipsis styles.
 - Avoid fixed widths. Prefer flex sizing, max-widths, min-width floors, wrapping and intentional overflow.
 - Put layout props that primitives own (`gap`, `align`, `justify`, `direction`, `wrap`) on the primitive, and everything else in `sx`.
 
@@ -62,13 +62,13 @@ Use existing Fabric layers before reaching for raw MUI or custom CSS.
 
 Every public component needs enough documentation for someone to use it without reading the source.
 
-- Write a docs page that follows the [writing rules](https://github.com/ahmedBilal5/fabric/blob/main/docs/WRITING.md): what it is and when to use something else, an example, a section per feature or state, and the props table.
+- Write a docs page that follows the [writing rules](https://github.com/ahmedBilal5/ajrak/blob/main/docs/WRITING.md): what it is and when to use something else, an example, a section per feature or state, and the props table.
 - Add stories for the default, common variants, and the disabled, loading, empty, error, selected and overflow states that apply.
 - Show controlled and uncontrolled use when both are supported.
 - Include long labels, missing optional data and large item counts when they're realistic.
 - Tag stories with `test` so they run as browser tests, and use `play` functions for interactions.
 
-Every docs page, guide or component page, lives on this site in `apps/site/content/docs/<section>/<page>.mdx`. Show the stories as live examples with `<Example of={Stories.Default} />`, and add `<PropsTable of="FabricButton" />` for the props, which are read from the component's types and JSDoc. Storybook is the workshop: stories, controls, viewports, the accessibility panel and browser tests, with no docs pages. The [writing rules](https://github.com/ahmedBilal5/fabric/blob/main/docs/WRITING.md) have a template for each kind of page.
+Every docs page, guide or component page, lives on this site in `apps/site/content/docs/<section>/<page>.mdx`. Show the stories as live examples with `<Example of={Stories.Default} />`, and add `<PropsTable of="AjrakButton" />` for the props, which are read from the component's types and JSDoc. Storybook is the workshop: stories, controls, viewports, the accessibility panel and browser tests, with no docs pages. The [writing rules](https://github.com/ahmedBilal5/ajrak/blob/main/docs/WRITING.md) have a template for each kind of page.
 
 ## Before you open a pull request
 
@@ -88,7 +88,7 @@ Run these locally:
 
 ### Screen sizes
 
-Check Storybook's `fabricMobile` (375 × 812), `fabricTablet` (900 × 1024), `fabricDesktop` (1440 × 900) and `fabricWide` (1920 × 1080) viewports:
+Check Storybook's `ajrakMobile` (375 × 812), `ajrakTablet` (900 × 1024), `ajrakDesktop` (1440 × 900) and `ajrakWide` (1920 × 1080) viewports:
 
 - Nothing overlaps, clips unexpectedly or depends on a desktop-only width.
 - Long text wraps or truncates on purpose.

@@ -4,63 +4,63 @@ description: Center, Grow, Spacer and Container, for the small layout jobs betwe
 nav: Primitives/Utilities
 ---
 
-import * as Stories from "../../../../../packages/primitives/docs/FabricUtilities.stories";
+import * as Stories from "../../../../../packages/primitives/docs/AjrakUtilities.stories";
 
 Four small primitives: centering something, filling leftover space, adding space between two items, and limiting a page's width.
 
-## FabricCenter
+## AjrakCenter
 
 Centers its children horizontally and vertically. Give it a height.
 
 ```tsx snippet
-<FabricCenter sx={{ height: 200 }}>
-  <FabricCircularProgress />
-</FabricCenter>
+<AjrakCenter sx={{ height: 200 }}>
+  <AjrakCircularProgress />
+</AjrakCenter>
 ```
 
 <Example of={Stories.Center} />
 
-## FabricGrow
+## AjrakGrow
 
 Fills the space left in a flex row (`flex: 1` and `min-width: 0`), pushing its siblings to the edges. Long content inside it can truncate instead of overflowing.
 
 ```tsx snippet
-<FabricFlex align="center">
+<AjrakFlex align="center">
   <Logo />
-  <FabricGrow>{title}</FabricGrow>
+  <AjrakGrow>{title}</AjrakGrow>
   <UserMenu />
-</FabricFlex>
+</AjrakFlex>
 ```
 
 <Example of={Stories.Grow} />
 
-## FabricSpacer
+## AjrakSpacer
 
 Empty space between two items: a fixed `size` from the spacing scale, or `flex` to fill what's left. It's hidden from screen readers.
 
 <Example of={Stories.SpacerFixed} />
 <Example of={Stories.SpacerFlex} />
 
-## FabricContainer
+## AjrakContainer
 
-Centers a page or section and limits its width at each breakpoint. It's MUI's [`Container`](https://mui.com/material-ui/api/container/) under a Fabric name.
+Centers a page or section and limits its width at each breakpoint. It's MUI's [`Container`](https://mui.com/material-ui/api/container/) under a Ajrak name.
 
 <Example of={Stories.Container} />
 
 ## API
 
-### FabricCenter
+### AjrakCenter
 
-<PropsTable of="primitives/FabricCenter" />
+<PropsTable of="primitives/AjrakCenter" />
 
-### FabricGrow
+### AjrakGrow
 
-<PropsTable of="primitives/FabricGrow" />
+<PropsTable of="primitives/AjrakGrow" />
 
-### FabricSpacer
+### AjrakSpacer
 
-<PropsTable of="primitives/FabricSpacer" />
+<PropsTable of="primitives/AjrakSpacer" />
 
-### FabricContainer
+### AjrakContainer
 
-<PropsTable of="primitives/FabricContainer" />
+<PropsTable of="primitives/AjrakContainer" />

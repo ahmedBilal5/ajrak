@@ -1,3 +1,15 @@
+export type { AjrakBarChartProps } from "./AjrakBarChart";
+export { AjrakBarChart } from "./AjrakBarChart";
+export type { AjrakChartCardProps } from "./AjrakChartCard";
+export { AjrakChartCard } from "./AjrakChartCard";
+export type { AjrakAreaChartProps, AjrakLineChartProps } from "./AjrakLineChart";
+export { AjrakAreaChart, AjrakLineChart } from "./AjrakLineChart";
+export type { AjrakPieChartProps, AjrakPieDatum } from "./AjrakPieChart";
+export { AjrakPieChart } from "./AjrakPieChart";
+export type { AjrakSparklineProps } from "./AjrakSparkline";
+export { AjrakSparkline } from "./AjrakSparkline";
+export type { AjrakStatCardProps } from "./AjrakStatCard";
+export { AjrakStatCard } from "./AjrakStatCard";
 export type {
   ChartDelta,
   ChartTableData,
@@ -16,17 +28,5 @@ export {
   maxAbsValue,
   pieTable,
 } from "./data";
-export type { FabricBarChartProps } from "./FabricBarChart";
-export { FabricBarChart } from "./FabricBarChart";
-export type { FabricChartCardProps } from "./FabricChartCard";
-export { FabricChartCard } from "./FabricChartCard";
-export type { FabricAreaChartProps, FabricLineChartProps } from "./FabricLineChart";
-export { FabricAreaChart, FabricLineChart } from "./FabricLineChart";
-export type { FabricPieChartProps, FabricPieDatum } from "./FabricPieChart";
-export { FabricPieChart } from "./FabricPieChart";
-export type { FabricSparklineProps } from "./FabricSparkline";
-export { FabricSparkline } from "./FabricSparkline";
-export type { FabricStatCardProps } from "./FabricStatCard";
-export { FabricStatCard } from "./FabricStatCard";
-export type { ChartPalette, FabricChartBaseProps, FabricChartView } from "./internal/shared";
+export type { AjrakChartBaseProps, AjrakChartView, ChartPalette } from "./internal/shared";
 export { useChartPalette } from "./internal/shared";

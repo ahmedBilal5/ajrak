@@ -3,7 +3,7 @@
  * chosen width, so its media queries see that width, and the frame is scaled down to fit the
  * column. The breakpoints are read from the theme.
  */
-import { theme } from "@fabric-kit/theme";
+import { theme } from "@ajrak/theme";
 import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 import { isFrameMessage } from "../examples/messages";
 

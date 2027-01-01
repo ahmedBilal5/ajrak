@@ -9,13 +9,13 @@ const STORIES = `
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { fn } from "storybook/test";
-import { FabricButton } from ".";
+import { AjrakButton } from ".";
 
 const meta = {
-  title: "Components/FabricButton",
-  component: FabricButton,
+  title: "Components/AjrakButton",
+  component: AjrakButton,
   args: { size: "small" },
-} satisfies Meta<typeof FabricButton>;
+} satisfies Meta<typeof AjrakButton>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
@@ -31,7 +31,7 @@ export const WithStartIcon: Story = {
 export const AllVariants: Story = {
   render: () => (
     <Stack>
-      <FabricButton variant="text">Text</FabricButton>
+      <AjrakButton variant="text">Text</AjrakButton>
     </Stack>
   ),
 };
@@ -39,13 +39,13 @@ export const AllVariants: Story = {
 export const Counter: Story = {
   render: () => {
     const [count, setCount] = useState(0);
-    return <FabricButton onClick={() => setCount(count + 1)}>{count}</FabricButton>;
+    return <AjrakButton onClick={() => setCount(count + 1)}>{count}</AjrakButton>;
   },
 };
 
 export const Spread: Story = {
   args: { color: "error" },
-  render: (args) => <FabricButton {...args}>Delete</FabricButton>,
+  render: (args) => <AjrakButton {...args}>Delete</AjrakButton>,
 };
 
 export const Menu: Story = {
@@ -58,10 +58,10 @@ describe("parseStories", () => {
   const byName = Object.fromEntries(file.stories.map((s) => [s.exportName, s]));
 
   it("reads the title and Storybook's story ids", () => {
-    expect(file.title).toBe("Components/FabricButton");
-    expect(byName.Default.id).toBe("components-fabricbutton--default");
-    expect(byName.WithStartIcon.id).toBe("components-fabricbutton--with-start-icon");
-    expect(byName.AllVariants.id).toBe("components-fabricbutton--all-variants");
+    expect(file.title).toBe("Components/AjrakButton");
+    expect(byName.Default.id).toBe("components-ajrakbutton--default");
+    expect(byName.WithStartIcon.id).toBe("components-ajrakbutton--with-start-icon");
+    expect(byName.AllVariants.id).toBe("components-ajrakbutton--all-variants");
   });
 
   it("names stories by their name, or their export name in words", () => {
@@ -71,28 +71,28 @@ describe("parseStories", () => {
 
   it("writes args as JSX, merged with the meta's and without fn() handlers", () => {
     expect(byName.Default.source).toBe(
-      '<FabricButton size="small" variant="contained">Save</FabricButton>',
+      '<AjrakButton size="small" variant="contained">Save</AjrakButton>',
     );
     expect(byName.WithStartIcon.source).toBe(
-      `<FabricButton\n  size="small"\n  disabled\n  startIcon={<SaveIcon />}\n  title={"A \\"b\\""}\n/>`,
+      `<AjrakButton size="small" disabled startIcon={<SaveIcon />} title={"A \\"b\\""} />`,
     );
   });
 
   it("shows a render function's JSX", () => {
     expect(byName.AllVariants.source).toBe(
-      '<Stack>\n  <FabricButton variant="text">Text</FabricButton>\n</Stack>',
+      '<Stack>\n  <AjrakButton variant="text">Text</AjrakButton>\n</Stack>',
     );
   });
 
   it("shows a render with hooks as a component", () => {
     expect(byName.Counter.source).toBe(
-      "function Counter() {\n  const [count, setCount] = useState(0);\n  return <FabricButton onClick={() => setCount(count + 1)}>{count}</FabricButton>;\n}",
+      "function Counter() {\n  const [count, setCount] = useState(0);\n  return <AjrakButton onClick={() => setCount(count + 1)}>{count}</AjrakButton>;\n}",
     );
   });
 
   it("writes out {...args} in a render", () => {
     expect(byName.Spread.source).toBe(
-      '<FabricButton size="small" color="error">Delete</FabricButton>',
+      '<AjrakButton size="small" color="error">Delete</AjrakButton>',
     );
   });
 
@@ -108,8 +108,8 @@ describe("parseStories", () => {
 describe("jsxElement", () => {
   it("breaks long elements over lines", () => {
     const attrs = ['variant="contained"', 'color="error"', "startIcon={<DeleteIcon />}"];
-    expect(jsxElement("FabricButton", attrs, "Delete everything in this workspace")).toBe(
-      '<FabricButton\n  variant="contained"\n  color="error"\n  startIcon={<DeleteIcon />}\n>\n  Delete everything in this workspace\n</FabricButton>',
+    expect(jsxElement("AjrakButton", attrs, "Delete everything in this workspace")).toBe(
+      '<AjrakButton\n  variant="contained"\n  color="error"\n  startIcon={<DeleteIcon />}\n>\n  Delete everything in this workspace\n</AjrakButton>',
     );
   });
 });
@@ -161,7 +161,7 @@ describe("remarkExamples", () => {
     const [node] = tree.children;
     expect(node.attributes).toEqual([
       { type: "mdxJsxAttribute", name: "height", value: "200" },
-      { type: "mdxJsxAttribute", name: "id", value: "components-fabricbutton--default" },
+      { type: "mdxJsxAttribute", name: "id", value: "components-ajrakbutton--default" },
       { type: "mdxJsxAttribute", name: "name", value: "Default" },
       { type: "mdxJsxAttribute", name: "file", value: "Button.stories.tsx" },
     ]);
@@ -169,7 +169,7 @@ describe("remarkExamples", () => {
       {
         type: "code",
         lang: "tsx",
-        value: '<FabricButton size="small" variant="contained">Save</FabricButton>',
+        value: '<AjrakButton size="small" variant="contained">Save</AjrakButton>',
       },
     ]);
   });

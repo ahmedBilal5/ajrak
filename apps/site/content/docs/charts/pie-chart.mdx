@@ -7,12 +7,12 @@ replaces: [charts-pie-chart--overview]
 
 import * as Stories from "../../../../../packages/advanced-components/charts/docs/PieChart.stories";
 
-`FabricPieChart` shows parts of a whole, as a donut by default. It's MUI X `PieChart` with a plain `data` list, folding of small slices and a data table. Use it when there are six parts or fewer and the differences are large. To compare close values, a bar chart reads better.
+`AjrakPieChart` shows parts of a whole, as a donut by default. It's MUI X `PieChart` with a plain `data` list, folding of small slices and a data table. Use it when there are six parts or fewer and the differences are large. To compare close values, a bar chart reads better.
 
 <Example of={Stories.Default} />
 
 ```tsx snippet
-<FabricPieChart
+<AjrakPieChart
   title="Customers by plan"
   data={[
     { label: "Starter", value: 612 },
@@ -47,4 +47,4 @@ Past `maxSlices` (6), the largest slices stay in their order and the rest fold i
 
 Built on the free MUI X [`PieChart`](https://mui.com/x/api/charts/pie-chart/). It builds the `series` from `data`; every other MUI X prop works.
 
-<PropsTable of="FabricPieChart" />
+<PropsTable of="AjrakPieChart" />

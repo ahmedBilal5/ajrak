@@ -1,13 +1,13 @@
 ---
 title: Action bar
 description: A header strip for settings pages, side panels, editors and filter drawers: a title, actions and custom content in one row.
-nav: Components/FabricActionBar/Overview
-replaces: [components-fabricactionbar--overview]
+nav: Components/AjrakActionBar/Overview
+replaces: [components-ajrakactionbar--overview]
 ---
 
-import * as ActionBarStories from "../../../../../packages/components/src/FabricActionBar/FabricActionBar.stories";
+import * as ActionBarStories from "../../../../../packages/components/src/AjrakActionBar/AjrakActionBar.stories";
 
-`FabricActionBar` is a header row for a page, panel, drawer or editor: a title on the left and buttons on the right, with room for other content on either side. It sits inside the content area; for an app's top bar, use `FabricTopBar` from the [layout kit](?path=/docs/kits-layout-overview--docs).
+`AjrakActionBar` is a header row for a page, panel, drawer or editor: a title on the left and buttons on the right, with room for other content on either side. It sits inside the content area; for an app's top bar, use `AjrakTopBar` from the [layout kit](?path=/docs/kits-layout-overview--docs).
 
 <Example of={ActionBarStories.Default} />
 
@@ -27,7 +27,7 @@ The bar is 52px tall (set `height` to change it), with 12px by 24px padding and 
 
 ## Buttons
 
-`leftControls` and `rightControls` take lists of [FabricButton](?path=/docs/components-fabricbutton--overview) props. They're small by default, and text buttons use a muted label color; props you pass win. A Back button usually goes in `leftControls`.
+`leftControls` and `rightControls` take lists of [AjrakButton](?path=/docs/components-ajrakbutton--overview) props. They're small by default, and text buttons use a muted label color; props you pass win. A Back button usually goes in `leftControls`.
 
 <Example of={ActionBarStories.RightControls} />
 <Example of={ActionBarStories.LeftControls} />
@@ -64,6 +64,6 @@ With `heading.editable`, an edit button appears after the title on hover or keyb
 
 ## API
 
-MUI has no action bar. `FabricActionBar` is built from MUI `Box` and `Typography` and Fabric buttons.
+MUI has no action bar. `AjrakActionBar` is built from MUI `Box` and `Typography` and Ajrak buttons.
 
-<PropsTable of="FabricActionBar" />
+<PropsTable of="AjrakActionBar" />

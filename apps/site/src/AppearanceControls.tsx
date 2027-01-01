@@ -42,7 +42,7 @@ function ModeToggle() {
         aria-hidden="true"
         className="appearance__icon"
       >
-        {/* The icon shows the mode the button switches to, as Fabric's top bar does. */}
+        {/* The icon shows the mode the button switches to, as Ajrak's top bar does. */}
         {scheme === "dark" ? (
           <>
             <circle cx="12" cy="12" r="4" />

@@ -1,17 +1,17 @@
-import { FabricKeyValueList } from "@fabric-kit/components";
+import { AjrakKeyValueList } from "@ajrak/components";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { z } from "zod";
 import {
-  FabricFormCheckbox,
-  FabricFormNumberField,
-  FabricFormRadioGroup,
-  FabricFormRow,
-  FabricFormSelect,
-  FabricFormTextField,
-  FabricWizard,
+  AjrakFormCheckbox,
+  AjrakFormNumberField,
+  AjrakFormRadioGroup,
+  AjrakFormRow,
+  AjrakFormSelect,
+  AjrakFormTextField,
+  AjrakWizard,
   zodResolver,
 } from "../src";
 
@@ -56,7 +56,7 @@ function CreateWorkspace({ failSubmit = false }: { failSubmit?: boolean }) {
   });
   if (done) return <p role="status">Created {done}.</p>;
   return (
-    <FabricWizard
+    <AjrakWizard
       form={form}
       sx={{ maxWidth: 720 }}
       onCancel={() => form.reset()}
@@ -74,14 +74,14 @@ function CreateWorkspace({ failSubmit = false }: { failSubmit?: boolean }) {
           fields: ["workspace", "url", "size"],
           content: (
             <>
-              <FabricFormTextField<Values> name="workspace" label="Workspace name" />
-              <FabricFormTextField<Values>
+              <AjrakFormTextField<Values> name="workspace" label="Workspace name" />
+              <AjrakFormTextField<Values>
                 name="url"
                 label="Workspace URL"
                 helperText="app.example.com/your-url"
                 slotProps={{ htmlInput: { autoCapitalize: "none", spellCheck: false } }}
               />
-              <FabricFormSelect<Values>
+              <AjrakFormSelect<Values>
                 name="size"
                 label="Team size"
                 options={[
@@ -100,7 +100,7 @@ function CreateWorkspace({ failSubmit = false }: { failSubmit?: boolean }) {
           fields: ["plan", "seats"],
           content: (
             <>
-              <FabricFormRadioGroup<Values>
+              <AjrakFormRadioGroup<Values>
                 name="plan"
                 label="Plan"
                 options={[
@@ -109,9 +109,9 @@ function CreateWorkspace({ failSubmit = false }: { failSubmit?: boolean }) {
                   { value: "enterprise", label: "Enterprise · custom pricing" },
                 ]}
               />
-              <FabricFormRow>
-                <FabricFormNumberField<Values> name="seats" label="Seats" min={1} maximumFractionDigits={0} />
-              </FabricFormRow>
+              <AjrakFormRow>
+                <AjrakFormNumberField<Values> name="seats" label="Seats" min={1} maximumFractionDigits={0} />
+              </AjrakFormRow>
             </>
           ),
         },
@@ -120,12 +120,12 @@ function CreateWorkspace({ failSubmit = false }: { failSubmit?: boolean }) {
           label: "Billing",
           description: "Invoices and receipts go here.",
           fields: ["billingEmail"],
-          content: <FabricFormTextField<Values> name="billingEmail" label="Billing email" type="email" />,
+          content: <AjrakFormTextField<Values> name="billingEmail" label="Billing email" type="email" />,
         },
       ]}
       review={(v) => (
         <>
-          <FabricKeyValueList
+          <AjrakKeyValueList
             columns={2}
             items={[
               { label: "Workspace", value: v.workspace },
@@ -136,7 +136,7 @@ function CreateWorkspace({ failSubmit = false }: { failSubmit?: boolean }) {
               { label: "Billing email", value: v.billingEmail },
             ]}
           />
-          <FabricFormCheckbox<Values> name="terms" label="I accept the terms of service" />
+          <AjrakFormCheckbox<Values> name="terms" label="I accept the terms of service" />
         </>
       )}
     />

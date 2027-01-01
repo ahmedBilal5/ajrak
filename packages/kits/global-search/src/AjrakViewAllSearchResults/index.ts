@@ -1,0 +1,1 @@
+export { AjrakViewAllSearchResults } from "./AjrakViewAllSearchResults";

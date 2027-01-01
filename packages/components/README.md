@@ -1,24 +1,24 @@
-# @fabric-kit/components
+# @ajrak/components
 
-MUI components with Fabric's defaults and extra props: loading buttons with menus, data-driven selects, dialogs with actions, tags, status chips and more. Every MUI prop still works.
+MUI components with Ajrak's defaults and extra props: loading buttons with menus, data-driven selects, dialogs with actions, tags, status chips and more. Every MUI prop still works.
 
-Part of [Fabric](https://ahmedbilal5.github.io/fabric/), a free, open-source design system on top of MUI.
+Part of [Ajrak](https://ahmedbilal5.github.io/ajrak/), a free, open-source design system on top of MUI.
 
 ```bash
-pnpm add @fabric-kit/components @mui/material @emotion/react @emotion/styled
+pnpm add @ajrak/components @mui/material @emotion/react @emotion/styled
 ```
 
-Set up the theme first: see [Installation](https://ahmedbilal5.github.io/fabric/docs/foundations/installation/).
+Set up the theme first: see [Installation](https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/).
 
 ```tsx
-import { FabricButton } from "@fabric-kit/components";
+import { AjrakButton } from "@ajrak/components";
 
-<FabricButton variant="contained" loading={saving}>
+<AjrakButton variant="contained" loading={saving}>
   Save
-</FabricButton>;
+</AjrakButton>;
 ```
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/components/button/](https://ahmedbilal5.github.io/fabric/docs/components/button/)
+Documentation: [https://ahmedbilal5.github.io/ajrak/docs/components/button/](https://ahmedbilal5.github.io/ajrak/docs/components/button/)
 
 ## License
 

@@ -1,11 +1,8 @@
 import { describe, expect, it } from "vitest";
-import {
-  filtersFromSearchParams,
-  filtersToSearchParams,
-} from "../src/FabricFilterBar/filterParams";
-import type { FabricFilterDef } from "../src/FabricFilterBar/types";
+import { filtersFromSearchParams, filtersToSearchParams } from "../src/AjrakFilterBar/filterParams";
+import type { AjrakFilterDef } from "../src/AjrakFilterBar/types";
 
-const defs: FabricFilterDef[] = [
+const defs: AjrakFilterDef[] = [
   {
     id: "status",
     label: "Status",

@@ -5,7 +5,7 @@ import {
   fontWeight,
   lineHeight,
   textVariant,
-} from "@fabric-kit/design-tokens";
+} from "@ajrak/design-tokens";
 import type React from "react";
 
 const heading: React.CSSProperties = {
@@ -197,7 +197,7 @@ const VariantCards = () => {
       <h3 style={heading}>Text Variants</h3>
       <p style={desc}>
         Composite presets combining family, size, weight, and line-height. Use via{" "}
-        <code style={{ fontSize: 12 }}>{'<FabricText textVariant="bodyMd">'}</code>.
+        <code style={{ fontSize: 12 }}>{'<AjrakText textVariant="bodyMd">'}</code>.
       </p>
       {Object.entries(groups).map(([group, keys]) => (
         <div key={group} style={{ marginBottom: 28 }}>
@@ -291,8 +291,8 @@ const TypographyPage = () => (
         lineHeight: 1.6,
       }}
     >
-      Type tokens for Fabric. Import from{" "}
-      <code style={{ fontSize: 12 }}>@fabric-kit/design-tokens</code>.
+      Type tokens for Ajrak. Import from{" "}
+      <code style={{ fontSize: 12 }}>@ajrak/design-tokens</code>.
     </p>
 
     <FamilyShowcase />

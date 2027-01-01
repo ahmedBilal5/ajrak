@@ -1,24 +1,24 @@
 ---
 title: Status
 description: A record's state as a colored dot and a word, such as Active or Overdue.
-nav: Components/FabricStatus/Overview
-replaces: [components-fabricstatus--overview]
+nav: Components/AjrakStatus/Overview
+replaces: [components-ajrakstatus--overview]
 ---
 
-import * as StatusStories from "../../../../../packages/components/src/FabricStatus/FabricStatus.stories";
+import * as StatusStories from "../../../../../packages/components/src/AjrakStatus/AjrakStatus.stories";
 
-`FabricStatus` shows the state of a record, job or service as a colored dot and a short label: "Active", "Failed", "Deploying". It fits status columns and list rows, where many sit side by side. For a status that needs more weight, such as one next to a page title, use [FabricTag](?path=/docs/components-fabrictag--overview); for saving and syncing, [FabricProgressChip](?path=/docs/components-fabricprogresschip--overview).
+`AjrakStatus` shows the state of a record, job or service as a colored dot and a short label: "Active", "Failed", "Deploying". It fits status columns and list rows, where many sit side by side. For a status that needs more weight, such as one next to a page title, use [AjrakTag](?path=/docs/components-ajraktag--overview); for saving and syncing, [AjrakProgressChip](?path=/docs/components-ajrakprogresschip--overview).
 
 ```tsx snippet
-<FabricStatus status="success" label="Active" />
-<FabricStatus status="running" label="Deploying" pulse />
+<AjrakStatus status="success" label="Active" />
+<AjrakStatus status="running" label="Deploying" pulse />
 ```
 
 <Example of={StatusStories.Default} />
 
 ## Statuses
 
-The colors come from the theme's status palette, the same ones `FabricTag` and `FabricChip` use, so they follow dark mode and brand themes.
+The colors come from the theme's status palette, the same ones `AjrakTag` and `AjrakChip` use, so they follow dark mode and brand themes.
 
 <Example of={StatusStories.AllStatuses} />
 
@@ -53,6 +53,6 @@ Labels wrap, and the dot stays beside the first line.
 
 ## API
 
-MUI has no status component: `FabricStatus` is a `span` styled with theme variables. It takes `sx`, `className`, a ref and any `span` attribute.
+MUI has no status component: `AjrakStatus` is a `span` styled with theme variables. It takes `sx`, `className`, a ref and any `span` attribute.
 
-<PropsTable of="FabricStatus" />
+<PropsTable of="AjrakStatus" />

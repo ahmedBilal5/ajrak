@@ -6,7 +6,7 @@ name: Release
 # Publishing uses npm trusted publishing: npm trusts this workflow file in this
 # repository, so no npm token is stored anywhere and every version gets provenance.
 # Each package needs a trusted publisher on npmjs.com (Settings → Trusted publisher →
-# GitHub Actions, repository ahmedBilal5/fabric, workflow release.yml). A new package
+# GitHub Actions, repository ahmedBilal5/ajrak, workflow release.yml). A new package
 # is published once by hand first; see CONTRIBUTING.md.
 on:
   push:
@@ -23,7 +23,7 @@ permissions:
 jobs:
   release:
     # Forks can't publish, so don't try.
-    if: github.repository == 'ahmedBilal5/fabric'
+    if: github.repository == 'ahmedBilal5/ajrak'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

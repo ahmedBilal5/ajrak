@@ -1,6 +1,6 @@
-# fabric-app-template
+# ajrak-app-template
 
-A React app built with [Fabric](https://ahmedbilal5.github.io/fabric/), a free design system on MUI. Made with `@fabric-kit/create-app`.
+A React app built with [Ajrak](https://ahmedbilal5.github.io/ajrak/), a free design system on MUI. Made with `@ajrak/create-app`.
 
 ## Run it
 
@@ -40,6 +40,6 @@ src
 
 ## Learn more
 
-- [Components and patterns](https://ahmedbilal5.github.io/fabric/docs/)
-- [Keeping the bundle small](https://ahmedbilal5.github.io/fabric/docs/foundations/bundle-size/)
-- [The example admin app](https://ahmedbilal5.github.io/fabric/admin/) and [its source](https://github.com/ahmedBilal5/fabric/tree/main/apps/admin)
+- [Components and patterns](https://ahmedbilal5.github.io/ajrak/docs/)
+- [Keeping the bundle small](https://ahmedbilal5.github.io/ajrak/docs/foundations/bundle-size/)
+- [The example admin app](https://ahmedbilal5.github.io/ajrak/admin/) and [its source](https://github.com/ahmedBilal5/ajrak/tree/main/apps/admin)

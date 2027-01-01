@@ -1,7 +1,7 @@
 import type { Breakpoint } from "./system";
 
 /**
- * The `display` value per breakpoint for `FabricShow` (`mode: "block"`) and `FabricHide`
+ * The `display` value per breakpoint for `AjrakShow` (`mode: "block"`) and `AjrakHide`
  * (`mode: "none"`). `above` includes its breakpoint; `below` stops just under its own,
  * like MUI's `down` and `between`.
  */

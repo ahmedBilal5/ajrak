@@ -11,7 +11,7 @@ import {
 import { remarkPropsTables } from "../remark-props";
 import { inlineMarkdown, paragraphs } from "../src/docs/inline-markdown";
 
-const OWN = "/repo/packages/components/src/FabricButton/FabricButton.tsx";
+const OWN = "/repo/packages/components/src/AjrakButton/AjrakButton.tsx";
 const MUI_BUTTON = "/repo/node_modules/.pnpm/x/node_modules/@mui/material/Button/Button.d.ts";
 const MUI_BASE = "/repo/node_modules/@mui/material/ButtonBase/ButtonBase.d.ts";
 const REACT = "/repo/node_modules/@types/react/index.d.ts";
@@ -26,7 +26,7 @@ const prop = (name: string, fileName: string, extra: Partial<DocgenProp> = {}): 
 });
 
 describe("propOrigin", () => {
-  it("tells Fabric's own props from MUI's and the rest", () => {
+  it("tells Ajrak's own props from MUI's and the rest", () => {
     expect(propOrigin(prop("shape", OWN))).toEqual({ kind: "own" });
     expect(propOrigin(prop("variant", MUI_BUTTON))).toEqual({
       kind: "mui",
@@ -52,16 +52,16 @@ describe("propOrigin", () => {
 
 describe("splitComponentName", () => {
   it("reads a plain component name", () => {
-    expect(splitComponentName("FabricButton")).toEqual({ name: "FabricButton" });
+    expect(splitComponentName("AjrakButton")).toEqual({ name: "AjrakButton" });
   });
   it("reads a package-qualified name, so same-named components can be told apart", () => {
-    expect(splitComponentName("primitives/FabricGrid")).toEqual({
+    expect(splitComponentName("primitives/AjrakGrid")).toEqual({
       pkg: "primitives",
-      name: "FabricGrid",
+      name: "AjrakGrid",
     });
-    expect(splitComponentName("advanced-components/tree-view/FabricTreeView")).toEqual({
+    expect(splitComponentName("advanced-components/tree-view/AjrakTreeView")).toEqual({
       pkg: "advanced-components/tree-view",
-      name: "FabricTreeView",
+      name: "AjrakTreeView",
     });
   });
 });
@@ -70,7 +70,7 @@ describe("typeText", () => {
   it("spells out a short union and keeps other types", () => {
     const shape = {
       name: "enum",
-      raw: "FabricButtonShape",
+      raw: "AjrakButtonShape",
       value: [{ value: '"standard"' }, { value: '"round"' }],
     };
     expect(typeText(shape)).toBe('"standard" | "round"');
@@ -94,7 +94,7 @@ describe("defaultText", () => {
 
 describe("toComponentDoc", () => {
   const docgen: DocgenComponent = {
-    displayName: "FabricButton",
+    displayName: "AjrakButton",
     props: {
       shape: prop("shape", OWN, {
         description: "Corner style.",
@@ -108,7 +108,7 @@ describe("toComponentDoc", () => {
       onClick: prop("onClick", REACT),
     },
   };
-  const doc = toComponentDoc(docgen, "packages/components/src/FabricButton/FabricButton.tsx");
+  const doc = toComponentDoc(docgen, "packages/components/src/AjrakButton/AjrakButton.tsx");
 
   it("lists the component's own props, required first", () => {
     expect(doc.props).toEqual([
@@ -160,7 +160,7 @@ describe("inlineMarkdown", () => {
 });
 
 describe("remarkPropsTables", () => {
-  const doc = { name: "FabricButton", file: "x.tsx", props: [], inherited: [] };
+  const doc = { name: "AjrakButton", file: "x.tsx", props: [], inherited: [] };
   const table = (of: unknown) => ({
     type: "mdxJsxFlowElement",
     name: "PropsTable",
@@ -170,13 +170,13 @@ describe("remarkPropsTables", () => {
     const tree = { type: "root", children: [node] };
     remarkPropsTables({
       repoRoot: "/repo",
-      read: (names) => new Map(names.filter((n) => n === "FabricButton").map((n) => [n, doc])),
+      read: (names) => new Map(names.filter((n) => n === "AjrakButton").map((n) => [n, doc])),
     })(tree as never, { path: "page.mdx" });
     return tree.children[0] as { attributes: { name: string; value: { value: string } }[] };
   };
 
   it("replaces of with the component's props", () => {
-    const node = run(table("FabricButton"));
+    const node = run(table("AjrakButton"));
     expect(node.attributes.map((a) => a.name)).toEqual(["doc"]);
     expect(JSON.parse(node.attributes[0].value.value)).toEqual(doc);
   });

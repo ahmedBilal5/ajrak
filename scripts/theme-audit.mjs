@@ -15,8 +15,8 @@ const index = JSON.parse(readFileSync("storybook-static/index.json", "utf8")).en
 let stories = Object.values(index).filter((e) => e.type === "story");
 if (only) stories = stories.filter((s) => s.id.includes(only));
 const COMBOS = [
-  { brand: "fabric", mode: "light" },
-  { brand: "fabric", mode: "dark" },
+  { brand: "ajrak", mode: "light" },
+  { brand: "ajrak", mode: "dark" },
   { brand: "clay", mode: "light" },
   { brand: "clay", mode: "dark" },
   { brand: "slate", mode: "light" },
@@ -98,7 +98,7 @@ async function worker() {
               .join(".")}`;
           const leaks = new Map();
           const lightInDark = new Map();
-          // Fabric's default primary and secondary colors are near-white in dark mode and fill
+          // Ajrak's default primary and secondary colors are near-white in dark mode and fill
           // buttons, chips and selected items on purpose, so only other light backgrounds count.
           const brandBgs = ["primary", "secondary"].map((key) => {
             const probe = document.createElement("div");

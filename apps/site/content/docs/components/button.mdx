@@ -1,12 +1,12 @@
 ---
 title: Button
 description: A button for actions such as Save, Delete, Confirm and Export.
-nav: Components/FabricButton
-replaces: [components-fabricbutton--overview]
+nav: Components/AjrakButton
+replaces: [components-ajrakbutton--overview]
 ---
-import * as ButtonStories from "../../../../../packages/components/src/FabricButton/FabricButton.stories";
+import * as ButtonStories from "../../../../../packages/components/src/AjrakButton/AjrakButton.stories";
 
-`FabricButton` is MUI's `Button` with Fabric's look: 4px corners, a semi-bold label, compact padding and no shadow. It adds `shape`, `loading`, `tooltip` (which also works on a disabled button) and `menu` (a dropdown of actions). For a button with only an icon, use [FabricIconButton](?path=/docs/components-fabriciconbutton--overview).
+`AjrakButton` is MUI's `Button` with Ajrak's look: 4px corners, a semi-bold label, compact padding and no shadow. It adds `shape`, `loading`, `tooltip` (which also works on a disabled button) and `menu` (a dropdown of actions). For a button with only an icon, use [AjrakIconButton](?path=/docs/components-ajrakiconbutton--overview).
 
 <Example of={ButtonStories.Default} />
 
@@ -21,7 +21,7 @@ import * as ButtonStories from "../../../../../packages/components/src/FabricBut
 `onClick` receives the React mouse event. On a button with a `menu`, `onClick` runs as the menu opens.
 
 ```tsx snippet
-<FabricButton onClick={(event) => save(event)}>Save</FabricButton>
+<AjrakButton onClick={(event) => save(event)}>Save</AjrakButton>
 ```
 
 ## Shape
@@ -32,13 +32,13 @@ import * as ButtonStories from "../../../../../packages/components/src/FabricBut
 
 ## States
 
-Each variant has hover, pressed and disabled styles. A button with a `menu` also shows its active style while the menu is open. For on and off toggles, use [FabricToggleButtonGroup](?path=/docs/components-fabrictogglebuttongroup--overview).
+Each variant has hover, pressed and disabled styles. A button with a `menu` also shows its active style while the menu is open. For on and off toggles, use [AjrakToggleButtonGroup](?path=/docs/components-ajraktogglebuttongroup--overview).
 
 <Example of={ButtonStories.States} />
 
 ## Color
 
-`color` takes a palette color, so brand themes and dark mode apply. `primary` and the four status colors (`error`, `info`, `success` and `warning`) have Fabric styles: contained status buttons are solid and darken on hover, and an outlined `error` button has a red border and label. `secondary` and `inherit` keep MUI's styles.
+`color` takes a palette color, so brand themes and dark mode apply. `primary` and the four status colors (`error`, `info`, `success` and `warning`) have Ajrak styles: contained status buttons are solid and darken on hover, and an outlined `error` button has a red border and label. `secondary` and `inherit` keep MUI's styles.
 
 <Example of={ButtonStories.AllColors} />
 
@@ -80,7 +80,7 @@ It also works when the button is disabled, which a plain MUI `Tooltip` around a 
 
 <Example of={ButtonStories.WithTooltipOnDisabled} />
 
-For a tooltip on anything else, use [FabricTooltip](?path=/docs/components-fabrictooltip--overview).
+For a tooltip on anything else, use [AjrakTooltip](?path=/docs/components-ajraktooltip--overview).
 
 ## Menu
 
@@ -92,14 +92,14 @@ Items also take `startIcon`, `disabled`, `destructive` (shown in the error color
 
 <Example of={ButtonStories.SplitMenuWithIcons} />
 
-For a menu opened from something other than a button, use [FabricMenu](?path=/docs/components-fabricmenu--overview).
+For a menu opened from something other than a button, use [AjrakMenu](?path=/docs/components-ajrakmenu--overview).
 
 ## In a dialog
 
-[FabricDialog](?path=/docs/components-fabricdialog--overview)'s `actions` takes a list of button props with a `label`, so each action can use `loading`, `tooltip` and the rest.
+[AjrakDialog](?path=/docs/components-ajrakdialog--overview)'s `actions` takes a list of button props with a `label`, so each action can use `loading`, `tooltip` and the rest.
 
 ```tsx snippet
-<FabricDialog
+<AjrakDialog
   open={open}
   onClose={onClose}
   title="Delete workspace"
@@ -112,16 +112,16 @@ For a menu opened from something other than a button, use [FabricMenu](?path=/do
 
 ## Accessibility
 
-- Give every button a text label. For an icon-only button, use [FabricIconButton](?path=/docs/components-fabriciconbutton--overview) with an `aria-label`.
+- Give every button a text label. For an icon-only button, use [AjrakIconButton](?path=/docs/components-ajrakiconbutton--overview) with an `aria-label`.
 - A loading button keeps its label for screen readers and sets `aria-busy`.
 
 ## Limitations
 
-- **The button is inside a `span`.** `FabricButton` always renders `<span><button>…</button></span>`, which is what lets the tooltip work on a disabled button. A selector such as `.toolbar > button` doesn't match it; select the `span`, or target the button with `className` or `sx`, which go on the `button`, as does `ref`.
+- **The button is inside a `span`.** `AjrakButton` always renders `<span><button>…</button></span>`, which is what lets the tooltip work on a disabled button. A selector such as `.toolbar > button` doesn't match it; select the `span`, or target the button with `className` or `sx`, which go on the `button`, as does `ref`.
 - **The whole button opens the menu.** With a `menu`, there's no separate main action and caret. For a split button with both, put two buttons side by side.
 
 ## API
 
 Built on MUI [`Button`](https://mui.com/material-ui/api/button/); every MUI prop works.
 
-<PropsTable of="FabricButton" />
+<PropsTable of="AjrakButton" />

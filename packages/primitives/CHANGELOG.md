@@ -1,4 +1,4 @@
-# @fabric-kit/primitives
+# @ajrak/primitives
 
 ## 0.9.0
 

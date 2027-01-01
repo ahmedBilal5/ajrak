@@ -1,7 +1,7 @@
-import type { FabricStatusColor } from "@fabric-kit/components";
+import type { AjrakStatusColor } from "@ajrak/components";
 import type { ProjectStatus } from "../data";
 
-export const STATUS_COLORS: Record<ProjectStatus, FabricStatusColor> = {
+export const STATUS_COLORS: Record<ProjectStatus, AjrakStatusColor> = {
   planned: "queued",
   active: "running",
   done: "success",

@@ -1,5 +1,5 @@
 /** One validation message and the field it belongs to. */
-export interface FabricFormErrorItem {
+export interface AjrakFormErrorItem {
   /** Field path, e.g. "billing.email" or "members.1.name". "root" for form-wide errors. */
   name: string;
   /** The message to show. */
@@ -12,9 +12,9 @@ export interface FabricFormErrorItem {
  * Composite fields (a date range, a field array row) report their first message
  * under the field's own path, so focusing it works.
  */
-export function flattenErrors(errors: unknown): FabricFormErrorItem[] {
-  const items: FabricFormErrorItem[] = [];
-  const roots: FabricFormErrorItem[] = [];
+export function flattenErrors(errors: unknown): AjrakFormErrorItem[] {
+  const items: AjrakFormErrorItem[] = [];
+  const roots: AjrakFormErrorItem[] = [];
   const seen = new WeakSet<object>();
 
   const visit = (node: unknown, path: string[]) => {

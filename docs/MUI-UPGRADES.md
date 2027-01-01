@@ -1,10 +1,10 @@
-# Moving Fabric to a new MUI major
+# Moving Ajrak to a new MUI major
 
-Fabric supports one MUI major at a time, and support for a new one ships as a new Fabric major (see "Version policy" on the [Installation](../apps/site/content/docs/foundations/installation.mdx) page). This is the checklist for that move.
+Ajrak supports one MUI major at a time, and support for a new one ships as a new Ajrak major (see "Version policy" on the [Installation](../apps/site/content/docs/foundations/installation.mdx) page). This is the checklist for that move.
 
 ## While the new major is in prerelease
 
-The [MUI prerelease](../.github/workflows/mui-prerelease.yml) workflow runs every Monday, and by hand from the Actions tab. For each MUI package Fabric uses, it installs the `next` tag where that is newer than `latest`, and `latest` otherwise. Then it runs the build, both typechecks, the docs code samples, the MUI class check, the unit tests, the Storybook build, the Storybook browser tests and the screenshot tests. The run summary lists the versions it tested.
+The [MUI prerelease](../.github/workflows/mui-prerelease.yml) workflow runs every Monday, and by hand from the Actions tab. For each MUI package Ajrak uses, it installs the `next` tag where that is newer than `latest`, and `latest` otherwise. Then it runs the build, both typechecks, the docs code samples, the MUI class check, the unit tests, the Storybook build, the Storybook browser tests and the screenshot tests. The run summary lists the versions it tested.
 
 - A failure opens an issue labeled `mui-prerelease`, or comments on the open one. A passing run comments on the open issue. Close it when the cause is fixed.
 - Fix on `main` what works with both majors, such as moving off an API the new major removes. Leave the rest for the upgrade branch.
@@ -21,9 +21,9 @@ When screenshots differ, the run has a `screenshot-report` artifact: Playwright'
 
 ## The upgrade
 
-1. **Wait for the stable releases of both MUI and MUI X.** Fabric's MUI X packages need an MUI X release whose peer range includes the new MUI major. Until then, an app can't install both without peer warnings.
+1. **Wait for the stable releases of both MUI and MUI X.** Ajrak's MUI X packages need an MUI X release whose peer range includes the new MUI major. Until then, an app can't install both without peer warnings.
 2. **Branch** from `main`, e.g. `mui-10`.
-3. **Raise the ranges.** In every `package.json` (the root, `packages/**`, `apps/*` and the create-app template), change each `@mui/*` range in `peerDependencies` and `devDependencies` to the new major, e.g. `^10.0.0`. Replace the old range instead of adding to it: Fabric supports one major. List the files with:
+3. **Raise the ranges.** In every `package.json` (the root, `packages/**`, `apps/*` and the create-app template), change each `@mui/*` range in `peerDependencies` and `devDependencies` to the new major, e.g. `^10.0.0`. Replace the old range instead of adding to it: Ajrak supports one major. List the files with:
 
    ```bash
    grep -rl '"@mui/' --include=package.json . --exclude-dir=node_modules

@@ -1,11 +1,11 @@
-import Analytics from "@fabric-kit/icons/Analytics";
-import CalendarMonth from "@fabric-kit/icons/CalendarMonth";
-import Chat from "@fabric-kit/icons/Chat";
-import Description from "@fabric-kit/icons/Description";
-import Group from "@fabric-kit/icons/Group";
-import Home from "@fabric-kit/icons/Home";
-import Inventory2 from "@fabric-kit/icons/Inventory2";
-import Settings from "@fabric-kit/icons/Settings";
+import Analytics from "@ajrak/icons/Analytics";
+import CalendarMonth from "@ajrak/icons/CalendarMonth";
+import Chat from "@ajrak/icons/Chat";
+import Description from "@ajrak/icons/Description";
+import Group from "@ajrak/icons/Group";
+import Home from "@ajrak/icons/Home";
+import Inventory2 from "@ajrak/icons/Inventory2";
+import Settings from "@ajrak/icons/Settings";
 import type { AppSwitcherItem } from "../src/types";
 
 /**

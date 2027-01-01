@@ -1,0 +1,1 @@
+export { AjrakGlobalSearch } from "./AjrakGlobalSearch";

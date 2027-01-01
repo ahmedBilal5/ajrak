@@ -3,11 +3,11 @@
 // export or a wrong prop fails CI instead of reaching readers.
 //
 // Fences:
-//   ```tsx            A complete sample. It must import every Fabric export it
+//   ```tsx            A complete sample. It must import every Ajrak export it
 //                     uses. Names from React, MUI, React Hook Form and Zod are
 //                     imported for it, and anything else it doesn't define
 //                     (the app's own `rows`, `save`, `<App />`) is typed `any`.
-//   ```tsx snippet    A few lines out of a larger file. Fabric exports are
+//   ```tsx snippet    A few lines out of a larger file. Ajrak exports are
 //                     imported for it too.
 //   ```tsx nocheck    Not compiled: a fragment that isn't valid code on its
 //                     own, such as a list of props. Keep these rare.
@@ -24,23 +24,23 @@ const docsRoot = join(repoRoot, "apps/site/content/docs");
 const virtualRoot = join(repoRoot, "apps/site/__doc-samples__");
 
 // Where names a sample uses without importing are looked up, in order.
-const FABRIC_MODULES = [
-  "@fabric-kit/primitives",
-  "@fabric-kit/components",
-  "@fabric-kit/theme",
-  "@fabric-kit/design-tokens",
-  "@fabric-kit/hooks",
-  "@fabric-kit/forms",
-  "@fabric-kit/datagrid",
-  "@fabric-kit/date-picker",
-  "@fabric-kit/tree-view",
-  "@fabric-kit/charts",
-  "@fabric-kit/layout",
-  "@fabric-kit/global-search",
-  "@fabric-kit/chatbot",
-  "@fabric-kit/versioning",
-  "@fabric-kit/canvas-builder",
-  "@fabric-kit/patterns",
+const AJRAK_MODULES = [
+  "@ajrak/primitives",
+  "@ajrak/components",
+  "@ajrak/theme",
+  "@ajrak/design-tokens",
+  "@ajrak/hooks",
+  "@ajrak/forms",
+  "@ajrak/datagrid",
+  "@ajrak/date-picker",
+  "@ajrak/tree-view",
+  "@ajrak/charts",
+  "@ajrak/layout",
+  "@ajrak/global-search",
+  "@ajrak/chatbot",
+  "@ajrak/versioning",
+  "@ajrak/canvas-builder",
+  "@ajrak/patterns",
 ];
 const OTHER_MODULES = [
   "react",
@@ -88,9 +88,9 @@ const REAL_GLOBALS = new Set([
 ]);
 
 // Packages a sample may import that the site doesn't install (routers, Next.js
-// helpers) are typed `any`, but Fabric and MUI imports must resolve.
+// helpers) are typed `any`, but Ajrak and MUI imports must resolve.
 const MUST_RESOLVE =
-  /^(@fabric-kit\/|@mui\/(material|lab|icons-material|x-data-grid|x-date-pickers|x-charts|x-tree-view)(\/|$))/;
+  /^(@ajrak\/|@mui\/(material|lab|icons-material|x-data-grid|x-date-pickers|x-charts|x-tree-view)(\/|$))/;
 
 if (!existsSync(join(repoRoot, "packages/components/dist/index.d.ts"))) {
   console.error("check-doc-samples: the packages aren't built. Run pnpm build first.");
@@ -227,7 +227,7 @@ function compile(virtualFiles) {
 }
 
 // What each module exports, for imports the samples leave out.
-const allModules = [...FABRIC_MODULES, ...OTHER_MODULES];
+const allModules = [...AJRAK_MODULES, ...OTHER_MODULES];
 const probe = join(virtualRoot, "exports.tsx");
 const probeProgram = compile(
   new Map([[probe, allModules.map((m, i) => `import * as m${i} from "${m}";`).join("\n")]]),
@@ -244,11 +244,11 @@ for (const statement of probeProgram.getSourceFile(probe).statements) {
   exportsOf.set(module, new Set(checker.getExportsOfModule(symbol).map((s) => s.name)));
 }
 const mui = OTHER_MODULES.filter((m) => m.startsWith("@mui/") && m !== "@mui/icons-material");
-// A Fabric export that isn't a plain MUI re-export.
-const fabricModuleFor = (name) =>
+// A Ajrak export that isn't a plain MUI re-export.
+const ajrakModuleFor = (name) =>
   mui.some((m) => exportsOf.get(m).has(name))
     ? undefined
-    : FABRIC_MODULES.find((m) => exportsOf.get(m).has(name));
+    : AJRAK_MODULES.find((m) => exportsOf.get(m).has(name));
 const anyModuleFor = (name) =>
   /^[A-Z]/.test(name) || importableLowerCase(name)
     ? allModules.find((m) => exportsOf.get(m).has(name))
@@ -319,15 +319,15 @@ for (let pass = 0; pass < 4; pass++) {
       if (!CANNOT_FIND_NAME.has(d.code)) continue;
       const name = /'([^']+)'/.exec(ts.flattenDiagnosticMessageText(d.messageText, "\n"))?.[1];
       if (!name || unit.declared.has(name)) continue;
-      const fabric =
-        /^[A-Z]/.test(name) || importableLowerCase(name) ? fabricModuleFor(name) : undefined;
-      if (fabric && unit.complete) {
+      const ajrak =
+        /^[A-Z]/.test(name) || importableLowerCase(name) ? ajrakModuleFor(name) : undefined;
+      if (ajrak && unit.complete) {
         const where = location(unit, d);
-        const message = `${where}: uses ${name} without importing it from ${fabric}. Add the import, or mark the fence \`tsx snippet\` if the sample is a few lines out of a larger file.`;
+        const message = `${where}: uses ${name} without importing it from ${ajrak}. Add the import, or mark the fence \`tsx snippet\` if the sample is a few lines out of a larger file.`;
         if (!unit.problems.includes(message)) unit.problems.push(message);
         unit.declared.add(name);
       } else {
-        const module = fabric ?? anyModuleFor(name);
+        const module = ajrak ?? anyModuleFor(name);
         if (module) {
           if (!unit.imports.has(module)) unit.imports.set(module, new Set());
           unit.imports.get(module).add(name);

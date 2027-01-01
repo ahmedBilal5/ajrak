@@ -1,16 +1,16 @@
 ---
 title: Menu
 description: A list of actions or options that opens from a button.
-nav: Components/FabricMenu/Overview
-replaces: [components-fabricmenu--overview]
+nav: Components/AjrakMenu/Overview
+replaces: [components-ajrakmenu--overview]
 ---
 
-import * as MenuStories from "../../../../../packages/components/src/FabricMenu/FabricMenu.stories";
+import * as MenuStories from "../../../../../packages/components/src/AjrakMenu/AjrakMenu.stories";
 
-`FabricMenu` is a list of actions or options that opens beside an element you choose. It's MUI's `Menu` with Fabric's look (8px corners, a dropdown shadow, 36px rows, a 180px minimum width) and an `items` prop to describe the items as data. You keep the open state and the element it opens from. For the usual ⋮ button, [FabricMenuButton](?path=/docs/components-fabricmenubutton--overview) does both for you.
+`AjrakMenu` is a list of actions or options that opens beside an element you choose. It's MUI's `Menu` with Ajrak's look (8px corners, a dropdown shadow, 36px rows, a 180px minimum width) and an `items` prop to describe the items as data. You keep the open state and the element it opens from. For the usual ⋮ button, [AjrakMenuButton](?path=/docs/components-ajrakmenubutton--overview) does both for you.
 
 ```tsx
-import { FabricButton, FabricMenu } from "@fabric-kit/components";
+import { AjrakButton, AjrakMenu } from "@ajrak/components";
 import { useState } from "react";
 
 function RowActions({ onEdit, onDelete }: { onEdit: () => void; onDelete: () => void }) {
@@ -18,8 +18,8 @@ function RowActions({ onEdit, onDelete }: { onEdit: () => void; onDelete: () => 
   const close = () => setAnchor(null);
   return (
     <>
-      <FabricButton onClick={(e) => setAnchor(e.currentTarget)}>Actions</FabricButton>
-      <FabricMenu
+      <AjrakButton onClick={(e) => setAnchor(e.currentTarget)}>Actions</AjrakButton>
+      <AjrakMenu
         anchorEl={anchor}
         open={Boolean(anchor)}
         onClose={close}
@@ -69,7 +69,7 @@ The menu opens below the element, lined up with its left edge. `anchorOrigin` an
 
 ## Styles
 
-`slotProps.paper.sx` styles the menu's panel; your keys override Fabric's.
+`slotProps.paper.sx` styles the menu's panel; your keys override Ajrak's.
 
 <Example of={MenuStories.ConsumerPaperOverride} />
 
@@ -83,4 +83,4 @@ The menu opens below the element, lined up with its left edge. `anchorOrigin` an
 
 Built on MUI [`Menu`](https://mui.com/material-ui/api/menu/); every MUI prop works. It takes no `ref`.
 
-<PropsTable of="FabricMenu" />
+<PropsTable of="AjrakMenu" />

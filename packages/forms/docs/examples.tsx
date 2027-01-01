@@ -1,25 +1,25 @@
-import { FabricButton, FabricTextField } from "@fabric-kit/components";
-import { FabricInline, FabricStack, FabricText } from "@fabric-kit/primitives";
+import { AjrakButton, AjrakTextField } from "@ajrak/components";
+import { AjrakInline, AjrakStack, AjrakText } from "@ajrak/primitives";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { FormProvider, useFieldArray, useForm } from "react-hook-form";
 import { z } from "zod";
 import {
-  FabricFormAutocomplete,
-  FabricFormCheckbox,
-  FabricFormCheckboxGroup,
-  FabricFormDatePicker,
-  FabricFormDateRangePicker,
-  FabricFormDateTimePicker,
-  FabricFormField,
-  FabricFormRadio,
-  FabricFormRadioGroup,
-  FabricFormSection,
-  FabricFormSelect,
-  FabricFormSwitch,
-  FabricFormTextField,
-  FabricFormTimePicker,
-  FabricFormToggleButtonGroup,
+  AjrakFormAutocomplete,
+  AjrakFormCheckbox,
+  AjrakFormCheckboxGroup,
+  AjrakFormDatePicker,
+  AjrakFormDateRangePicker,
+  AjrakFormDateTimePicker,
+  AjrakFormField,
+  AjrakFormRadio,
+  AjrakFormRadioGroup,
+  AjrakFormSection,
+  AjrakFormSelect,
+  AjrakFormSwitch,
+  AjrakFormTextField,
+  AjrakFormTimePicker,
+  AjrakFormToggleButtonGroup,
   zodResolver,
 } from "../src";
 
@@ -128,14 +128,14 @@ export function BindingExample({
   let input: ReactNode;
   switch (kind) {
     case "TextField":
-      input = <FabricFormTextField {...common} name="text" label={label} />;
+      input = <AjrakFormTextField {...common} name="text" label={label} />;
       break;
     case "Select":
-      input = <FabricFormSelect {...common} name="selection" label={label} options={options} />;
+      input = <AjrakFormSelect {...common} name="selection" label={label} options={options} />;
       break;
     case "Checkbox":
       input = (
-        <FabricFormCheckbox
+        <AjrakFormCheckbox
           {...common}
           name="checked"
           label="Send order updates"
@@ -145,7 +145,7 @@ export function BindingExample({
       break;
     case "Switch":
       input = (
-        <FabricFormSwitch
+        <AjrakFormSwitch
           {...common}
           name="switched"
           label="Enable notifications"
@@ -155,31 +155,29 @@ export function BindingExample({
       break;
     case "Radio":
       input = (
-        <FabricStack role="radiogroup" aria-label={label} gap="sm">
-          <FabricFormRadio {...common} name="radio" value="standard" label="Standard" />
-          <FabricFormRadio
+        <AjrakStack role="radiogroup" aria-label={label} gap="sm">
+          <AjrakFormRadio {...common} name="radio" value="standard" label="Standard" />
+          <AjrakFormRadio
             {...common}
             helperText={undefined}
             name="radio"
             value="express"
             label="Express"
           />
-        </FabricStack>
+        </AjrakStack>
       );
       break;
     case "RadioGroup":
-      input = (
-        <FabricFormRadioGroup {...common} name="radioGroup" label={label} options={options} />
-      );
+      input = <AjrakFormRadioGroup {...common} name="radioGroup" label={label} options={options} />;
       break;
     case "ToggleButtonGroup":
       input = (
-        <FabricFormToggleButtonGroup {...common} name="toggle" aria-label={label} items={options} />
+        <AjrakFormToggleButtonGroup {...common} name="toggle" aria-label={label} items={options} />
       );
       break;
     case "Autocomplete":
       input = (
-        <FabricFormAutocomplete
+        <AjrakFormAutocomplete
           {...common}
           name="team"
           label="Team"
@@ -191,7 +189,7 @@ export function BindingExample({
       break;
     case "CheckboxGroup":
       input = (
-        <FabricFormCheckboxGroup
+        <AjrakFormCheckboxGroup
           {...common}
           name="channels"
           label="Order channels"
@@ -200,17 +198,17 @@ export function BindingExample({
       );
       break;
     case "DatePicker":
-      input = <FabricFormDatePicker {...common} name="date" label="Delivery date" />;
+      input = <AjrakFormDatePicker {...common} name="date" label="Delivery date" />;
       break;
     case "TimePicker":
-      input = <FabricFormTimePicker {...common} name="time" label="Delivery time" />;
+      input = <AjrakFormTimePicker {...common} name="time" label="Delivery time" />;
       break;
     case "DateTimePicker":
-      input = <FabricFormDateTimePicker {...common} name="dateTime" label="Delivery appointment" />;
+      input = <AjrakFormDateTimePicker {...common} name="dateTime" label="Delivery appointment" />;
       break;
     case "DateRangePicker":
       input = (
-        <FabricFormDateRangePicker
+        <AjrakFormDateRangePicker
           {...common}
           name="range"
           startLabel="Available from"
@@ -220,9 +218,9 @@ export function BindingExample({
       break;
     case "Field":
       input = (
-        <FabricFormField {...common} name="custom">
+        <AjrakFormField {...common} name="custom">
           {({ field, error, helperText }) => (
-            <FabricTextField
+            <AjrakTextField
               name={field.name}
               value={field.value}
               onChange={field.onChange}
@@ -233,7 +231,7 @@ export function BindingExample({
               label="Custom input"
             />
           )}
-        </FabricFormField>
+        </AjrakFormField>
       );
       break;
   }
@@ -242,17 +240,17 @@ export function BindingExample({
       noValidate
       onSubmit={form.handleSubmit((values) => setResult(JSON.stringify(values[fieldNames[kind]])))}
     >
-      <FabricFormSection
+      <AjrakFormSection
         title="Delivery"
         description="Each binding keeps the form's value, touched state and validation message in sync."
         sx={{ maxWidth: "40rem" }}
       >
         {input}
-        <FabricInline gap="sm" sx={{ flexWrap: "wrap" }}>
-          <FabricButton type="submit" variant="contained">
+        <AjrakInline gap="sm" sx={{ flexWrap: "wrap" }}>
+          <AjrakButton type="submit" variant="contained">
             Save
-          </FabricButton>
-          <FabricButton
+          </AjrakButton>
+          <AjrakButton
             type="button"
             variant="outlined"
             onClick={() => {
@@ -261,33 +259,29 @@ export function BindingExample({
             }}
           >
             Reset
-          </FabricButton>
-          <FabricButton
+          </AjrakButton>
+          <AjrakButton
             type="button"
             variant="text"
             onClick={() => form.setValue(fieldNames[kind], sampleValues[fieldNames[kind]])}
           >
             Load sample
-          </FabricButton>
-          <FabricButton
-            type="button"
-            variant="text"
-            onClick={() => form.setFocus(fieldNames[kind])}
-          >
+          </AjrakButton>
+          <AjrakButton type="button" variant="text" onClick={() => form.setFocus(fieldNames[kind])}>
             Focus field
-          </FabricButton>
-        </FabricInline>
-        <FabricText
+          </AjrakButton>
+        </AjrakInline>
+        <AjrakText
           role="status"
           sx={{
-            fontFamily: "var(--fabric-font-mono, monospace)",
+            fontFamily: "var(--ajrak-font-mono, monospace)",
             fontSize: "0.75rem",
             color: "text.secondary",
           }}
         >
           {result ?? "Omitted from submission"}
-        </FabricText>
-      </FabricFormSection>
+        </AjrakText>
+      </AjrakFormSection>
     </form>
   );
 }
@@ -336,19 +330,19 @@ export function ProfileForm({
           setSaved(true);
         })}
       >
-        <FabricFormSection
+        <AjrakFormSection
           title="Delivery profile"
           description="Where Northwind sends order updates."
           sx={{ maxWidth: "36rem" }}
         >
-          <FabricFormTextField<Profile>
+          <AjrakFormTextField<Profile>
             fullWidth
             name="profile.name"
             label="Full name"
             autoComplete="name"
             helperText="Use the name on your orders."
           />
-          <FabricFormTextField<Profile>
+          <AjrakFormTextField<Profile>
             fullWidth
             name="profile.email"
             label="Email address"
@@ -356,18 +350,18 @@ export function ProfileForm({
             autoComplete="email"
             helperText="We will send delivery updates here."
           />
-          <FabricFormSelect<Profile> name="delivery" label="Delivery method" options={options} />
-          <FabricFormCheckbox<Profile> name="terms" label="I accept the delivery terms" />
-          <FabricInline gap="sm">
-            <FabricButton
+          <AjrakFormSelect<Profile> name="delivery" label="Delivery method" options={options} />
+          <AjrakFormCheckbox<Profile> name="terms" label="I accept the delivery terms" />
+          <AjrakInline gap="sm">
+            <AjrakButton
               type="submit"
               variant="contained"
               loading={form.formState.isSubmitting}
               disabled={disabled}
             >
               Save profile
-            </FabricButton>
-            <FabricButton
+            </AjrakButton>
+            <AjrakButton
               type="button"
               variant="outlined"
               onClick={() => {
@@ -376,16 +370,16 @@ export function ProfileForm({
               }}
             >
               Reset profile
-            </FabricButton>
-          </FabricInline>
-          <FabricText role="status">
+            </AjrakButton>
+          </AjrakInline>
+          <AjrakText role="status">
             {saved
               ? "Profile saved"
               : form.formState.isSubmitting
                 ? "Saving profile"
                 : "Ready to save"}
-          </FabricText>
-        </FabricFormSection>
+          </AjrakText>
+        </AjrakFormSection>
       </form>
     </FormProvider>
   );
@@ -413,19 +407,19 @@ export function TransformedForm() {
         setResult(`${value.seats} seats (${typeof value.seats})`),
       )}
     >
-      <FabricStack gap="md">
-        <FabricFormTextField
+      <AjrakStack gap="md">
+        <AjrakFormTextField
           control={form.control}
           name="seats"
           label="Seats"
           inputMode="numeric"
           helperText="Stored as text while editing; submitted as a number."
         />
-        <FabricButton type="submit" variant="contained">
+        <AjrakButton type="submit" variant="contained">
           Save seats
-        </FabricButton>
-        <FabricText role="status">{result}</FabricText>
-      </FabricStack>
+        </AjrakButton>
+        <AjrakText role="status">{result}</AjrakText>
+      </AjrakStack>
     </form>
   );
 }
@@ -438,8 +432,8 @@ export function MultipleSelections() {
   const [result, setResult] = useState("No submission yet");
   return (
     <form noValidate onSubmit={form.handleSubmit((value) => setResult(JSON.stringify(value)))}>
-      <FabricStack gap="lg">
-        <FabricFormAutocomplete
+      <AjrakStack gap="lg">
+        <AjrakFormAutocomplete
           control={form.control}
           name="teams"
           label="Teams"
@@ -448,7 +442,7 @@ export function MultipleSelections() {
           getOptionLabel={(option) => option.name}
           isOptionEqualToValue={(a, b) => a.id === b.id}
         />
-        <FabricFormAutocomplete
+        <AjrakFormAutocomplete
           control={form.control}
           name="tags"
           label="Tags"
@@ -456,18 +450,18 @@ export function MultipleSelections() {
           freeSolo
           options={["Priority", "Recurring"]}
         />
-        <FabricFormToggleButtonGroup
+        <AjrakFormToggleButtonGroup
           control={form.control}
           name="channels"
           aria-label="Delivery channels"
           exclusive={false}
           items={options}
         />
-        <FabricButton type="submit" variant="contained">
+        <AjrakButton type="submit" variant="contained">
           Save selections
-        </FabricButton>
-        <FabricText role="status">{result}</FabricText>
-      </FabricStack>
+        </AjrakButton>
+        <AjrakText role="status">{result}</AjrakText>
+      </AjrakStack>
     </form>
   );
 }
@@ -485,43 +479,43 @@ export function RepeatedFields() {
       noValidate
       onSubmit={form.handleSubmit((values) => setResult(JSON.stringify(values.members)))}
     >
-      <FabricStack gap="md">
+      <AjrakStack gap="md">
         {fields.map((member, index) => (
-          <FabricInline key={member.id} gap="sm">
-            <FabricFormTextField
+          <AjrakInline key={member.id} gap="sm">
+            <AjrakFormTextField
               control={form.control}
               name={`members.${index}.name`}
               label={`Member ${index + 1}`}
               rules={{ required: "Enter a member name." }}
             />
-            <FabricButton
+            <AjrakButton
               type="button"
               variant="outlined"
               aria-label={`Remove member ${index + 1}`}
               onClick={() => remove(index)}
             >
               Remove
-            </FabricButton>
-          </FabricInline>
+            </AjrakButton>
+          </AjrakInline>
         ))}
-        <FabricInline gap="sm">
-          <FabricButton type="button" variant="outlined" onClick={() => append({ name: "" })}>
+        <AjrakInline gap="sm">
+          <AjrakButton type="button" variant="outlined" onClick={() => append({ name: "" })}>
             Add member
-          </FabricButton>
-          <FabricButton
+          </AjrakButton>
+          <AjrakButton
             type="button"
             variant="outlined"
             disabled={fields.length < 2}
             onClick={() => move(0, 1)}
           >
             Swap members
-          </FabricButton>
-          <FabricButton type="submit" variant="contained">
+          </AjrakButton>
+          <AjrakButton type="submit" variant="contained">
             Save members
-          </FabricButton>
-        </FabricInline>
-        <FabricText role="status">{result}</FabricText>
-      </FabricStack>
+          </AjrakButton>
+        </AjrakInline>
+        <AjrakText role="status">{result}</AjrakText>
+      </AjrakStack>
     </form>
   );
 }
@@ -546,18 +540,18 @@ export function RangeValidationForm() {
   });
   return (
     <form noValidate onSubmit={form.handleSubmit(() => undefined)}>
-      <FabricStack gap="md">
-        <FabricFormDateRangePicker
+      <AjrakStack gap="md">
+        <AjrakFormDateRangePicker
           control={form.control}
           name="availability"
           startLabel="Available from"
           endLabel="Available until"
           helperText="Choose an availability window."
         />
-        <FabricButton type="submit" variant="contained">
+        <AjrakButton type="submit" variant="contained">
           Validate range
-        </FabricButton>
-        <FabricButton
+        </AjrakButton>
+        <AjrakButton
           type="button"
           variant="outlined"
           onClick={() =>
@@ -568,8 +562,8 @@ export function RangeValidationForm() {
           }
         >
           Set endpoint error
-        </FabricButton>
-      </FabricStack>
+        </AjrakButton>
+      </AjrakStack>
     </form>
   );
 }

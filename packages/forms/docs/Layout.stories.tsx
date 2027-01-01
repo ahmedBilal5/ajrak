@@ -1,16 +1,16 @@
-import { FabricButton } from "@fabric-kit/components";
-import { FabricText } from "@fabric-kit/primitives";
+import { AjrakButton } from "@ajrak/components";
+import { AjrakText } from "@ajrak/primitives";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useForm } from "react-hook-form";
 import { expect, userEvent, within } from "storybook/test";
 import { z } from "zod";
 import {
-  FabricForm,
-  FabricFormActions,
-  FabricFormRow,
-  FabricFormSection,
-  FabricFormSelect,
-  FabricFormTextField,
+  AjrakForm,
+  AjrakFormActions,
+  AjrakFormRow,
+  AjrakFormSection,
+  AjrakFormSelect,
+  AjrakFormTextField,
   zodResolver,
 } from "../src";
 
@@ -54,28 +54,28 @@ function AddressForm({
     mode: "onTouched",
   });
   return (
-    <FabricForm form={form} onSubmit={() => new Promise((r) => setTimeout(r, 500))} sx={{ maxWidth: layout === "split" ? 900 : 640 }}>
-      <FabricFormSection
+    <AjrakForm form={form} onSubmit={() => new Promise((r) => setTimeout(r, 500))} sx={{ maxWidth: layout === "split" ? 900 : 640 }}>
+      <AjrakFormSection
         title="Billing address"
         description="Shown on invoices. It must match the address on the customer's tax registration."
         layout={layout}
         variant={variant}
       >
-        <FabricFormTextField<Address> name="line1" label="Street address" autoComplete="address-line1" />
-        <FabricFormTextField<Address>
+        <AjrakFormTextField<Address> name="line1" label="Street address" autoComplete="address-line1" />
+        <AjrakFormTextField<Address>
           name="line2"
           label="Apartment, suite or floor"
           autoComplete="address-line2"
           helperText="Optional"
         />
-        <FabricFormRow columns={[2, 1]}>
-          <FabricFormTextField<Address> name="city" label="Town or city" autoComplete="address-level2" />
-          <FabricFormTextField<Address> name="postcode" label="Postcode" autoComplete="postal-code" />
-        </FabricFormRow>
-        <FabricFormSelect<Address> name="country" label="Country" options={countries} />
-      </FabricFormSection>
-      <FabricFormActions sticky={sticky} onCancel={() => form.reset()} submitLabel="Save address" />
-    </FabricForm>
+        <AjrakFormRow columns={[2, 1]}>
+          <AjrakFormTextField<Address> name="city" label="Town or city" autoComplete="address-level2" />
+          <AjrakFormTextField<Address> name="postcode" label="Postcode" autoComplete="postal-code" />
+        </AjrakFormRow>
+        <AjrakFormSelect<Address> name="country" label="Country" options={countries} />
+      </AjrakFormSection>
+      <AjrakFormActions sticky={sticky} onCancel={() => form.reset()} submitLabel="Save address" />
+    </AjrakForm>
   );
 }
 
@@ -93,27 +93,27 @@ export const Rows: Story = {
   render: function Render() {
     const form = useForm({ defaultValues: { a: "", b: "", c: "", d: "", e: "", f: "", g: "", h: "", i: "" } });
     return (
-      <FabricForm form={form} onSubmit={() => undefined} sx={{ maxWidth: 760 }}>
-        <FabricFormSection title="Rows">
-          <FabricFormRow>
-            <FabricFormTextField name="a" label="First name" />
-            <FabricFormTextField name="b" label="Last name" />
-          </FabricFormRow>
-          <FabricFormRow columns={3}>
-            <FabricFormTextField name="c" label="Day" />
-            <FabricFormTextField name="d" label="Month" />
-            <FabricFormTextField name="e" label="Year" />
-          </FabricFormRow>
-          <FabricFormRow columns={[3, 1]}>
-            <FabricFormTextField name="f" label="Street" />
-            <FabricFormTextField name="g" label="Number" />
-          </FabricFormRow>
-          <FabricFormRow columns={4}>
-            <FabricFormTextField name="h" label="Width (cm)" />
-            <FabricFormTextField name="i" label="Height (cm)" />
-          </FabricFormRow>
-        </FabricFormSection>
-      </FabricForm>
+      <AjrakForm form={form} onSubmit={() => undefined} sx={{ maxWidth: 760 }}>
+        <AjrakFormSection title="Rows">
+          <AjrakFormRow>
+            <AjrakFormTextField name="a" label="First name" />
+            <AjrakFormTextField name="b" label="Last name" />
+          </AjrakFormRow>
+          <AjrakFormRow columns={3}>
+            <AjrakFormTextField name="c" label="Day" />
+            <AjrakFormTextField name="d" label="Month" />
+            <AjrakFormTextField name="e" label="Year" />
+          </AjrakFormRow>
+          <AjrakFormRow columns={[3, 1]}>
+            <AjrakFormTextField name="f" label="Street" />
+            <AjrakFormTextField name="g" label="Number" />
+          </AjrakFormRow>
+          <AjrakFormRow columns={4}>
+            <AjrakFormTextField name="h" label="Width (cm)" />
+            <AjrakFormTextField name="i" label="Height (cm)" />
+          </AjrakFormRow>
+        </AjrakFormSection>
+      </AjrakForm>
     );
   },
 };
@@ -138,19 +138,19 @@ export const ActionsWithStart: Story = {
   render: function Render() {
     const form = useForm({ defaultValues: { name: "Northwind Traders" } });
     return (
-      <FabricForm form={form} onSubmit={() => undefined} sx={{ maxWidth: 640 }}>
-        <FabricFormSection title="Workspace">
-          <FabricFormTextField name="name" label="Workspace name" />
-        </FabricFormSection>
-        <FabricFormActions
+      <AjrakForm form={form} onSubmit={() => undefined} sx={{ maxWidth: 640 }}>
+        <AjrakFormSection title="Workspace">
+          <AjrakFormTextField name="name" label="Workspace name" />
+        </AjrakFormSection>
+        <AjrakFormActions
           onCancel={() => form.reset()}
           start={
-            <FabricButton variant="text" color="error">
+            <AjrakButton variant="text" color="error">
               Delete workspace
-            </FabricButton>
+            </AjrakButton>
           }
         />
-      </FabricForm>
+      </AjrakForm>
     );
   },
 };
@@ -173,7 +173,7 @@ export const SaveError: Story = {
   render: function Render() {
     const form = useForm({ defaultValues: { name: "Northwind Traders" } });
     return (
-      <FabricForm
+      <AjrakForm
         form={form}
         onSubmit={async () => {
           await new Promise((r) => setTimeout(r, 300));
@@ -181,14 +181,14 @@ export const SaveError: Story = {
         }}
         sx={{ maxWidth: 640 }}
       >
-        <FabricFormSection title="Workspace">
-          <FabricFormTextField name="name" label="Workspace name" />
-        </FabricFormSection>
-        <FabricFormActions />
-        <FabricText variant="caption" color="text.secondary">
+        <AjrakFormSection title="Workspace">
+          <AjrakFormTextField name="name" label="Workspace name" />
+        </AjrakFormSection>
+        <AjrakFormActions />
+        <AjrakText variant="caption" color="text.secondary">
           Press Save to see the error.
-        </FabricText>
-      </FabricForm>
+        </AjrakText>
+      </AjrakForm>
     );
   },
   play: async ({ canvasElement }) => {

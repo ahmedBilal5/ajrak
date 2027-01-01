@@ -1,6 +1,6 @@
 /** The docs navigation, built from the repo at build time by `docs-index.ts`. */
 declare module "virtual:docs-index" {
-  /** The site's base URL, e.g. `/fabric/`. */
+  /** The site's base URL, e.g. `/ajrak/`. */
   export const base: string;
   /** Every docs page, grouped and sorted as in the sidebar. */
   export const sections: import("../docs-nav").NavSection[];

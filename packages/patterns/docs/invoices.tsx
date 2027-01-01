@@ -1,7 +1,7 @@
 /** Sample invoices shared by the list and detail page stories. Fixed values, so screenshots are stable. */
-import { FabricStatus, type FabricStatusColor } from "@fabric-kit/components";
+import { AjrakStatus, type AjrakStatusColor } from "@ajrak/components";
 import type { GridColDef } from "@mui/x-data-grid";
-import type { FabricFilterDef } from "../src";
+import type { AjrakFilterDef } from "../src";
 
 export type InvoiceStatus = "draft" | "sent" | "paid" | "overdue";
 
@@ -42,7 +42,7 @@ export const INVOICES: Invoice[] = Array.from({ length: 28 }, (_, i) => {
   };
 });
 
-export const STATUS_META: Record<InvoiceStatus, { label: string; color: FabricStatusColor }> = {
+export const STATUS_META: Record<InvoiceStatus, { label: string; color: AjrakStatusColor }> = {
   draft: { label: "Draft", color: "unknown" },
   sent: { label: "Sent", color: "running" },
   paid: { label: "Paid", color: "success" },
@@ -67,7 +67,7 @@ export const INVOICE_COLUMNS: GridColDef<Invoice>[] = [
     headerName: "Status",
     width: 120,
     renderCell: ({ value }) => (
-      <FabricStatus
+      <AjrakStatus
         status={STATUS_META[value as InvoiceStatus].color}
         label={STATUS_META[value as InvoiceStatus].label}
       />
@@ -89,7 +89,7 @@ export const INVOICE_COLUMNS: GridColDef<Invoice>[] = [
   },
 ];
 
-export const INVOICE_FILTERS: FabricFilterDef[] = [
+export const INVOICE_FILTERS: AjrakFilterDef[] = [
   {
     id: "status",
     label: "Status",

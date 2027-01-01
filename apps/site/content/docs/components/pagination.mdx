@@ -1,16 +1,16 @@
 ---
 title: Pagination
 description: Move between pages of a table or list, and choose how many rows to show.
-nav: Components/FabricPagination/Overview
-replaces: [components-fabricpagination--overview]
+nav: Components/AjrakPagination/Overview
+replaces: [components-ajrakpagination--overview]
 ---
 
-import * as PaginationStories from "../../../../../packages/components/src/FabricPagination/FabricPagination.stories";
+import * as PaginationStories from "../../../../../packages/components/src/AjrakPagination/AjrakPagination.stories";
 
-`FabricPagination` moves between pages of a list or card grid: a rows-per-page select, the range shown ("1 - 25 of 5,000") and page buttons around the current page. It's built on MUI's `TablePagination`. [FabricDatagrid](?path=/docs/advanced-components-fabricdatagrid--overview) has its own pagination. For "Load more" or infinite scroll, use a button or your own loader.
+`AjrakPagination` moves between pages of a list or card grid: a rows-per-page select, the range shown ("1 - 25 of 5,000") and page buttons around the current page. It's built on MUI's `TablePagination`. [AjrakDatagrid](?path=/docs/advanced-components-ajrakdatagrid--overview) has its own pagination. For "Load more" or infinite scroll, use a button or your own loader.
 
 ```tsx snippet
-<FabricPagination
+<AjrakPagination
   count={total}
   page={page}
   rowsPerPage={rowsPerPage}
@@ -57,6 +57,6 @@ Up to three page buttons show, centered on the current page.
 
 ## API
 
-Built on MUI [`TablePagination`](https://mui.com/material-ui/api/table-pagination/), with Fabric's page buttons and a locale-formatted range. It takes only the props below.
+Built on MUI [`TablePagination`](https://mui.com/material-ui/api/table-pagination/), with Ajrak's page buttons and a locale-formatted range. It takes only the props below.
 
-<PropsTable of="FabricPagination" />
+<PropsTable of="AjrakPagination" />

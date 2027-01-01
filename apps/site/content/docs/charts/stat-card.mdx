@@ -7,12 +7,12 @@ replaces: [charts-stat-card--overview]
 
 import * as Stories from "../../../../../packages/advanced-components/charts/docs/StatCard.stories";
 
-`FabricStatCard` shows one key number with its change versus the previous period and, optionally, a sparkline of the trend. Lead a dashboard with a row of them.
+`AjrakStatCard` shows one key number with its change versus the previous period and, optionally, a sparkline of the trend. Lead a dashboard with a row of them.
 
 <Example of={Stories.Default} />
 
 ```tsx snippet
-<FabricStatCard
+<AjrakStatCard
   label="Monthly recurring revenue"
   value={62_200}
   previousValue={58_900}
@@ -54,6 +54,6 @@ Pass `previousValue` and the card works out the change, or pass `change` as a ra
 
 ## API
 
-MUI X has no stat card. It's built on MUI `Box` and `ButtonBase`, with a [FabricSparkline](?path=/docs/charts-sparkline--overview).
+MUI X has no stat card. It's built on MUI `Box` and `ButtonBase`, with a [AjrakSparkline](?path=/docs/charts-sparkline--overview).
 
-<PropsTable of="FabricStatCard" />
+<PropsTable of="AjrakStatCard" />

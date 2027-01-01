@@ -1,10 +1,10 @@
 /**
- * Brand switching for the example app. Each brand is a theme from `createFabricTheme`,
+ * Brand switching for the example app. Each brand is a theme from `createAjrakTheme`,
  * the same API your app uses for its own colors. The palettes are Storybook's sample
- * brands (Fabric, Ocean, Forest), so the app and the docs match.
+ * brands (Ajrak, Ocean, Forest), so the app and the docs match.
  */
 
-import { createFabricTheme, theme as fabricTheme } from "@fabric-kit/theme";
+import { theme as ajrakTheme, createAjrakTheme } from "@ajrak/theme";
 import type { Theme } from "@mui/material/styles";
 import { createContext, type ReactNode, useContext, useMemo, useState } from "react";
 import {
@@ -18,9 +18,9 @@ import {
 export type { BrandName };
 
 function buildTheme(name: BrandName): Theme {
-  if (name === "fabric") return fabricTheme;
+  if (name === "ajrak") return ajrakTheme;
   const p = BRAND_PALETTES[name];
-  return createFabricTheme({
+  return createAjrakTheme({
     colorSchemes: {
       light: { palette: schemePalette(p.light, "light") },
       dark: { palette: schemePalette(p.dark, "dark") },
@@ -45,7 +45,7 @@ export const BRANDS = (Object.keys(BRAND_PALETTES) as BrandName[]).map((value) =
   label: BRAND_PALETTES[value].title,
 }));
 
-const STORAGE_KEY = "fabric-admin-brand";
+const STORAGE_KEY = "ajrak-admin-brand";
 
 function storedBrand(): BrandName {
   try {

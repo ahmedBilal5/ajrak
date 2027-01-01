@@ -40,7 +40,7 @@ describe("buildDisplaySx", () => {
     });
   });
 
-  it("inverts for FabricHide", () => {
+  it("inverts for AjrakHide", () => {
     expect(buildDisplaySx("sm", "lg", "none").display).toEqual({
       xs: "block",
       sm: "none",

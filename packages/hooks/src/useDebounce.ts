@@ -37,7 +37,7 @@ export interface DebouncedCallback<A extends unknown[]> {
  * @example
  * ```tsx
  * const save = useDebouncedCallback((text: string) => api.saveDraft(text), 800);
- * <FabricTextField onChange={(e) => save(e.target.value)} />
+ * <AjrakTextField onChange={(e) => save(e.target.value)} />
  * ```
  */
 export function useDebouncedCallback<A extends unknown[]>(

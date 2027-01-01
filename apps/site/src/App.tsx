@@ -82,7 +82,7 @@ function InstallCommand({
   );
 }
 
-/** The same plain MUI JSX, rendered once with MUI's default theme and once with Fabric's. */
+/** The same plain MUI JSX, rendered once with MUI's default theme and once with Ajrak's. */
 function InviteForm() {
   const [role, setRole] = useState("editor");
   return (
@@ -119,25 +119,25 @@ const SCREENS = [
     id: "admin",
     label: "Admin console",
     caption:
-      "FabricListPage with search, filters and bulk actions; open a member for FabricDetailPage.",
+      "AjrakListPage with search, filters and bulk actions; open a member for AjrakDetailPage.",
     Screen: AdminConsole,
   },
   {
     id: "signup",
     label: "Sign-up form",
-    caption: "FabricWizard with Zod validation, an error summary and a review step.",
+    caption: "AjrakWizard with Zod validation, an error summary and a review step.",
     Screen: WorkspaceWizard,
   },
   {
     id: "workflow",
     label: "Workflow builder",
-    caption: "FabricCanvasBuilder on React Flow. Drag a step, or connect two handles.",
+    caption: "AjrakCanvasBuilder on React Flow. Drag a step, or connect two handles.",
     Screen: WorkflowBuilder,
   },
   {
     id: "assistant",
     label: "AI assistant",
-    caption: "FabricChatbot, streaming a canned answer. Ask about refunds.",
+    caption: "AjrakChatbot, streaming a canned answer. Ask about refunds.",
     Screen: AssistantScreen,
   },
 ] as const;
@@ -148,7 +148,7 @@ const PACKAGE_GROUPS = [
     group: "Start",
     packages: [
       {
-        name: "@fabric-kit/create-app",
+        name: "@ajrak/create-app",
         what: "A new app: theme, shell and six pages",
         peers: "none",
       },
@@ -157,47 +157,47 @@ const PACKAGE_GROUPS = [
   {
     group: "Foundations",
     packages: [
-      { name: "@fabric-kit/theme", what: "Light and dark themes, plus your brand", peers: "none" },
+      { name: "@ajrak/theme", what: "Light and dark themes, plus your brand", peers: "none" },
       {
-        name: "@fabric-kit/design-tokens",
+        name: "@ajrak/design-tokens",
         what: "Color, type, spacing and motion",
         peers: "none",
       },
-      { name: "@fabric-kit/primitives", what: "Flex, Stack, Grid, Text, Surface", peers: "none" },
-      { name: "@fabric-kit/icons", what: "Material Symbols, one import each", peers: "none" },
-      { name: "@fabric-kit/hooks", what: "Hotkeys, debounce, dates and numbers", peers: "none" },
+      { name: "@ajrak/primitives", what: "Flex, Stack, Grid, Text, Surface", peers: "none" },
+      { name: "@ajrak/icons", what: "Material Symbols, one import each", peers: "none" },
+      { name: "@ajrak/hooks", what: "Hotkeys, debounce, dates and numbers", peers: "none" },
     ],
   },
   {
     group: "Components",
     packages: [
       {
-        name: "@fabric-kit/components",
-        what: "MUI components with Fabric's defaults",
+        name: "@ajrak/components",
+        what: "MUI components with Ajrak's defaults",
         peers: "none",
       },
       {
-        name: "@fabric-kit/forms",
+        name: "@ajrak/forms",
         what: "Form fields bound to React Hook Form",
         peers: "react-hook-form, zod, @mui/x-date-pickers",
       },
       {
-        name: "@fabric-kit/charts",
+        name: "@ajrak/charts",
         what: "Charts, stat cards, sparklines",
         peers: "@mui/x-charts",
       },
       {
-        name: "@fabric-kit/datagrid",
+        name: "@ajrak/datagrid",
         what: "The free data grid, styled",
         peers: "@mui/x-data-grid",
       },
       {
-        name: "@fabric-kit/date-picker",
+        name: "@ajrak/date-picker",
         what: "Date, time and range pickers",
         peers: "@mui/x-date-pickers",
       },
       {
-        name: "@fabric-kit/tree-view",
+        name: "@ajrak/tree-view",
         what: "The free tree view, styled",
         peers: "@mui/x-tree-view",
       },
@@ -207,16 +207,16 @@ const PACKAGE_GROUPS = [
     group: "Pages and app kits",
     packages: [
       {
-        name: "@fabric-kit/patterns",
+        name: "@ajrak/patterns",
         what: "List, detail, form, settings and dashboard pages",
         peers: "@mui/x-data-grid, @mui/x-date-pickers, react-hook-form, zod",
       },
-      { name: "@fabric-kit/layout", what: "App shell, sidebar, top bar", peers: "none" },
-      { name: "@fabric-kit/global-search", what: "A search palette", peers: "@mui/x-data-grid" },
-      { name: "@fabric-kit/chatbot", what: "A streaming assistant", peers: "none" },
-      { name: "@fabric-kit/versioning", what: "Version history", peers: "@mui/lab" },
+      { name: "@ajrak/layout", what: "App shell, sidebar, top bar", peers: "none" },
+      { name: "@ajrak/global-search", what: "A search palette", peers: "@mui/x-data-grid" },
+      { name: "@ajrak/chatbot", what: "A streaming assistant", peers: "none" },
+      { name: "@ajrak/versioning", what: "Version history", peers: "@mui/lab" },
       {
-        name: "@fabric-kit/canvas-builder",
+        name: "@ajrak/canvas-builder",
         what: "A workflow canvas",
         peers: "@xyflow/react, react-dnd",
       },
@@ -270,14 +270,14 @@ export function App() {
             </div>
           </section>
 
-          <section className="showcase" aria-label="Analytics dashboard built with Fabric">
+          <section className="showcase" aria-label="Analytics dashboard built with Ajrak">
             <div className="container">
-              <Sheet label="Live analytics dashboard built with Fabric" height={680}>
+              <Sheet label="Live analytics dashboard built with Ajrak" height={680}>
                 <AnalyticsDashboard />
               </Sheet>
               <p className="caption">
-                A live analytics screen on sample data: FabricDashboardPage with stat cards, an area
-                chart and a pie chart. The Orders page in the sidebar has a FabricDatagrid.
+                A live analytics screen on sample data: AjrakDashboardPage with stat cards, an area
+                chart and a pie chart. The Orders page in the sidebar has a AjrakDatagrid.
               </p>
               <a className="btn btn--quiet" href={EXAMPLE_APP_URL}>
                 Open the full example app
@@ -309,7 +309,7 @@ export function App() {
             </div>
             <div id="screen-panel" role="tabpanel" aria-labelledby={`tab-${current.id}`}>
               <Sheet
-                label={`Live ${current.label.toLowerCase()} built with Fabric`}
+                label={`Live ${current.label.toLowerCase()} built with Ajrak`}
                 height={600}
                 key={current.id}
               >
@@ -325,7 +325,7 @@ export function App() {
             <div className="head head--split">
               <h2 id="compare-title">Same JSX, better defaults</h2>
               <p className="lead">
-                Plain MUI components. On the right, they sit inside Fabric’s provider.
+                Plain MUI components. On the right, they sit inside Ajrak’s provider.
               </p>
             </div>
             <div className="compare__pair">
@@ -345,7 +345,7 @@ export function App() {
                     <InviteForm />
                   </ClientOnly>
                 </div>
-                <figcaption>With Fabric</figcaption>
+                <figcaption>With Ajrak</figcaption>
               </figure>
             </div>
           </div>
@@ -427,7 +427,7 @@ export function App() {
               </a>
             </div>
             <Sheet
-              label="Live version history built with Fabric"
+              label="Live version history built with Ajrak"
               height={520}
               className="sheet--board"
             >
@@ -439,9 +439,7 @@ export function App() {
 
       <footer className="footer">
         <div className="container">
-          <p className="footer__statement">
-            Fabric is free and open source, under the MIT license.
-          </p>
+          <p className="footer__statement">Ajrak is free and open source, under the MIT license.</p>
           <ul className="footer__links">
             <li>
               <a href={docsUrl()}>Documentation</a>
@@ -456,7 +454,7 @@ export function App() {
               <a href={NPM_URL}>Packages on npm</a>
             </li>
             <li>
-              <a href={STORY_URL}>The story behind Fabric</a>
+              <a href={STORY_URL}>The story behind Ajrak</a>
             </li>
             <li>
               <a href={ROADMAP_URL}>Roadmap</a>
@@ -466,7 +464,7 @@ export function App() {
             </li>
           </ul>
           <p className="footer__legal">
-            Built on MUI, which is not affiliated with Fabric. Icons are Google’s Material Symbols.
+            Built on MUI, which is not affiliated with Ajrak. Icons are Google’s Material Symbols.
           </p>
         </div>
       </footer>

@@ -56,7 +56,7 @@ describe("titleEntries", () => {
 describe("titleMatches", () => {
   it("ranks names that start with the query first", () => {
     expect(titleMatches("butt", TITLES).map((e) => e.label)).toEqual(["Button", "ButtonGroup"]);
-    expect(titleMatches("fabricmenu", TITLES).map((e) => e.label)).toEqual(["Menu"]);
+    expect(titleMatches("ajrakmenu", TITLES).map((e) => e.label)).toEqual(["Menu"]);
   });
 
   it("finds nothing for an empty query", () => {

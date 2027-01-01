@@ -1,20 +1,20 @@
 {
-  "name": "@fabric-kit/global-search",
+  "name": "@ajrak/global-search",
   "version": "0.9.0",
-  "description": "Command-palette style global search and results view for Fabric apps. Backend-agnostic.",
+  "description": "Command-palette style global search and results view for Ajrak apps. Backend-agnostic.",
   "license": "MIT",
   "author": "Ahmed Bilal",
-  "homepage": "https://ahmedbilal5.github.io/fabric/",
+  "homepage": "https://ahmedbilal5.github.io/ajrak/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ahmedBilal5/fabric.git",
+    "url": "git+https://github.com/ahmedBilal5/ajrak.git",
     "directory": "packages/kits/global-search"
   },
   "bugs": {
-    "url": "https://github.com/ahmedBilal5/fabric/issues"
+    "url": "https://github.com/ahmedBilal5/ajrak/issues"
   },
   "keywords": [
-    "fabric",
+    "ajrak",
     "mui",
     "material-ui",
     "react",
@@ -40,12 +40,12 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fabric-kit/components": "workspace:^",
-    "@fabric-kit/datagrid": "workspace:^",
-    "@fabric-kit/design-tokens": "workspace:^",
-    "@fabric-kit/icons": "workspace:^",
-    "@fabric-kit/primitives": "workspace:^",
-    "@fabric-kit/theme": "workspace:^"
+    "@ajrak/components": "workspace:^",
+    "@ajrak/datagrid": "workspace:^",
+    "@ajrak/design-tokens": "workspace:^",
+    "@ajrak/icons": "workspace:^",
+    "@ajrak/primitives": "workspace:^",
+    "@ajrak/theme": "workspace:^"
   },
   "peerDependencies": {
     "@emotion/react": "^11.0.0",

@@ -1,13 +1,13 @@
 import {
+  AjrakCanvasBuilder,
+  AjrakCanvasEdge,
+  type AjrakCanvasEdgeData,
+  AjrakCanvasNode,
+  AjrakCanvasNodeToolbar,
   type CanvasNodeConfig,
-  FabricCanvasBuilder,
-  FabricCanvasEdge,
-  type FabricCanvasEdgeData,
-  FabricCanvasNode,
-  FabricCanvasNodeToolbar,
-} from "@fabric-kit/canvas-builder";
-import CallSplitOutlined from "@fabric-kit/icons/CallSplitOutlined";
-import { useBreakpoint } from "@fabric-kit/theme";
+} from "@ajrak/canvas-builder";
+import CallSplitOutlined from "@ajrak/icons/CallSplitOutlined";
+import { useBreakpoint } from "@ajrak/theme";
 import {
   addEdge,
   applyEdgeChanges,
@@ -82,7 +82,7 @@ const NODES: Node<StepData>[] = [
   },
 ];
 
-const EDGES: Edge<FabricCanvasEdgeData>[] = [
+const EDGES: Edge<AjrakCanvasEdgeData>[] = [
   {
     id: "a-b",
     source: "a",
@@ -118,7 +118,7 @@ const EDGES: Edge<FabricCanvasEdgeData>[] = [
   },
 ];
 
-/** Concept screen: an order-automation flow on the Fabric canvas. Drag nodes, connect handles. */
+/** Concept screen: an order-automation flow on the Ajrak canvas. Drag nodes, connect handles. */
 export function WorkflowBuilder() {
   // On a phone the minimap would cover a third of the canvas.
   const isPhone = useBreakpoint("down", "sm");
@@ -128,7 +128,7 @@ export function WorkflowBuilder() {
   const nodeTypes = useMemo(
     () => ({
       step: (props: NodeProps<Node<StepData>>) => (
-        <FabricCanvasNode<StepConfig, StepData>
+        <AjrakCanvasNode<StepConfig, StepData>
           id={props.id}
           selected={props.selected}
           data={props.data}
@@ -144,7 +144,7 @@ export function WorkflowBuilder() {
               list.map((n) => (n.id === id ? { ...n, data: { ...n.data, label } } : n)),
             )
           }
-          renderNodeToolbar={(toolbar) => <FabricCanvasNodeToolbar {...toolbar} />}
+          renderNodeToolbar={(toolbar) => <AjrakCanvasNodeToolbar {...toolbar} />}
         />
       ),
     }),
@@ -153,8 +153,8 @@ export function WorkflowBuilder() {
 
   const edgeTypes = useMemo(
     () => ({
-      step: (props: EdgeProps<Edge<FabricCanvasEdgeData>>) => (
-        <FabricCanvasEdge
+      step: (props: EdgeProps<Edge<AjrakCanvasEdgeData>>) => (
+        <AjrakCanvasEdge
           {...props}
           mode="edit"
           onEdgeDelete={(id) => setEdges((list) => list.filter((e) => e.id !== id))}
@@ -166,7 +166,7 @@ export function WorkflowBuilder() {
 
   return (
     <DndProvider backend={HTML5Backend}>
-      <FabricCanvasBuilder
+      <AjrakCanvasBuilder
         style={{ height: "100%" }}
         mode="edit"
         nodes={nodes}

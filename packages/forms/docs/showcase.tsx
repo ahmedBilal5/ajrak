@@ -1,29 +1,29 @@
 import {
-  FabricToastProvider,
-  type FabricUploadContext,
-  type FabricUploadFile,
+  AjrakToastProvider,
+  type AjrakUploadContext,
+  type AjrakUploadFile,
   isE164,
   useToast,
-} from "@fabric-kit/components";
-import { FabricText } from "@fabric-kit/primitives";
+} from "@ajrak/components";
+import { AjrakText } from "@ajrak/primitives";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import {
-  FabricForm,
-  FabricFormActions,
-  FabricFormCheckbox,
-  FabricFormDateRangePicker,
-  FabricFormFileUpload,
-  FabricFormNumberField,
-  FabricFormPhoneField,
-  FabricFormRadioGroup,
-  FabricFormRow,
-  FabricFormSection,
-  FabricFormSelect,
-  FabricFormSwitch,
-  FabricFormTagInput,
-  FabricFormTextField,
+  AjrakForm,
+  AjrakFormActions,
+  AjrakFormCheckbox,
+  AjrakFormDateRangePicker,
+  AjrakFormFileUpload,
+  AjrakFormNumberField,
+  AjrakFormPhoneField,
+  AjrakFormRadioGroup,
+  AjrakFormRow,
+  AjrakFormSection,
+  AjrakFormSelect,
+  AjrakFormSwitch,
+  AjrakFormTagInput,
+  AjrakFormTextField,
   zodResolver,
 } from "../src";
 
@@ -41,7 +41,7 @@ export const plans = [
 ];
 
 /** Pretend upload: reports progress, and fails files with "fail" in the name. */
-export function fakeUpload(file: File, { onProgress, signal }: FabricUploadContext) {
+export function fakeUpload(file: File, { onProgress, signal }: AjrakUploadContext) {
   return new Promise<{ id: string }>((resolve, reject) => {
     let p = 0;
     const timer = setInterval(() => {
@@ -57,7 +57,7 @@ export function fakeUpload(file: File, { onProgress, signal }: FabricUploadConte
   });
 }
 
-const fileSchema = z.custom<FabricUploadFile>();
+const fileSchema = z.custom<AjrakUploadFile>();
 
 export const customerSchema = z.object({
   company: z.object({
@@ -145,88 +145,88 @@ export function CustomerFields({ split = false }: { split?: boolean }) {
   const layout = split ? "split" : "stacked";
   return (
     <>
-      <FabricFormSection
+      <AjrakFormSection
         title="Company"
         description="How the customer appears across invoices and reports."
         layout={layout}
       >
-        <FabricFormTextField<CustomerInput>
+        <AjrakFormTextField<CustomerInput>
           name="company.name"
           label="Company name"
           autoComplete="organization"
         />
-        <FabricFormRow>
-          <FabricFormTextField<CustomerInput>
+        <AjrakFormRow>
+          <AjrakFormTextField<CustomerInput>
             name="company.website"
             label="Website"
             type="url"
             placeholder="https://"
             helperText="Optional"
           />
-          <FabricFormSelect<CustomerInput>
+          <AjrakFormSelect<CustomerInput>
             name="company.industry"
             label="Industry"
             options={industries}
           />
-        </FabricFormRow>
-        <FabricFormTagInput<CustomerInput>
+        </AjrakFormRow>
+        <AjrakFormTagInput<CustomerInput>
           name="company.tags"
           label="Tags"
           suggestions={["Priority", "EMEA", "Americas", "APAC", "Reseller"]}
           helperText="Press Enter or comma after each tag."
           maxTags={5}
         />
-      </FabricFormSection>
+      </AjrakFormSection>
 
-      <FabricFormSection
+      <AjrakFormSection
         title="Primary contact"
         description="We send invoices and renewal reminders to this person."
         layout={layout}
       >
-        <FabricFormRow>
-          <FabricFormTextField<CustomerInput>
+        <AjrakFormRow>
+          <AjrakFormTextField<CustomerInput>
             name="contact.firstName"
             label="First name"
             autoComplete="given-name"
           />
-          <FabricFormTextField<CustomerInput>
+          <AjrakFormTextField<CustomerInput>
             name="contact.lastName"
             label="Last name"
             autoComplete="family-name"
           />
-        </FabricFormRow>
-        <FabricFormRow>
-          <FabricFormTextField<CustomerInput>
+        </AjrakFormRow>
+        <AjrakFormRow>
+          <AjrakFormTextField<CustomerInput>
             name="contact.email"
             label="Email"
             type="email"
             autoComplete="email"
           />
-          <FabricFormPhoneField<CustomerInput>
+          <AjrakFormPhoneField<CustomerInput>
             name="contact.phone"
             label="Phone"
             defaultCountry="GB"
             preferredCountries={["GB", "US", "DE"]}
             helperText="Optional"
           />
-        </FabricFormRow>
-      </FabricFormSection>
+        </AjrakFormRow>
+      </AjrakFormSection>
 
-      <FabricFormSection
+      <AjrakFormSection
         title="Billing"
         description="Plan, seats and contract dates."
         layout={layout}
       >
-        <FabricFormRadioGroup<CustomerInput> name="billing.plan" label="Plan" options={plans} />
-        <FabricFormRow>
-          <FabricFormNumberField<CustomerInput>
+        <AjrakFormRadioGroup<CustomerInput> name="billing.plan" label="Plan" options={plans} />
+        <AjrakFormRow>
+          <AjrakFormNumberField<CustomerInput>
             name="billing.seats"
             label="Seats"
             min={1}
             max={500}
             maximumFractionDigits={0}
           />
-          <FabricFormNumberField<CustomerInput>
+          <AjrakFormNumberField<CustomerInput>
             name="billing.budget"
             label="Monthly budget"
             format={{ style: "currency", currency: "USD" }}
@@ -235,38 +235,38 @@ export function CustomerFields({ split = false }: { split?: boolean }) {
             stepper={false}
             helperText="Optional. We warn you before going over."
           />
-        </FabricFormRow>
-        <FabricFormDateRangePicker<CustomerInput>
+        </AjrakFormRow>
+        <AjrakFormDateRangePicker<CustomerInput>
           name="billing.contract"
           startLabel="Contract starts"
           endLabel="Contract ends"
         />
-      </FabricFormSection>
+      </AjrakFormSection>
 
-      <FabricFormSection
+      <AjrakFormSection
         title="Documents"
         description="Signed order forms and tax certificates. Files with “fail” in the name fail, to show errors."
         layout={layout}
       >
-        <FabricFormFileUpload<CustomerInput>
+        <AjrakFormFileUpload<CustomerInput>
           name="documents"
           upload={fakeUpload}
           accept=".pdf,image/*"
           maxSize={10_000_000}
           maxFiles={5}
         />
-      </FabricFormSection>
+      </AjrakFormSection>
 
-      <FabricFormSection title="Preferences" layout={layout}>
-        <FabricFormSwitch<CustomerInput>
+      <AjrakFormSection title="Preferences" layout={layout}>
+        <AjrakFormSwitch<CustomerInput>
           name="usageReport"
           label="Email a usage report on the first of each month"
         />
-        <FabricFormCheckbox<CustomerInput>
+        <AjrakFormCheckbox<CustomerInput>
           name="terms"
           label="The customer has accepted the terms of service"
         />
-      </FabricFormSection>
+      </AjrakFormSection>
     </>
   );
 }
@@ -288,7 +288,7 @@ function NewCustomerFormInner({
     mode: "onTouched",
   });
   return (
-    <FabricForm
+    <AjrakForm
       form={form}
       aria-label="New customer"
       onSubmit={async (values) => {
@@ -301,13 +301,13 @@ function NewCustomerFormInner({
       sx={{ maxWidth: split ? 960 : 720 }}
     >
       <CustomerFields split={split} />
-      <FabricFormActions sticky submitLabel="Add customer" onCancel={() => form.reset()} />
+      <AjrakFormActions sticky submitLabel="Add customer" onCancel={() => form.reset()} />
       {saved && (
-        <FabricText role="status" sx={{ display: "none" }}>
+        <AjrakText role="status" sx={{ display: "none" }}>
           Saved {saved.company.name}
-        </FabricText>
+        </AjrakText>
       )}
-    </FabricForm>
+    </AjrakForm>
   );
 }
 
@@ -318,8 +318,8 @@ export function NewCustomerForm(props: {
   defaultValues?: CustomerInput;
 }) {
   return (
-    <FabricToastProvider>
+    <AjrakToastProvider>
       <NewCustomerFormInner {...props} />
-    </FabricToastProvider>
+    </AjrakToastProvider>
   );
 }

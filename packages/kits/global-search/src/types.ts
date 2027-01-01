@@ -8,7 +8,7 @@ import type {
 import type React from "react";
 
 /** Context that moves one result type to the top of the grouped results, e.g. the current page's. */
-export interface FabricGlobalSearchContext {
+export interface AjrakGlobalSearchContext {
   /** Display label shown by host shells, when applicable. */
   label: string;
   /** Result type to promote to the top of the list. */
@@ -16,7 +16,7 @@ export interface FabricGlobalSearchContext {
 }
 
 /** How to display one result type (e.g. `"customer"`, `"order"`) in the autocomplete. */
-export interface FabricGlobalSearchConfigEntry<Row = FabricSearchResultRow> {
+export interface AjrakGlobalSearchConfigEntry<Row = AjrakSearchResultRow> {
   /** Icon shown next to results of this type when they have no image. */
   icon?: React.ReactNode;
   /** Group heading, e.g. "Customers". */
@@ -32,13 +32,13 @@ export interface FabricGlobalSearchConfigEntry<Row = FabricSearchResultRow> {
 }
 
 /** Display configuration keyed by result type. Key order sets group order. */
-export type FabricGlobalSearchConfig<Row = FabricSearchResultRow> = Record<
+export type AjrakGlobalSearchConfig<Row = AjrakSearchResultRow> = Record<
   string,
-  FabricGlobalSearchConfigEntry<Row>
+  AjrakGlobalSearchConfigEntry<Row>
 >;
 
 /** A search result. Any extra fields from your API pass through untouched. */
-export interface FabricSearchResultRow {
+export interface AjrakSearchResultRow {
   id?: string | number;
   /** Result type. Must match a key in the search config. */
   type?: string;
@@ -49,7 +49,7 @@ export interface FabricSearchResultRow {
 }
 
 /** Results for one type. */
-export interface FabricSearchResultGroup<Row = FabricSearchResultRow> {
+export interface AjrakSearchResultGroup<Row = AjrakSearchResultRow> {
   type: string;
   /** The top matches to show in the autocomplete (usually 3 to 5). */
   results: Row[];
@@ -58,34 +58,34 @@ export interface FabricSearchResultGroup<Row = FabricSearchResultRow> {
 }
 
 /** What `onSearch` resolves with. */
-export interface FabricSearchResponse<Row = FabricSearchResultRow> {
-  groups: FabricSearchResultGroup<Row>[];
+export interface AjrakSearchResponse<Row = AjrakSearchResultRow> {
+  groups: AjrakSearchResultGroup<Row>[];
   /** Total matches across all types, shown on the "View all" button. */
   totalCount?: number;
 }
 
 /** Options passed to your fetch functions. */
-export interface FabricSearchRequestOptions {
+export interface AjrakSearchRequestOptions {
   /** Aborted when a newer request supersedes this one. Pass it to `fetch`. */
   signal: AbortSignal;
 }
 
 /** Props for the autocomplete search box. */
-export interface FabricGlobalSearchProps<Row = FabricSearchResultRow> {
+export interface AjrakGlobalSearchProps<Row = AjrakSearchResultRow> {
   /**
    * Fetches grouped results for a query. Called after the user stops typing
    * for `debounceMs`. Works with any backend: REST, GraphQL, a local index.
    */
   onSearch: (
     query: string,
-    options: FabricSearchRequestOptions,
-  ) => Promise<FabricSearchResponse<Row>>;
+    options: AjrakSearchRequestOptions,
+  ) => Promise<AjrakSearchResponse<Row>>;
   /** Display configuration keyed by result type. */
-  config: FabricGlobalSearchConfig<Row>;
+  config: AjrakGlobalSearchConfig<Row>;
   /** Called from the "View all results" button. Omit to hide the button. */
   onClickViewAll?: (query: string) => void;
   /** Promotes one result type to the top, e.g. the type of the current page. */
-  context?: FabricGlobalSearchContext;
+  context?: AjrakGlobalSearchContext;
   /** Input placeholder. @default 'Search' */
   placeholder?: string;
   /** Debounce in milliseconds. @default 300 */
@@ -97,8 +97,8 @@ export interface FabricGlobalSearchProps<Row = FabricSearchResultRow> {
 }
 
 /** Tab configuration for one result type on the results page. */
-export interface FabricViewAllSearchResultsConfigEntry<
-  Row extends GridValidRowModel = FabricSearchResultRow,
+export interface AjrakViewAllSearchResultsConfigEntry<
+  Row extends GridValidRowModel = AjrakSearchResultRow,
 > {
   /** Tab label. */
   tabLabel: string;
@@ -109,12 +109,11 @@ export interface FabricViewAllSearchResultsConfigEntry<
 }
 
 /** Results-page configuration keyed by result type. Key order sets tab order. */
-export type FabricViewAllSearchResultsConfig<
-  Row extends GridValidRowModel = FabricSearchResultRow,
-> = Record<string, FabricViewAllSearchResultsConfigEntry<Row>>;
+export type AjrakViewAllSearchResultsConfig<Row extends GridValidRowModel = AjrakSearchResultRow> =
+  Record<string, AjrakViewAllSearchResultsConfigEntry<Row>>;
 
 /** The page of results the grid is asking for. */
-export interface FabricSearchPageParams extends FabricSearchRequestOptions {
+export interface AjrakSearchPageParams extends AjrakSearchRequestOptions {
   query: string;
   /** Result type of the active tab. */
   type: string;
@@ -126,14 +125,14 @@ export interface FabricSearchPageParams extends FabricSearchRequestOptions {
 }
 
 /** What `onFetchPage` resolves with. */
-export interface FabricSearchPage<Row = FabricSearchResultRow> {
+export interface AjrakSearchPage<Row = AjrakSearchResultRow> {
   rows: Row[];
   /** Total matching rows for this type, used for pagination and the tab count. */
   totalCount: number;
 }
 
-/** Per-tab grid state kept by FabricViewAllSearchResults. */
-export interface FabricSearchTabModel {
+/** Per-tab grid state kept by AjrakViewAllSearchResults. */
+export interface AjrakSearchTabModel {
   filterModel?: GridFilterModel;
   sortModel?: GridSortModel;
   paginationModel: GridPaginationModel;
@@ -141,15 +140,15 @@ export interface FabricSearchTabModel {
 }
 
 /** Props for the full results page. */
-export interface FabricViewAllSearchResultsProps<
-  Row extends GridValidRowModel = FabricSearchResultRow,
+export interface AjrakViewAllSearchResultsProps<
+  Row extends GridValidRowModel = AjrakSearchResultRow,
 > {
   /** The query to show results for. */
   query: string;
   /** Tab configuration keyed by result type. */
-  config: FabricViewAllSearchResultsConfig<Row>;
+  config: AjrakViewAllSearchResultsConfig<Row>;
   /** Fetches one page of one type. Sorting, filtering and paging run on your server. */
-  onFetchPage: (params: FabricSearchPageParams) => Promise<FabricSearchPage<Row>>;
+  onFetchPage: (params: AjrakSearchPageParams) => Promise<AjrakSearchPage<Row>>;
   /** Known totals per type for the tab labels, e.g. from the last `onSearch` response. */
   counts?: Record<string, number>;
   /** Initial page size. @default 10 */

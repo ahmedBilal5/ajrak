@@ -47,7 +47,7 @@ function SyncColorScheme() {
 
 export const globalTypes = {
   brand: {
-    description: "Sample brand theme, built with createFabricTheme",
+    description: "Sample brand theme, built with createAjrakTheme",
     toolbar: {
       title: "Theme",
       icon: "paintbrush",
@@ -62,12 +62,12 @@ export const initialGlobals = { brand: DEFAULT_BRAND };
 export const decorators = [
   (
     Story: React.ComponentType,
-    context: { globals: Record<string, unknown>; parameters: { fabricTheme?: Theme } },
+    context: { globals: Record<string, unknown>; parameters: { ajrakTheme?: Theme } },
   ) => {
-    // A story can replace the root theme with `parameters.fabricTheme`. Use it to test theme
+    // A story can replace the root theme with `parameters.ajrakTheme`. Use it to test theme
     // options that become CSS variables, which a nested ThemeProvider doesn't emit again.
     return (
-      <ThemeProvider theme={context.parameters.fabricTheme ?? brandTheme(context.globals.brand)}>
+      <ThemeProvider theme={context.parameters.ajrakTheme ?? brandTheme(context.globals.brand)}>
         <CssBaseline enableColorScheme />
         <SyncColorScheme />
         <Story />
@@ -102,15 +102,15 @@ const preview: Preview = {
           ],
           "Primitives",
           [
-            "FabricFlex",
-            "FabricStack",
-            "FabricInline",
-            "FabricGrid",
-            "FabricText",
-            "FabricSurface",
-            "FabricDivider",
+            "AjrakFlex",
+            "AjrakStack",
+            "AjrakInline",
+            "AjrakGrid",
+            "AjrakText",
+            "AjrakSurface",
+            "AjrakDivider",
             "Utilities",
-            "FabricVisibility",
+            "AjrakVisibility",
             "*",
           ],
           "Components",
@@ -135,12 +135,12 @@ const preview: Preview = {
             "Layout",
             [
               "Overview",
-              "FabricAppShell",
-              "FabricTopBar",
-              "FabricSidebar",
-              "FabricPageHeader",
-              "FabricBanner",
-              "FabricNotificationDrawer",
+              "AjrakAppShell",
+              "AjrakTopBar",
+              "AjrakSidebar",
+              "AjrakPageHeader",
+              "AjrakBanner",
+              "AjrakNotificationDrawer",
               "*",
             ],
             "Global Search",
@@ -150,7 +150,7 @@ const preview: Preview = {
             "Versioning",
             ["Overview", "*"],
             "Canvas Builder",
-            ["FabricCanvasBuilder", ["Overview", "*"], "*"],
+            ["AjrakCanvasBuilder", ["Overview", "*"], "*"],
             "*",
           ],
           "Patterns",
@@ -164,19 +164,19 @@ const preview: Preview = {
     viewport: {
       viewports: {
         ...INITIAL_VIEWPORTS,
-        fabricMobile: {
+        ajrakMobile: {
           name: "Mobile (375×812)",
           styles: { width: "375px", height: "812px" },
         },
-        fabricTablet: {
+        ajrakTablet: {
           name: "Tablet (900×1024)",
           styles: { width: "900px", height: "1024px" },
         },
-        fabricDesktop: {
+        ajrakDesktop: {
           name: "Desktop (1440×900)",
           styles: { width: "1440px", height: "900px" },
         },
-        fabricWide: {
+        ajrakWide: {
           name: "Wide (1920×1080)",
           styles: { width: "1920px", height: "1080px" },
         },

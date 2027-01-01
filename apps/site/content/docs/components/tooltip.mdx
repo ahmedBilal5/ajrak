@@ -1,20 +1,20 @@
 ---
 title: Tooltip
 description: A short label or hint that appears on hover and focus.
-nav: Components/FabricTooltip/Overview
-replaces: [components-fabrictooltip--overview]
+nav: Components/AjrakTooltip/Overview
+replaces: [components-ajraktooltip--overview]
 ---
 
-import * as TooltipStories from "../../../../../packages/components/src/FabricTooltip/FabricTooltip.stories";
+import * as TooltipStories from "../../../../../packages/components/src/AjrakTooltip/AjrakTooltip.stories";
 
-`FabricTooltip` shows a short label or hint when the pointer rests on an element or it takes focus: the name of an icon button, the full text of a truncated label, a keyboard shortcut. It's MUI's `Tooltip` with Fabric's look, a `light` variant and an arrow by default. For longer content or anything interactive, use MUI's `Popover`.
+`AjrakTooltip` shows a short label or hint when the pointer rests on an element or it takes focus: the name of an icon button, the full text of a truncated label, a keyboard shortcut. It's MUI's `Tooltip` with Ajrak's look, a `light` variant and an arrow by default. For longer content or anything interactive, use MUI's `Popover`.
 
 ```tsx snippet
-<FabricTooltip title="Archive">
-  <FabricIconButton aria-label="Archive">
+<AjrakTooltip title="Archive">
+  <AjrakIconButton aria-label="Archive">
     <ArchiveIcon />
-  </FabricIconButton>
-</FabricTooltip>
+  </AjrakIconButton>
+</AjrakTooltip>
 ```
 
 <Example of={TooltipStories.Default} />
@@ -47,7 +47,7 @@ import * as TooltipStories from "../../../../../packages/components/src/FabricTo
 
 ## Styling
 
-`slotProps.tooltip.sx` and `slotProps.arrow.sx` add to Fabric's styles, and win where they overlap.
+`slotProps.tooltip.sx` and `slotProps.arrow.sx` add to Ajrak's styles, and win where they overlap.
 
 <Example of={TooltipStories.ConsumerSxOverride} />
 
@@ -55,7 +55,7 @@ import * as TooltipStories from "../../../../../packages/components/src/FabricTo
 
 - A text `title` becomes the element's name (`aria-label`). On an element that already has visible text, pass `describeChild`, so the tooltip is its description instead.
 - It shows on keyboard focus too, and Escape closes it.
-- It only works on elements that can take focus. A disabled button can't, so `FabricButton`'s `tooltip` shows on hover only; explain why an action is unavailable in visible text where it matters.
+- It only works on elements that can take focus. A disabled button can't, so `AjrakButton`'s `tooltip` shows on hover only; explain why an action is unavailable in visible text where it matters.
 - Touch screens show it only after a long press. Don't put the only copy of important information in a tooltip.
 
 ## Limitations
@@ -66,4 +66,4 @@ import * as TooltipStories from "../../../../../packages/components/src/FabricTo
 
 Built on MUI [`Tooltip`](https://mui.com/material-ui/api/tooltip/); every MUI prop works.
 
-<PropsTable of="FabricTooltip" />
+<PropsTable of="AjrakTooltip" />

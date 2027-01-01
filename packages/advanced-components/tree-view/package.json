@@ -1,20 +1,20 @@
 {
-  "name": "@fabric-kit/tree-view",
+  "name": "@ajrak/tree-view",
   "version": "0.9.0",
-  "description": "Fabric tree view, a styled wrapper around the free MUI X Tree View.",
+  "description": "Ajrak tree view, a styled wrapper around the free MUI X Tree View.",
   "license": "MIT",
   "author": "Ahmed Bilal",
-  "homepage": "https://ahmedbilal5.github.io/fabric/",
+  "homepage": "https://ahmedbilal5.github.io/ajrak/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ahmedBilal5/fabric.git",
+    "url": "git+https://github.com/ahmedBilal5/ajrak.git",
     "directory": "packages/advanced-components/tree-view"
   },
   "bugs": {
-    "url": "https://github.com/ahmedBilal5/fabric/issues"
+    "url": "https://github.com/ahmedBilal5/ajrak/issues"
   },
   "keywords": [
-    "fabric",
+    "ajrak",
     "mui",
     "material-ui",
     "react",
@@ -41,9 +41,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fabric-kit/design-tokens": "workspace:^",
-    "@fabric-kit/primitives": "workspace:^",
-    "@fabric-kit/theme": "workspace:^"
+    "@ajrak/design-tokens": "workspace:^",
+    "@ajrak/primitives": "workspace:^",
+    "@ajrak/theme": "workspace:^"
   },
   "peerDependencies": {
     "@emotion/react": "^11.0.0",
@@ -56,7 +56,7 @@
   "devDependencies": {
     "@emotion/react": "^11.0.0",
     "@emotion/styled": "^11.0.0",
-    "@fabric-kit/icons": "workspace:^",
+    "@ajrak/icons": "workspace:^",
     "@mui/material": "^9.0.0",
     "@mui/x-tree-view": "^9.0.0",
     "@types/react": "^18.2.0",

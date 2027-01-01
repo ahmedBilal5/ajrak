@@ -1,22 +1,22 @@
-# @fabric-kit/theme
+# @ajrak/theme
 
-Fabric's MUI theme with light and dark color schemes, `FabricDesignSystemProvider`, `createFabricTheme` for your own brand, and color-mode hooks.
+Ajrak's MUI theme with light and dark color schemes, `AjrakDesignSystemProvider`, `createAjrakTheme` for your own brand, and color-mode hooks.
 
-Part of [Fabric](https://ahmedbilal5.github.io/fabric/), a free, open-source design system on top of MUI.
+Part of [Ajrak](https://ahmedbilal5.github.io/ajrak/), a free, open-source design system on top of MUI.
 
 ```bash
-pnpm add @fabric-kit/theme @mui/material @emotion/react @emotion/styled
+pnpm add @ajrak/theme @mui/material @emotion/react @emotion/styled
 ```
 
 ```tsx
-import { FabricDesignSystemProvider } from "@fabric-kit/theme";
+import { AjrakDesignSystemProvider } from "@ajrak/theme";
 
-<FabricDesignSystemProvider>
+<AjrakDesignSystemProvider>
   <App />
-</FabricDesignSystemProvider>;
+</AjrakDesignSystemProvider>;
 ```
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/foundations/theming/](https://ahmedbilal5.github.io/fabric/docs/foundations/theming/)
+Documentation: [https://ahmedbilal5.github.io/ajrak/docs/foundations/theming/](https://ahmedbilal5.github.io/ajrak/docs/foundations/theming/)
 
 ## License
 

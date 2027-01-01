@@ -1,19 +1,19 @@
-# @fabric-kit/global-search
+# @ajrak/global-search
 
-A grouped, command-palette style search box and a matching "View all results" page for Fabric apps. Works with any backend: you pass async functions, Fabric handles debouncing, request cancellation, grouping, highlighting and paging.
+A grouped, command-palette style search box and a matching "View all results" page for Ajrak apps. Works with any backend: you pass async functions, Ajrak handles debouncing, request cancellation, grouping, highlighting and paging.
 
 ```bash
-pnpm add @fabric-kit/global-search @fabric-kit/components @fabric-kit/datagrid @mui/material @mui/x-data-grid @emotion/react @emotion/styled
+pnpm add @ajrak/global-search @ajrak/components @ajrak/datagrid @mui/material @mui/x-data-grid @emotion/react @emotion/styled
 ```
 
-Set up the theme first: see [Installation](https://ahmedbilal5.github.io/fabric/docs/foundations/installation/).
+Set up the theme first: see [Installation](https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/).
 
 ## Search box
 
 ```tsx
-import { FabricGlobalSearch } from "@fabric-kit/global-search";
+import { AjrakGlobalSearch } from "@ajrak/global-search";
 
-<FabricGlobalSearch
+<AjrakGlobalSearch
   onSearch={async (query, { signal }) => {
     const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal });
     return res.json(); // { groups: [{ type, results, totalCount }], totalCount }
@@ -33,9 +33,9 @@ import { FabricGlobalSearch } from "@fabric-kit/global-search";
 ## Results page
 
 ```tsx
-import { FabricViewAllSearchResults } from "@fabric-kit/global-search";
+import { AjrakViewAllSearchResults } from "@ajrak/global-search";
 
-<FabricViewAllSearchResults
+<AjrakViewAllSearchResults
   query={query}
   config={{ customer: { tabLabel: "Customers", columns } }}
   onFetchPage={async ({ type, query, page, pageSize, sortModel, signal }) => {
@@ -47,4 +47,4 @@ import { FabricViewAllSearchResults } from "@fabric-kit/global-search";
 />;
 ```
 
-Documentation: [https://ahmedbilal5.github.io/fabric/docs/kits/global-search/](https://ahmedbilal5.github.io/fabric/docs/kits/global-search/)
+Documentation: [https://ahmedbilal5.github.io/ajrak/docs/kits/global-search/](https://ahmedbilal5.github.io/ajrak/docs/kits/global-search/)

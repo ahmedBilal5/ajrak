@@ -1,4 +1,4 @@
-# @fabric-kit/canvas-builder
+# @ajrak/canvas-builder
 
 ## 0.9.0
 

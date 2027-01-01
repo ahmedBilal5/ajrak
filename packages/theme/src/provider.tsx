@@ -3,7 +3,7 @@
 import { CssBaseline } from "@mui/material";
 import { type Theme, ThemeProvider, useColorScheme } from "@mui/material/styles";
 import React, { createContext, type ReactNode, useContext, useMemo } from "react";
-import { theme as fabricTheme } from "./create-theme";
+import { theme as ajrakTheme } from "./create-theme";
 
 type ThemeMode = "light" | "dark" | "system";
 
@@ -13,15 +13,15 @@ interface DesignSystemContextValue {
   resolvedMode: "light" | "dark";
 }
 
-const STORAGE_KEY = "fabric-theme-mode";
+const STORAGE_KEY = "ajrak-theme-mode";
 
 const DesignSystemContext = createContext<DesignSystemContextValue | undefined>(undefined);
 
-export interface FabricDesignSystemProviderProps {
+export interface AjrakDesignSystemProviderProps {
   children: ReactNode;
   /** Initial color mode when the user hasn't picked one. @default 'system' */
   defaultMode?: ThemeMode;
-  /** A custom theme, usually from `createFabricTheme`. Defaults to Fabric's theme. */
+  /** A custom theme, usually from `createAjrakTheme`. Defaults to Ajrak's theme. */
   theme?: Theme;
 }
 
@@ -48,11 +48,11 @@ function DesignSystemModeProvider({ children }: { children: ReactNode }) {
   return <DesignSystemContext.Provider value={value}>{children}</DesignSystemContext.Provider>;
 }
 
-export function FabricDesignSystemProvider({
+export function AjrakDesignSystemProvider({
   children,
   defaultMode = "system",
-  theme = fabricTheme,
-}: FabricDesignSystemProviderProps) {
+  theme = ajrakTheme,
+}: AjrakDesignSystemProviderProps) {
   return (
     <ThemeProvider theme={theme} defaultMode={defaultMode} modeStorageKey={STORAGE_KEY}>
       <CssBaseline enableColorScheme />
@@ -63,7 +63,7 @@ export function FabricDesignSystemProvider({
 
 export function useThemeMode() {
   const ctx = useContext(DesignSystemContext);
-  if (!ctx) throw new Error("useThemeMode must be used within <FabricDesignSystemProvider>");
+  if (!ctx) throw new Error("useThemeMode must be used within <AjrakDesignSystemProvider>");
   return ctx;
 }
 

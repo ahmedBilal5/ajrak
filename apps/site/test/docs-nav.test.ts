@@ -13,13 +13,13 @@ import {
 } from "../docs-nav";
 import { headingIds } from "../rehype-toc";
 
-const BASE = "/fabric/";
+const BASE = "/ajrak/";
 
 const page = (over: Partial<SitePage>): SitePage => ({
   slug: "foundations/installation",
   nav: "Foundations/Installation",
   title: "Installation",
-  description: "Add Fabric to an app.",
+  description: "Add Ajrak to an app.",
   file: "apps/site/content/docs/foundations/installation.mdx",
   replaces: ["foundations-installation--docs"],
   ...over,
@@ -51,23 +51,23 @@ describe("headingIds", () => {
 describe("toStoryId", () => {
   it("matches Storybook's ids", () => {
     expect(toStoryId("Foundations/Bundle Size", "Docs")).toBe("foundations-bundle-size--docs");
-    expect(toStoryId("Components/FabricButton", "Overview")).toBe(
-      "components-fabricbutton--overview",
+    expect(toStoryId("Components/AjrakButton", "Overview")).toBe(
+      "components-ajrakbutton--overview",
     );
   });
 });
 
 describe("navLabel", () => {
-  it("drops the section, Overview and the Fabric prefix", () => {
-    expect(navLabel("Components/FabricButton")).toBe("Button");
+  it("drops the section, Overview and the Ajrak prefix", () => {
+    expect(navLabel("Components/AjrakButton")).toBe("Button");
     expect(navLabel("Components/useToast")).toBe("useToast");
     expect(navLabel("Foundations/Design Tokens/Overview")).toBe("Design Tokens");
-    expect(navLabel("Kits/Layout/FabricPageHeader")).toBe("Layout / PageHeader");
+    expect(navLabel("Kits/Layout/AjrakPageHeader")).toBe("Layout / PageHeader");
     expect(navLabel("Kits/Overview")).toBe("Overview");
     expect(navLabel("Primitives")).toBe("Overview");
   });
   it("doesn't repeat a name", () => {
-    expect(navLabel("Kits/Canvas Builder/FabricCanvasBuilder/Overview")).toBe("Canvas Builder");
+    expect(navLabel("Kits/Canvas Builder/AjrakCanvasBuilder/Overview")).toBe("Canvas Builder");
   });
 });
 
@@ -77,9 +77,9 @@ describe("compareTitles", () => {
     expect(
       sort([
         "Kits/Overview",
-        "Components/FabricTag",
+        "Components/AjrakTag",
         "Foundations/Bundle Size",
-        "Components/FabricAlert",
+        "Components/AjrakAlert",
         "Foundations/Welcome",
         "Foundations/Hooks and formatting",
         "Foundations/Installation",
@@ -89,22 +89,18 @@ describe("compareTitles", () => {
       "Foundations/Installation",
       "Foundations/Bundle Size",
       "Foundations/Hooks and formatting",
-      "Components/FabricAlert",
-      "Components/FabricTag",
+      "Components/AjrakAlert",
+      "Components/AjrakTag",
       "Kits/Overview",
     ]);
   });
   it("puts a parent before its children and nested order applies", () => {
     expect(
-      sort(["Kits/Layout/FabricPageHeader", "Kits/Layout/Overview", "Kits/Layout/FabricAppShell"]),
-    ).toEqual([
-      "Kits/Layout/Overview",
-      "Kits/Layout/FabricAppShell",
-      "Kits/Layout/FabricPageHeader",
-    ]);
-    expect(sort(["Primitives/FabricFlex", "Primitives"])).toEqual([
+      sort(["Kits/Layout/AjrakPageHeader", "Kits/Layout/Overview", "Kits/Layout/AjrakAppShell"]),
+    ).toEqual(["Kits/Layout/Overview", "Kits/Layout/AjrakAppShell", "Kits/Layout/AjrakPageHeader"]);
+    expect(sort(["Primitives/AjrakFlex", "Primitives"])).toEqual([
       "Primitives",
-      "Primitives/FabricFlex",
+      "Primitives/AjrakFlex",
     ]);
   });
   it("puts unknown sections at the star", () => {
@@ -140,21 +136,21 @@ describe("buildDocs", () => {
     { title: "Foundations/Installation", id: "foundations-installation--docs" },
     { title: "Foundations/Welcome", id: "foundations-welcome--docs" },
     { title: "Foundations/Theming", id: "foundations-theming--docs" },
-    { title: "Components/FabricButton", id: "components-fabricbutton--overview" },
+    { title: "Components/AjrakButton", id: "components-ajrakbutton--overview" },
   ];
   const data = buildDocs(stories, [page({})], BASE);
 
   it("groups and sorts every page, with moved pages local", () => {
     expect(data.sections.map((s) => s.title)).toEqual(["Foundations", "Components"]);
     expect(data.sections[0].items.map((i) => [i.label, i.local, i.href])).toEqual([
-      ["Welcome", false, "/fabric/storybook/?path=/docs/foundations-welcome--docs"],
-      ["Installation", true, "/fabric/docs/foundations/installation/"],
-      ["Theming", false, "/fabric/storybook/?path=/docs/foundations-theming--docs"],
+      ["Welcome", false, "/ajrak/storybook/?path=/docs/foundations-welcome--docs"],
+      ["Installation", true, "/ajrak/docs/foundations/installation/"],
+      ["Theming", false, "/ajrak/storybook/?path=/docs/foundations-theming--docs"],
     ]);
   });
   it("redirects the replaced Storybook id", () => {
     expect(data.redirects).toEqual({
-      "foundations-installation--docs": "/fabric/docs/foundations/installation/",
+      "foundations-installation--docs": "/ajrak/docs/foundations/installation/",
     });
   });
   it("links each page to its neighbours, across sections", () => {
@@ -162,7 +158,7 @@ describe("buildDocs", () => {
     expect(meta.prev?.label).toBe("Welcome");
     expect(meta.next).toEqual({
       label: "Theming",
-      href: "/fabric/storybook/?path=/docs/foundations-theming--docs",
+      href: "/ajrak/storybook/?path=/docs/foundations-theming--docs",
       local: false,
     });
     expect(meta.section).toBe("Foundations");
@@ -176,14 +172,14 @@ describe("buildDocs", () => {
 
 describe("resolveDocsLink", () => {
   const data = {
-    redirects: { "foundations-bundle-size--docs": "/fabric/docs/foundations/bundle-size/" },
+    redirects: { "foundations-bundle-size--docs": "/ajrak/docs/foundations/bundle-size/" },
   };
   const known = new Set(["foundations-theming--docs"]);
   const resolve = (href: string) => resolveDocsLink(href, data, known, BASE);
 
   it("sends moved pages to the docs site, keeping the hash", () => {
     expect(resolve("?path=/docs/foundations-bundle-size--docs#4-chunks")).toBe(
-      "/fabric/docs/foundations/bundle-size/#4-chunks",
+      "/ajrak/docs/foundations/bundle-size/#4-chunks",
     );
   });
   it("sends other docs pages to Storybook", () => {
@@ -192,8 +188,8 @@ describe("resolveDocsLink", () => {
     );
   });
   it("sends single stories to Storybook without checking them", () => {
-    expect(resolve("?path=/story/components-fabricbutton--primary")).toBe(
-      "/fabric/storybook/?path=/story/components-fabricbutton--primary",
+    expect(resolve("?path=/story/components-ajrakbutton--primary")).toBe(
+      "/ajrak/storybook/?path=/story/components-ajrakbutton--primary",
     );
   });
   it("returns undefined for a docs page that doesn't exist", () => {

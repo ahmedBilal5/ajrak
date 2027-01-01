@@ -4,24 +4,24 @@ description: A whole page for one record: header, summary, tabbed sections and a
 nav: Patterns/Detail page
 ---
 
-import * as DetailStories from "../../../../../packages/patterns/docs/FabricDetailPage.stories";
+import * as DetailStories from "../../../../../packages/patterns/docs/AjrakDetailPage.stories";
 
-`FabricDetailPage` is a whole page for one record: a header with breadcrumbs, status and actions, a summary of key facts, tabbed sections, and a side panel, usually the record's activity.
+`AjrakDetailPage` is a whole page for one record: a header with breadcrumbs, status and actions, a summary of key facts, tabbed sections, and a side panel, usually the record's activity.
 
 <Example of={DetailStories.Default} />
 
 ## Usage
 
 ```tsx
-import { FabricActivityFeed, FabricButton, FabricStatus } from '@fabric-kit/components';
-import { FabricDetailPage } from '@fabric-kit/patterns';
+import { AjrakActivityFeed, AjrakButton, AjrakStatus } from '@ajrak/components';
+import { AjrakDetailPage } from '@ajrak/patterns';
 
-<FabricDetailPage
+<AjrakDetailPage
   title="INV-2041"
-  status={<FabricStatus status="success" label="Paid" />}
+  status={<AjrakStatus status="success" label="Paid" />}
   meta="Northwind Traders · $12,480.00"
   breadcrumbs={[{ label: 'Invoices', href: '/invoices' }, { label: 'INV-2041' }]}
-  actions={<FabricButton variant="contained">Send reminder</FabricButton>}
+  actions={<AjrakButton variant="contained">Send reminder</AjrakButton>}
   moreActions={[{ label: 'Duplicate' }, { label: 'Void invoice' }]}
   summary={[
     { label: 'Customer', value: 'Northwind Traders' },
@@ -31,17 +31,17 @@ import { FabricDetailPage } from '@fabric-kit/patterns';
     { value: 'items', label: 'Line items', content: <LineItems /> },
     { value: 'payments', label: 'Payments', content: <Payments /> },
   ]}
-  aside={<FabricActivityFeed items={events} dense />}
+  aside={<AjrakActivityFeed items={events} dense />}
 />
 ```
 
 ## Header
 
-`title`, `status`, `meta`, `breadcrumbs` or `onBack`, `actions` and `moreActions` work as on [FabricPageHeader](?path=/docs/kits-layout-fabricpageheader--docs).
+`title`, `status`, `meta`, `breadcrumbs` or `onBack`, `actions` and `moreActions` work as on [AjrakPageHeader](?path=/docs/kits-layout-ajrakpageheader--docs).
 
 ## Summary and sections
 
-`summary` shows key facts in a card, as a two-column [FabricKeyValueList](?path=/docs/components-fabrickeyvaluelist--overview); `summaryProps` passes it other props. `sections` adds tabs to the header, and only the selected tab's content renders. Control the tab with `section` and `onSectionChange`, for example to keep it in the URL. Without sections, `children` is the body; with them, it shows under the tabs.
+`summary` shows key facts in a card, as a two-column [AjrakKeyValueList](?path=/docs/components-ajrakkeyvaluelist--overview); `summaryProps` passes it other props. `sections` adds tabs to the header, and only the selected tab's content renders. Control the tab with `section` and `onSectionChange`, for example to keep it in the URL. Without sections, `children` is the body; with them, it shows under the tabs.
 
 ## Side panel
 
@@ -59,7 +59,7 @@ import { FabricDetailPage } from '@fabric-kit/patterns';
 
 ## When the record doesn't exist
 
-Render `FabricSystemPage kind="not-found"` with a title that names the record, such as "We couldn't find invoice INV-9999", instead of the detail page.
+Render `AjrakSystemPage kind="not-found"` with a title that names the record, such as "We couldn't find invoice INV-9999", instead of the detail page.
 
 ## Accessibility
 
@@ -69,4 +69,4 @@ Render `FabricSystemPage kind="not-found"` with a title that names the record, s
 
 ## API
 
-<PropsTable of="FabricDetailPage" />
+<PropsTable of="AjrakDetailPage" />

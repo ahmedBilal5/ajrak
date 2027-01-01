@@ -21,7 +21,7 @@ function vendorChunk(id: string) {
 }
 
 // Relative asset paths and hash routing, so the build works from any folder: the
-// GitHub Pages deploy serves it at https://ahmedbilal5.github.io/fabric/admin/.
+// GitHub Pages deploy serves it at https://ahmedbilal5.github.io/ajrak/admin/.
 export default defineConfig({
   base: "./",
   plugins: [react()],

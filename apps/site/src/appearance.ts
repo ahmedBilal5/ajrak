@@ -24,7 +24,7 @@ export interface Appearance {
 }
 
 export const STORAGE_KEY = APPEARANCE_STORAGE_KEY;
-const CHANGE_EVENT = "fabric-site-appearance";
+const CHANGE_EVENT = "ajrak-site-appearance";
 const DEFAULT: Appearance = { mode: "system", brand: DEFAULT_BRAND };
 
 /** The sample brands, with each one's primary color for its swatch. */
@@ -109,7 +109,7 @@ function currentScheme(): Scheme {
   return resolveScheme(snapshot().mode, darkQuery().matches);
 }
 
-/** Sets the `dark` or `light` class and the `data-brand` attribute that the site's styles and Fabric's theme read. */
+/** Sets the `dark` or `light` class and the `data-brand` attribute that the site's styles and Ajrak's theme read. */
 export function applyAppearance() {
   const root = document.documentElement;
   const dark = currentScheme() === "dark";

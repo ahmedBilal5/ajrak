@@ -6,10 +6,10 @@ nav: Foundations/Hooks and formatting
 
 import * as HookStories from "../../../../../packages/hooks/docs/Hooks.stories";
 
-`@fabric-kit/hooks` has hooks for open and closed state, debouncing, keyboard shortcuts, copying and saved preferences, and formatters for dates, numbers and file sizes in the reader's locale. It depends only on React. The formatters use the browser's `Intl` APIs, so there is no date or number library to add.
+`@ajrak/hooks` has hooks for open and closed state, debouncing, keyboard shortcuts, copying and saved preferences, and formatters for dates, numbers and file sizes in the reader's locale. It depends only on React. The formatters use the browser's `Intl` APIs, so there is no date or number library to add.
 
 ```bash
-pnpm add @fabric-kit/hooks
+pnpm add @ajrak/hooks
 ```
 
 ## useDisclosure
@@ -18,8 +18,8 @@ Open state with stable `onOpen`, `onClose` and `onToggle` handlers, for dialogs,
 
 ```tsx snippet
 const dialog = useDisclosure();
-<FabricButton onClick={dialog.onOpen}>Open details</FabricButton>
-<FabricDialog open={dialog.open} onClose={dialog.onClose} />
+<AjrakButton onClick={dialog.onOpen}>Open details</AjrakButton>
+<AjrakDialog open={dialog.open} onClose={dialog.onClose} />
 ```
 
 <Example of={HookStories.Disclosure} />

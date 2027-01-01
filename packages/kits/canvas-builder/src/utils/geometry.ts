@@ -1,8 +1,8 @@
-import { iconSize } from "@fabric-kit/design-tokens";
+import { iconSize } from "@ajrak/design-tokens";
 
 /**
- * Border / stroke widths used across the canvas. Single place to swap for a Fabric token once one exists.
- * FABRIC_TOKEN_MISS: `design-tokens` has no border-width scale; values come from the design (1px node border, 2px handle ring, 2/3px edge stroke).
+ * Border / stroke widths used across the canvas. Single place to swap for a Ajrak token once one exists.
+ * AJRAK_TOKEN_MISS: `design-tokens` has no border-width scale; values come from the design (1px node border, 2px handle ring, 2/3px edge stroke).
  */
 export const BORDER_WIDTH_PX = { thin: 1, medium: 2, thick: 3 } as const;
 
@@ -10,7 +10,7 @@ export const BORDER_WIDTH_PX = { thin: 1, medium: 2, thick: 3 } as const;
 export const NODE_BORDER_WIDTH_PX = BORDER_WIDTH_PX.thin;
 
 /** Diameter of the connection handle ring. */
-// FABRIC_TOKEN_MISS: handle diameter has no size token; the design specifies 16px.
+// AJRAK_TOKEN_MISS: handle diameter has no size token; the design specifies 16px.
 export const HANDLE_SIZE_PX = 16;
 
 /**
@@ -29,5 +29,5 @@ export const HANDLE_CLEARANCE_PX = HANDLE_SIZE_PX / 2;
 export const HANDLE_OUTSET_PX = HANDLE_SIZE_PX / 2 + NODE_BORDER_WIDTH_PX;
 
 /** How far a node badge chip pokes above the card border (half the 18px chip height). */
-// FABRIC_TOKEN_MISS: derived from the design chip height (14px line + 2×2px padding).
+// AJRAK_TOKEN_MISS: derived from the design chip height (14px line + 2×2px padding).
 export const BADGE_OVERHANG_PX = 9;

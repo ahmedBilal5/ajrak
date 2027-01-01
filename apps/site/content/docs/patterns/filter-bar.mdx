@@ -4,12 +4,12 @@ description: Search, filter buttons and a result count above a list or grid, wit
 nav: Patterns/Filter bar
 ---
 
-import * as FilterStories from "../../../../../packages/patterns/docs/FabricFilterBar.stories";
+import * as FilterStories from "../../../../../packages/patterns/docs/AjrakFilterBar.stories";
 
-`FabricFilterBar` sits above a list or grid: a search box, a button per filter, "Clear all" and the number of results. [FabricListPage](?path=/docs/patterns-list-page--docs) includes one.
+`AjrakFilterBar` sits above a list or grid: a search box, a button per filter, "Clear all" and the number of results. [AjrakListPage](?path=/docs/patterns-list-page--docs) includes one.
 
 ```tsx
-import { FabricFilterBar, useFilterParams } from '@fabric-kit/patterns';
+import { AjrakFilterBar, useFilterParams } from '@ajrak/patterns';
 
 const FILTERS = [
   { id: 'status', label: 'Status', multiple: true, options: [{ value: 'paid', label: 'Paid' }, …] },
@@ -18,7 +18,7 @@ const FILTERS = [
 
 const filters = useFilterParams(FILTERS);
 
-<FabricFilterBar
+<AjrakFilterBar
   filters={FILTERS}
   values={filters.values}
   onValuesChange={filters.setValues}
@@ -56,7 +56,7 @@ const filters = useFilterParams(FILTERS, {
 
 ## Search
 
-The search box calls `onSearchChange` on every keystroke. Debounce the fetch, not the box: `useDebounce(search, 300)` from `@fabric-kit/hooks`. Omit `search` and `onSearchChange` to hide it.
+The search box calls `onSearchChange` on every keystroke. Debounce the fetch, not the box: `useDebounce(search, 300)` from `@ajrak/hooks`. Omit `search` and `onSearchChange` to hide it.
 
 <Example of={FilterStories.WithoutSearch} />
 
@@ -75,6 +75,6 @@ Filters wrap, and the search box takes the full width on phones.
 
 ## API
 
-Built from `FabricTextField`, `FabricButton` and `FabricMenu`. The MUI X grid has its own filter panel; this bar is for the filters people use all the time, and works for any list, not only grids.
+Built from `AjrakTextField`, `AjrakButton` and `AjrakMenu`. The MUI X grid has its own filter panel; this bar is for the filters people use all the time, and works for any list, not only grids.
 
-<PropsTable of="FabricFilterBar" />
+<PropsTable of="AjrakFilterBar" />

@@ -1,13 +1,13 @@
 ---
 title: File upload
 description: Drop or pick files, with progress, errors and retry for each one.
-nav: Components/FabricFileUpload/Overview
-replaces: [components-fabricfileupload--overview]
+nav: Components/AjrakFileUpload/Overview
+replaces: [components-ajrakfileupload--overview]
 ---
 
-import * as Stories from "../../../../../packages/components/src/FabricFileUpload/FabricFileUpload.stories";
+import * as Stories from "../../../../../packages/components/src/AjrakFileUpload/AjrakFileUpload.stories";
 
-`FabricFileUpload` is a drop zone and a list of files with progress, retry and remove, for attachments, documents and imports. For a single profile picture with a preview, build on `useFileUpload` with your own trigger.
+`AjrakFileUpload` is a drop zone and a list of files with progress, retry and remove, for attachments, documents and imports. For a single profile picture with a preview, build on `useFileUpload` with your own trigger.
 
 <Example of={Stories.Default} />
 
@@ -24,7 +24,7 @@ const uploads = useFileUpload({
   },
 });
 
-<FabricFileUpload
+<AjrakFileUpload
   label="Attachments"
   accept=".pdf,image/*"
   maxSize={10_000_000}
@@ -36,7 +36,7 @@ const uploads = useFileUpload({
 />
 ```
 
-`upload` receives `onProgress(0…1)` and an `AbortSignal` that fires when someone removes the file mid-upload. Throw to fail the file; the error's message is shown with a Retry button. In a form, use `FabricFormFileUpload` from `@fabric-kit/forms`.
+`upload` receives `onProgress(0…1)` and an `AbortSignal` that fires when someone removes the file mid-upload. Throw to fail the file; the error's message is shown with a Retry button. In a form, use `AjrakFormFileUpload` from `@ajrak/forms`.
 
 ## Rules
 
@@ -70,6 +70,6 @@ Each file shows its size and state: a progress bar while uploading, a check when
 
 ## API
 
-MUI has no upload component. `FabricFileUpload` is built from MUI `LinearProgress` and `IconButton` and a hidden native file input.
+MUI has no upload component. `AjrakFileUpload` is built from MUI `LinearProgress` and `IconButton` and a hidden native file input.
 
-<PropsTable of="FabricFileUpload" />
+<PropsTable of="AjrakFileUpload" />

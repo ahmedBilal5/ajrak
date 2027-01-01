@@ -1,17 +1,17 @@
-import { FabricConfirmProvider, FabricToastProvider } from "@fabric-kit/components";
-import { spacing } from "@fabric-kit/design-tokens";
-import FolderOutlined from "@fabric-kit/icons/FolderOutlined";
-import SettingsOutlined from "@fabric-kit/icons/SettingsOutlined";
-import SpaceDashboardOutlined from "@fabric-kit/icons/SpaceDashboardOutlined";
-import { FabricAppShell, type NavigationItem } from "@fabric-kit/layout";
-import { useBreakpoint } from "@fabric-kit/theme";
+import { AjrakConfirmProvider, AjrakToastProvider } from "@ajrak/components";
+import { spacing } from "@ajrak/design-tokens";
+import FolderOutlined from "@ajrak/icons/FolderOutlined";
+import SettingsOutlined from "@ajrak/icons/SettingsOutlined";
+import SpaceDashboardOutlined from "@ajrak/icons/SpaceDashboardOutlined";
+import { AjrakAppShell, type NavigationItem } from "@ajrak/layout";
+import { useBreakpoint } from "@ajrak/theme";
 import Box from "@mui/material/Box";
 import { lazy, useEffect, useRef, useState } from "react";
 import { PageSuspense } from "./PageSuspense";
 import { useRouter } from "./router";
 import type { Route } from "./routes";
 
-export const APP_NAME = "My Fabric app";
+export const APP_NAME = "My Ajrak app";
 
 // One chunk per page, so the first visit only downloads the shell and the page you
 // open. The charts, data grid and date pickers load with the pages that use them.
@@ -105,10 +105,10 @@ export function App({ showThemeToggle = true }: AppProps) {
   };
 
   return (
-    <FabricConfirmProvider>
-      <FabricToastProvider>
+    <AjrakConfirmProvider>
+      <AjrakToastProvider>
         <Box onClick={onLinkClick} sx={{ "& h1:focus": { outline: "none" } }}>
-          <FabricAppShell
+          <AjrakAppShell
             sidebarOpen={isMobile ? mobileOpen : desktopOpen}
             onSidebarOpenChange={isMobile ? setMobileOpen : setDesktopOpen}
             sidebarProps={{
@@ -136,9 +136,9 @@ export function App({ showThemeToggle = true }: AppProps) {
                 <Page route={route} />
               </PageSuspense>
             </Box>
-          </FabricAppShell>
+          </AjrakAppShell>
         </Box>
-      </FabricToastProvider>
-    </FabricConfirmProvider>
+      </AjrakToastProvider>
+    </AjrakConfirmProvider>
   );
 }

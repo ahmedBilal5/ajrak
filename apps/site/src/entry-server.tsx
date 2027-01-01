@@ -19,11 +19,11 @@ export const docsSlugs = ["", ...Object.keys(pages)];
 export function docsHead(slug: string): { title: string; description: string } {
   const meta = pages[slug];
   return meta
-    ? { title: `${meta.title} · Fabric docs`, description: meta.description }
+    ? { title: `${meta.title} · Ajrak docs`, description: meta.description }
     : {
-        title: "Documentation · Fabric",
+        title: "Documentation · Ajrak",
         description:
-          "Guides, components, patterns and kits for Fabric, a free, open-source design system on MUI.",
+          "Guides, components, patterns and kits for Ajrak, a free, open-source design system on MUI.",
       };
 }
 

@@ -5,9 +5,9 @@ nav: Components/useToast/Overview
 replaces: [components-usetoast--overview]
 ---
 
-import * as ToastStories from "../../../../../packages/components/src/FabricToast/FabricToast.stories";
+import * as ToastStories from "../../../../../packages/components/src/AjrakToast/AjrakToast.stories";
 
-`useToast` shows a brief message from anywhere in the app with one call. `useToast()` returns `toast(options)` with `success`, `info`, `warning` and `error` shortcuts, and `dismiss`. Toasts queue and show one at a time. Each is a [FabricSnackbar](?path=/docs/components-fabricsnackbar--overview), so it matches the alerts in light and dark mode.
+`useToast` shows a brief message from anywhere in the app with one call. `useToast()` returns `toast(options)` with `success`, `info`, `warning` and `error` shortcuts, and `dismiss`. Toasts queue and show one at a time. Each is a [AjrakSnackbar](?path=/docs/components-ajraksnackbar--overview), so it matches the alerts in light and dark mode.
 
 Use it to confirm that something happened ("Invoice sent"), for background events ("Import finished") and for Undo. For a question, use [useConfirm](?path=/docs/components-useconfirm--overview); for an error people must fix before going on, show it inline.
 
@@ -16,14 +16,14 @@ Use it to confirm that something happened ("Invoice sent"), for background event
 Mount the provider once, inside the theme provider:
 
 ```tsx
-import { FabricToastProvider } from '@fabric-kit/components';
-import { FabricDesignSystemProvider } from '@fabric-kit/theme';
+import { AjrakToastProvider } from '@ajrak/components';
+import { AjrakDesignSystemProvider } from '@ajrak/theme';
 
-<FabricDesignSystemProvider>
-  <FabricToastProvider>
+<AjrakDesignSystemProvider>
+  <AjrakToastProvider>
     <App />
-  </FabricToastProvider>
-</FabricDesignSystemProvider>
+  </AjrakToastProvider>
+</AjrakDesignSystemProvider>
 ```
 
 ## Basic usage
@@ -87,6 +87,6 @@ The provider places toasts at the bottom center by default. Set `vertical` and `
 
 ## API
 
-Built on [FabricSnackbar](?path=/docs/components-fabricsnackbar--overview) (MUI `Snackbar`). MUI's `Snackbar` shows one message whose open state you manage; `useToast` adds the state, the queue, the action and the close button.
+Built on [AjrakSnackbar](?path=/docs/components-ajraksnackbar--overview) (MUI `Snackbar`). MUI's `Snackbar` shows one message whose open state you manage; `useToast` adds the state, the queue, the action and the close button.
 
-<PropsTable of="FabricToastProvider" />
+<PropsTable of="AjrakToastProvider" />

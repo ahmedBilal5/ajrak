@@ -1,4 +1,4 @@
-import { fontSize, fontWeight, spacing } from "@fabric-kit/design-tokens";
+import { fontSize, fontWeight, spacing } from "@ajrak/design-tokens";
 import type { SxProps, Theme } from "@mui/material";
 
 const cellFont: SxProps<Theme> = {
@@ -11,7 +11,7 @@ const cellFont: SxProps<Theme> = {
 
 /** Base grid styles with token-driven typography and CSS-variable colors. */
 
-export const fabricGridStyles: SxProps<Theme> = {
+export const ajrakGridStyles: SxProps<Theme> = {
   border: 0,
   backgroundColor: "var(--mui-palette-background-paper)",
   // The design row separator; MUI's default is almost white in light mode.

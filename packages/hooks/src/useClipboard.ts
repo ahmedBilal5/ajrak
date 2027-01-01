@@ -24,7 +24,7 @@ export interface Clipboard {
  * @example
  * ```tsx
  * const { copy, copied } = useClipboard();
- * <FabricButton onClick={() => copy(apiKey)}>{copied ? "Copied" : "Copy"}</FabricButton>
+ * <AjrakButton onClick={() => copy(apiKey)}>{copied ? "Copied" : "Copy"}</AjrakButton>
  * ```
  */
 export function useClipboard({ timeout = 2000 }: UseClipboardOptions = {}): Clipboard {

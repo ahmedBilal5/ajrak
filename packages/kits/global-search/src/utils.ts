@@ -1,13 +1,13 @@
 import type {
-  FabricGlobalSearchConfig,
-  FabricGlobalSearchContext,
-  FabricSearchResponse,
-  FabricSearchResultRow,
-  FabricSearchTabModel,
-  FabricViewAllSearchResultsConfig,
+  AjrakGlobalSearchConfig,
+  AjrakGlobalSearchContext,
+  AjrakSearchResponse,
+  AjrakSearchResultRow,
+  AjrakSearchTabModel,
+  AjrakViewAllSearchResultsConfig,
 } from "./types";
 
-const DEFAULT_CONTEXT: FabricGlobalSearchContext = { label: "", type: "" };
+const DEFAULT_CONTEXT: AjrakGlobalSearchContext = { label: "", type: "" };
 
 /** Escapes a string for use inside a `RegExp`. */
 export function escapeRegExp(value: string) {
@@ -20,9 +20,9 @@ export function isAbortError(error: unknown) {
 }
 
 /** Maps a raw row onto `name`, `description` and `image` using its type's config keys. */
-export function normalizeSearchResultRow<Row extends FabricSearchResultRow>(
+export function normalizeSearchResultRow<Row extends AjrakSearchResultRow>(
   record: Row,
-  config: FabricGlobalSearchConfig<Row>,
+  config: AjrakGlobalSearchConfig<Row>,
 ): Row {
   const entryConfig = record.type ? config[record.type] : undefined;
   if (!entryConfig) return record;
@@ -43,10 +43,10 @@ export function normalizeSearchResultRow<Row extends FabricSearchResultRow>(
  * placeholder row is added for each configured type with no matches so its
  * group still renders a "No results" line.
  */
-export function flattenSearchResults<Row extends FabricSearchResultRow>(
-  data: FabricSearchResponse<Row> | undefined,
-  config: FabricGlobalSearchConfig<Row>,
-  context: FabricGlobalSearchContext = DEFAULT_CONTEXT,
+export function flattenSearchResults<Row extends AjrakSearchResultRow>(
+  data: AjrakSearchResponse<Row> | undefined,
+  config: AjrakGlobalSearchConfig<Row>,
+  context: AjrakGlobalSearchContext = DEFAULT_CONTEXT,
 ) {
   const byType = new Map(data?.groups.map((group) => [group.type, group]) ?? []);
   const types = Object.keys(config).sort((a, b) =>
@@ -61,11 +61,11 @@ export function flattenSearchResults<Row extends FabricSearchResultRow>(
 }
 
 /** Initial per-tab grid state for the results page. */
-export function createInitialTabModels<Row extends FabricSearchResultRow>(
-  config: FabricViewAllSearchResultsConfig<Row>,
+export function createInitialTabModels<Row extends AjrakSearchResultRow>(
+  config: AjrakViewAllSearchResultsConfig<Row>,
   pageSize = 10,
   counts: Record<string, number> = {},
-): Record<string, FabricSearchTabModel> {
+): Record<string, AjrakSearchTabModel> {
   return Object.fromEntries(
     Object.keys(config).map((key) => [
       key,

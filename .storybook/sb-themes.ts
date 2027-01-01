@@ -6,7 +6,7 @@ import { BRAND_PALETTES, type BrandName, DEFAULT_BRAND, isBrand } from "./brand-
  * and mode, so the whole window follows the brand picked in the toolbar.
  */
 const shared = {
-  brandTitle: "Fabric",
+  brandTitle: "Ajrak",
   brandUrl: "../",
   brandTarget: "_self",
   appBorderRadius: 8,
@@ -23,7 +23,7 @@ function build(brand: BrandName, mode: Mode) {
   return create({
     ...shared,
     base: mode,
-    brandImage: light ? "./fabric-logo.svg" : "./fabric-logo-dark.svg",
+    brandImage: light ? "./ajrak-logo.svg" : "./ajrak-logo-dark.svg",
     colorPrimary: c.primary,
     colorSecondary: c.selected,
     appBg: light ? c.bg : c.subtle,
@@ -49,7 +49,7 @@ function build(brand: BrandName, mode: Mode) {
 
 const cache = new Map<string, ReturnType<typeof create>>();
 
-/** The Storybook UI theme for a brand and mode. Unknown brands fall back to Fabric. */
+/** The Storybook UI theme for a brand and mode. Unknown brands fall back to Ajrak. */
 export function sbTheme(brand: unknown, mode: Mode) {
   const name = isBrand(brand) ? brand : DEFAULT_BRAND;
   const key = `${name}/${mode}`;

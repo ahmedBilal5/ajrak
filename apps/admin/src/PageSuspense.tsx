@@ -4,8 +4,8 @@
  * page's code loads, and tells the app once the page is on screen.
  */
 
-import { FabricCircularProgress } from "@fabric-kit/components";
-import { spacing } from "@fabric-kit/design-tokens";
+import { AjrakCircularProgress } from "@ajrak/components";
+import { spacing } from "@ajrak/design-tokens";
 import Box from "@mui/material/Box";
 import { type ReactNode, Suspense, useEffect, useState } from "react";
 
@@ -46,7 +46,7 @@ function PageLoading() {
       aria-label="Loading page"
       sx={{ display: "flex", justifyContent: "center", py: `${spacing["3xl"]}px` }}
     >
-      {visible && <FabricCircularProgress aria-hidden />}
+      {visible && <AjrakCircularProgress aria-hidden />}
     </Box>
   );
 }

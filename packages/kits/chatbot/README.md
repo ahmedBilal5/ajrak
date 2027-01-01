@@ -1,17 +1,17 @@
-# @fabric-kit/chatbot
+# @ajrak/chatbot
 
-A floating assistant launcher and chat panel for React apps using [Fabric](https://ahmedbilal5.github.io/fabric/). Works with any backend: you provide one async function.
+A floating assistant launcher and chat panel for React apps using [Ajrak](https://ahmedbilal5.github.io/ajrak/). Works with any backend: you provide one async function.
 
 ```bash
-pnpm add @fabric-kit/chatbot @fabric-kit/theme @mui/material @emotion/react @emotion/styled
+pnpm add @ajrak/chatbot @ajrak/theme @mui/material @emotion/react @emotion/styled
 ```
 
-Set up the theme first: see [Installation](https://ahmedbilal5.github.io/fabric/docs/foundations/installation/).
+Set up the theme first: see [Installation](https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/).
 
 ```tsx
-import { FabricChatbot, readTextStream } from "@fabric-kit/chatbot";
+import { AjrakChatbot, readTextStream } from "@ajrak/chatbot";
 
-<FabricChatbot
+<AjrakChatbot
   suggestions={["How do I reset my password?"]}
   onSend={async (question, { signal, onToken }) => {
     const res = await fetch("/api/chat", { method: "POST", body: question, signal });
@@ -26,13 +26,13 @@ Features: token streaming, a stop button, starter suggestions, source links, err
 
 | Export                 | Kind      | Purpose                                                         |
 | ---------------------- | --------- | --------------------------------------------------------------- |
-| `FabricChatbot`        | component | Launcher and chat panel.                                        |
+| `AjrakChatbot`         | component | Launcher and chat panel.                                        |
 | `readTextStream`       | helper    | Streams a plain-text `fetch` response into `onToken`.           |
 | `readServerSentEvents` | helper    | Reads an SSE response and hands you each event's `data`.        |
 | `isAbortError`         | helper    | True for the error thrown when a request is aborted.            |
-| `FabricChatbot*` types | types     | Props, messages, sources, labels and the `onSend` handler type. |
+| `AjrakChatbot*` types  | types     | Props, messages, sources, labels and the `onSend` handler type. |
 
-Full docs: [Kits → Chatbot](https://ahmedbilal5.github.io/fabric/docs/kits/chatbot/).
+Full docs: [Kits → Chatbot](https://ahmedbilal5.github.io/ajrak/docs/kits/chatbot/).
 
 ## License
 

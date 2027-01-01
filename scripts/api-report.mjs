@@ -95,7 +95,7 @@ function ownerOf(file) {
 }
 
 // Where a re-export comes from: the first step of its alias chain that names an
-// export of another package, e.g. `export { Box as FabricBox } from
+// export of another package, e.g. `export { Box as AjrakBox } from
 // "@mui/material"`. A name that only borrows another package's default export
 // for its type (each icon is typed as MUI's SvgIcon) isn't a re-export.
 function reExportOrigin(exported, packageName) {

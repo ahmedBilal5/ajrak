@@ -1,30 +1,30 @@
 ---
-title: FabricShow and FabricHide
+title: AjrakShow and AjrakHide
 description: Show or hide content at a breakpoint, in CSS only, with no layout shift.
-nav: Primitives/FabricVisibility
+nav: Primitives/AjrakVisibility
 ---
 
-import * as Stories from "../../../../../packages/primitives/docs/FabricVisibility.stories";
+import * as Stories from "../../../../../packages/primitives/docs/AjrakVisibility.stories";
 
-`FabricShow` and `FabricHide` render their children only above or below a breakpoint. They use CSS media queries, so there's no JavaScript, no flash on load and no layout shift.
+`AjrakShow` and `AjrakHide` render their children only above or below a breakpoint. They use CSS media queries, so there's no JavaScript, no flash on load and no layout shift.
 
 ```tsx
-import { FabricHide, FabricShow } from "@fabric-kit/primitives";
+import { AjrakHide, AjrakShow } from "@ajrak/primitives";
 
-<FabricShow above="md"><DesktopSidebar /></FabricShow>
-<FabricHide above="md"><MobileMenuButton /></FabricHide>
+<AjrakShow above="md"><DesktopSidebar /></AjrakShow>
+<AjrakHide above="md"><MobileMenuButton /></AjrakHide>
 ```
 
-## FabricShow
+## AjrakShow
 
 `above="md"` shows the content from `md` up. `below="sm"` shows it below `sm`, not at it, like MUI's `down('sm')`. With both, the content shows from `above` up to just under `below`.
 
 <Example of={Stories.ShowAbove} />
 <Example of={Stories.ShowBelow} />
 
-## FabricHide
+## AjrakHide
 
-`FabricHide` is the opposite.
+`AjrakHide` is the opposite.
 
 <Example of={Stories.HideAbove} />
 <Example of={Stories.HideBelow} />
@@ -45,10 +45,10 @@ Hidden content uses `display: none`, so it's hidden from screen readers too. Bot
 
 Built on MUI [`Box`](https://mui.com/material-ui/api/box/) with the theme's breakpoints. They replace MUI's deprecated `Hidden`.
 
-### FabricShow
+### AjrakShow
 
-<PropsTable of="primitives/FabricShow" />
+<PropsTable of="primitives/AjrakShow" />
 
-### FabricHide
+### AjrakHide
 
-<PropsTable of="primitives/FabricHide" />
+<PropsTable of="primitives/AjrakHide" />

@@ -1,16 +1,16 @@
 ---
 title: Tag input
 description: Type values and turn them into tags, such as email addresses or keywords.
-nav: Components/FabricTagInput/Overview
-replaces: [components-fabrictaginput--overview]
+nav: Components/AjrakTagInput/Overview
+replaces: [components-ajraktaginput--overview]
 ---
 
-import * as Stories from "../../../../../packages/components/src/FabricTagInput/FabricTagInput.stories";
+import * as Stories from "../../../../../packages/components/src/AjrakTagInput/AjrakTagInput.stories";
 
-`FabricTagInput` turns what people type into removable tags: labels, keywords, a list of email addresses. It's [FabricAutocomplete](?path=/docs/components-fabricautocomplete--overview) with `multiple` and `freeSolo`, plus separators, paste splitting, validation and a limit. When people must choose from a fixed list, use `FabricAutocomplete` with `multiple`.
+`AjrakTagInput` turns what people type into removable tags: labels, keywords, a list of email addresses. It's [AjrakAutocomplete](?path=/docs/components-ajrakautocomplete--overview) with `multiple` and `freeSolo`, plus separators, paste splitting, validation and a limit. When people must choose from a fixed list, use `AjrakAutocomplete` with `multiple`.
 
 ```tsx snippet
-<FabricTagInput label="Labels" value={labels} onChange={setLabels} suggestions={["Priority", "EMEA"]} />
+<AjrakTagInput label="Labels" value={labels} onChange={setLabels} suggestions={["Priority", "EMEA"]} />
 ```
 
 <Example of={Stories.Default} />
@@ -50,6 +50,6 @@ import * as Stories from "../../../../../packages/components/src/FabricTagInput/
 
 ## API
 
-Built on `FabricAutocomplete` (MUI [`Autocomplete`](https://mui.com/material-ui/api/autocomplete/)).
+Built on `AjrakAutocomplete` (MUI [`Autocomplete`](https://mui.com/material-ui/api/autocomplete/)).
 
-<PropsTable of="FabricTagInput" />
+<PropsTable of="AjrakTagInput" />

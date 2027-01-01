@@ -3,7 +3,7 @@
  * live example of that story.
  *
  * ```mdx
- * import * as ButtonStories from "../../../../packages/components/src/FabricButton/FabricButton.stories";
+ * import * as ButtonStories from "../../../../packages/components/src/AjrakButton/AjrakButton.stories";
  *
  * <Example of={ButtonStories.Default} />
  * ```
@@ -98,7 +98,7 @@ export function remarkExamples({ repoRoot }: { repoRoot: string }) {
       const of = node.attributes?.find((a) => a.name === "of");
       const expr = typeof of?.value === "object" ? of.value?.value : undefined;
       const match = expr && /^\s*(\w+)\.(\w+)\s*$/.exec(expr);
-      // Other elements only when `of` names a story: <PropsTable of="FabricButton" /> isn't one.
+      // Other elements only when `of` names a story: <PropsTable of="AjrakButton" /> isn't one.
       if (node.name !== "Example" && !(match && namespaces.has(match[1]))) return;
       if (!match) throw new Error(`${path}: <${node.name}> needs of={Stories.Name}`);
       const [, ns, exportName] = match;

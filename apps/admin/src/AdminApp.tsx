@@ -1,22 +1,22 @@
 /**
- * The example admin app: Fabric's app shell around one page per route. Every screen is
- * a Fabric page pattern (dashboard, list, detail, form, settings, system page) over the
+ * The example admin app: Ajrak's app shell around one page per route. Every screen is
+ * a Ajrak page pattern (dashboard, list, detail, form, settings, system page) over the
  * mock data in `./data`.
  */
 
-import { FabricConfirmProvider, FabricToastProvider, useToast } from "@fabric-kit/components";
-import { spacing } from "@fabric-kit/design-tokens";
-import PeopleOutlined from "@fabric-kit/icons/PeopleOutlined";
-import SettingsOutlined from "@fabric-kit/icons/SettingsOutlined";
-import SpaceDashboardOutlined from "@fabric-kit/icons/SpaceDashboardOutlined";
+import { AjrakConfirmProvider, AjrakToastProvider, useToast } from "@ajrak/components";
+import { spacing } from "@ajrak/design-tokens";
+import PeopleOutlined from "@ajrak/icons/PeopleOutlined";
+import SettingsOutlined from "@ajrak/icons/SettingsOutlined";
+import SpaceDashboardOutlined from "@ajrak/icons/SpaceDashboardOutlined";
 import {
+  AjrakAppShell,
+  AjrakNotificationDrawer,
   type AppSwitcherItem,
-  FabricAppShell,
-  FabricNotificationDrawer,
   type NavigationItem,
   type NotificationItem,
-} from "@fabric-kit/layout";
-import { useBreakpoint } from "@fabric-kit/theme";
+} from "@ajrak/layout";
+import { useBreakpoint } from "@ajrak/theme";
 import Box from "@mui/material/Box";
 import { lazy, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useData } from "./data/store";
@@ -64,20 +64,20 @@ export interface AdminAppProps {
   showThemeToggle?: boolean;
   /** Name the browser tab after the current page. @default true */
   syncDocumentTitle?: boolean;
-  /** Shown above the app, e.g. a `FabricBanner` that says this is an example. */
+  /** Shown above the app, e.g. a `AjrakBanner` that says this is an example. */
   banner?: ReactNode;
-  /** Links in the top bar's app menu, e.g. back to Fabric's site and docs. */
+  /** Links in the top bar's app menu, e.g. back to Ajrak's site and docs. */
   appSwitcherItems?: AppSwitcherItem[];
 }
 
 /** The whole example app. Needs `DataProvider` and `RouterProvider` above it. */
 export function AdminApp(props: AdminAppProps) {
   return (
-    <FabricConfirmProvider>
-      <FabricToastProvider>
+    <AjrakConfirmProvider>
+      <AjrakToastProvider>
         <Shell {...props} />
-      </FabricToastProvider>
-    </FabricConfirmProvider>
+      </AjrakToastProvider>
+    </AjrakConfirmProvider>
   );
 }
 
@@ -120,7 +120,7 @@ function Shell({
 
   return (
     <Box onClick={onLinkClick} sx={{ "& h1:focus": { outline: "none" } }}>
-      <FabricAppShell
+      <AjrakAppShell
         sidebarOpen={isMobile ? mobileOpen : desktopOpen}
         onSidebarOpenChange={isMobile ? setMobileOpen : setDesktopOpen}
         bannerSlot={banner}
@@ -152,8 +152,8 @@ function Shell({
             <Page />
           </PageSuspense>
         </Box>
-      </FabricAppShell>
-      <FabricNotificationDrawer
+      </AjrakAppShell>
+      <AjrakNotificationDrawer
         open={notifications.open}
         onClose={() => notifications.setOpen(false)}
         items={notifications.items}

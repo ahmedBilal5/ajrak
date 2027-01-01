@@ -1,16 +1,16 @@
 ---
 title: Stepper
 description: Progress through the steps of a process, such as a setup wizard.
-nav: Components/FabricStepper/Overview
-replaces: [components-fabricstepper--overview]
+nav: Components/AjrakStepper/Overview
+replaces: [components-ajrakstepper--overview]
 ---
 
-import * as StepperStories from "../../../../../packages/components/src/FabricStepper/FabricStepper.stories";
+import * as StepperStories from "../../../../../packages/components/src/AjrakStepper/AjrakStepper.stories";
 
-`FabricStepper` shows where someone is in a process of several steps: a setup wizard, an import, an approval chain. It's MUI's `Stepper` with a `steps` list, so you don't put `Step`, `StepLabel` and `StepContent` together yourself. For a whole form split into steps, use [FabricWizard](?path=/docs/forms-wizard--overview). To switch between views, use [FabricTabs](?path=/docs/components-fabrictabs--overview).
+`AjrakStepper` shows where someone is in a process of several steps: a setup wizard, an import, an approval chain. It's MUI's `Stepper` with a `steps` list, so you don't put `Step`, `StepLabel` and `StepContent` together yourself. For a whole form split into steps, use [AjrakWizard](?path=/docs/forms-wizard--overview). To switch between views, use [AjrakTabs](?path=/docs/components-ajraktabs--overview).
 
 ```tsx snippet
-<FabricStepper
+<AjrakStepper
   activeStep={1}
   steps={[{ label: "Select source" }, { label: "Configure schema" }, { label: "Review" }]}
 />
@@ -54,4 +54,4 @@ With `onStepClick(index)`, each step is a button. Add `nonLinear` to let people 
 
 Built on MUI [`Stepper`](https://mui.com/material-ui/api/stepper/); every MUI prop works, including `nonLinear` and `connector`.
 
-<PropsTable of="FabricStepper" />
+<PropsTable of="AjrakStepper" />

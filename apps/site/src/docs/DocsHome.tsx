@@ -8,9 +8,9 @@ export function DocsHome() {
     <>
       <h1>Documentation</h1>
       <p className="lead docs__lead">
-        Guides, components, patterns and kits for Fabric. New here? Start a new app with{" "}
+        Guides, components, patterns and kits for Ajrak. New here? Start a new app with{" "}
         <code>{CREATE_COMMAND}</code>, or follow the{" "}
-        <a href={docsUrl("foundations-installation--docs")}>installation guide</a> to add Fabric to
+        <a href={docsUrl("foundations-installation--docs")}>installation guide</a> to add Ajrak to
         an MUI app you already have.
       </p>
       <p className="docs__note">

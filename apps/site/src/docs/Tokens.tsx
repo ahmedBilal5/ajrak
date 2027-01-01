@@ -3,7 +3,7 @@
  * tokens when the page is prerendered, and every contrast ratio is computed here, so the
  * page can't drift from the code.
  */
-import { fontSize, radii, shadows, spacing, textVariant } from "@fabric-kit/design-tokens";
+import { fontSize, radii, shadows, spacing, textVariant } from "@ajrak/design-tokens";
 import { getContrastRatio, type Palette } from "@mui/material/styles";
 import type { CSSProperties, ReactNode } from "react";
 import { BRAND_PALETTES, type BrandName } from "../../../../.storybook/brand-palettes";

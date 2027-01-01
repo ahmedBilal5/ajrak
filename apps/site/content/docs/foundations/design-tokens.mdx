@@ -6,7 +6,7 @@ nav: Foundations/Design Tokens/Overview
 
 import { BrandPalettes, RadiusScale, ShadowScale, SpacingScale, TypeScale } from "../../../src/docs/Tokens";
 
-Design tokens are the named values behind Fabric's look: `spacing.lg` is 16px, `radii.lg` is 8px, `text.primary` is the main text color. `@fabric-kit/design-tokens` holds them as plain TypeScript values, `@fabric-kit/theme` turns them into an MUI theme, and components read them through the theme. This page shows every value. It's built from the themes and tokens themselves, so it always matches the code.
+Design tokens are the named values behind Ajrak's look: `spacing.lg` is 16px, `radii.lg` is 8px, `text.primary` is the main text color. `@ajrak/design-tokens` holds them as plain TypeScript values, `@ajrak/theme` turns them into an MUI theme, and components read them through the theme. This page shows every value. It's built from the themes and tokens themselves, so it always matches the code.
 
 ## Colors
 
@@ -26,7 +26,7 @@ To use colors in `sx` or styled components, read the theme's CSS variables, such
 
 ## Spacing
 
-Spacing is a scale of multiples of 4px. Use the named steps instead of one-off values, so layouts keep the same rhythm. [Primitives](?path=/docs/primitives--index) take the step names directly, as in `<FabricStack gap="md">`.
+Spacing is a scale of multiples of 4px. Use the named steps instead of one-off values, so layouts keep the same rhythm. [Primitives](?path=/docs/primitives--index) take the step names directly, as in `<AjrakStack gap="md">`.
 
 <SpacingScale />
 
@@ -34,7 +34,7 @@ Spacing is a scale of multiples of 4px. Use the named steps instead of one-off v
 
 <RadiusScale />
 
-These are the values at Fabric's default base radius of 4px. Components use `radius` from `@fabric-kit/theme`, the same steps as multiples of the theme's `shape.borderRadius`, so an app that changes the base changes them all. See [Theming](?path=/docs/foundations-theming--docs).
+These are the values at Ajrak's default base radius of 4px. Components use `radius` from `@ajrak/theme`, the same steps as multiples of the theme's `shape.borderRadius`, so an app that changes the base changes them all. See [Theming](?path=/docs/foundations-theming--docs).
 
 ## Shadows
 
@@ -44,7 +44,7 @@ Shadows give elevation: `xs` to `xl` for surfaces, and `dropdown`, `panel` and `
 
 ## Type
 
-`textVariant` holds complete text styles (size, weight, line height and letter spacing) for headings, body text and labels. Use them through [FabricText](?path=/docs/primitives-fabrictext--docs) (`<FabricText textVariant="headingSm">`). `fontSize` is the size scale they're built from.
+`textVariant` holds complete text styles (size, weight, line height and letter spacing) for headings, body text and labels. Use them through [AjrakText](?path=/docs/primitives-ajraktext--docs) (`<AjrakText textVariant="headingSm">`). `fontSize` is the size scale they're built from.
 
 <TypeScale />
 
@@ -66,8 +66,8 @@ Shadows give elevation: `xs` to `xl` for surfaces, and `dropdown`, `panel` and `
 Inside a component, use the theme: `sx` and the palette keys follow the brand and the mode. Import a token directly for values the theme doesn't cover, such as a spacing step in a custom layout. For corners, use `radius` from the theme, so they follow its base radius:
 
 ```tsx
-import { spacing } from "@fabric-kit/design-tokens";
-import { radius } from "@fabric-kit/theme";
+import { spacing } from "@ajrak/design-tokens";
+import { radius } from "@ajrak/theme";
 import Box from "@mui/material/Box";
 
 export function Note() {
@@ -83,4 +83,4 @@ Each group is exported `as const` with a matching type (`Spacing`, `Radii` and s
 
 ## Adding a token
 
-Add a token when a value is used for the same reason in several places, and name it for that reason. Edit the group's file in `packages/design-tokens/src/`, export new groups from `index.ts`, and, if the theme uses it, map it in `@fabric-kit/theme`. This page picks it up on the next build.
+Add a token when a value is used for the same reason in several places, and name it for that reason. Edit the group's file in `packages/design-tokens/src/`, export new groups from `index.ts`, and, if the theme uses it, map it in `@ajrak/theme`. This page picks it up on the next build.

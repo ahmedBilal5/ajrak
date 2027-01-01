@@ -1,20 +1,20 @@
-export { FabricGlobalSearch } from "./FabricGlobalSearch";
-export { FabricViewAllSearchResults } from "./FabricViewAllSearchResults";
+export { AjrakGlobalSearch } from "./AjrakGlobalSearch";
+export { AjrakViewAllSearchResults } from "./AjrakViewAllSearchResults";
 export type {
-  FabricGlobalSearchConfig,
-  FabricGlobalSearchConfigEntry,
-  FabricGlobalSearchContext,
-  FabricGlobalSearchProps,
-  FabricSearchPage,
-  FabricSearchPageParams,
-  FabricSearchRequestOptions,
-  FabricSearchResponse,
-  FabricSearchResultGroup,
-  FabricSearchResultRow,
-  FabricSearchTabModel,
-  FabricViewAllSearchResultsConfig,
-  FabricViewAllSearchResultsConfigEntry,
-  FabricViewAllSearchResultsProps,
+  AjrakGlobalSearchConfig,
+  AjrakGlobalSearchConfigEntry,
+  AjrakGlobalSearchContext,
+  AjrakGlobalSearchProps,
+  AjrakSearchPage,
+  AjrakSearchPageParams,
+  AjrakSearchRequestOptions,
+  AjrakSearchResponse,
+  AjrakSearchResultGroup,
+  AjrakSearchResultRow,
+  AjrakSearchTabModel,
+  AjrakViewAllSearchResultsConfig,
+  AjrakViewAllSearchResultsConfigEntry,
+  AjrakViewAllSearchResultsProps,
 } from "./types";
 export {
   createInitialTabModels,

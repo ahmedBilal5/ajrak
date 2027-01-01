@@ -1,16 +1,16 @@
-import { FabricSwitch, FabricToggleButtonGroup, useToast } from "@fabric-kit/components";
+import { AjrakSwitch, AjrakToggleButtonGroup, useToast } from "@ajrak/components";
 import {
-  FabricForm,
-  FabricFormActions,
-  FabricFormRow,
-  FabricFormTextField,
+  AjrakForm,
+  AjrakFormActions,
+  AjrakFormRow,
+  AjrakFormTextField,
   zodResolver,
-} from "@fabric-kit/forms";
-import NotificationsOutlined from "@fabric-kit/icons/NotificationsOutlined";
-import PaletteOutlined from "@fabric-kit/icons/PaletteOutlined";
-import PersonOutlined from "@fabric-kit/icons/PersonOutlined";
-import { FabricSettingsGroup, FabricSettingsPage, FabricSettingsRow } from "@fabric-kit/patterns";
-import { useSafeThemeMode } from "@fabric-kit/theme";
+} from "@ajrak/forms";
+import NotificationsOutlined from "@ajrak/icons/NotificationsOutlined";
+import PaletteOutlined from "@ajrak/icons/PaletteOutlined";
+import PersonOutlined from "@ajrak/icons/PersonOutlined";
+import { AjrakSettingsGroup, AjrakSettingsPage, AjrakSettingsRow } from "@ajrak/patterns";
+import { useSafeThemeMode } from "@ajrak/theme";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -31,8 +31,8 @@ function Profile() {
     mode: "onTouched",
   });
   return (
-    <FabricSettingsGroup title="Personal details">
-      <FabricForm
+    <AjrakSettingsGroup title="Personal details">
+      <AjrakForm
         form={form}
         aria-label="Personal details"
         errorSummary={false}
@@ -43,27 +43,27 @@ function Profile() {
         }}
         sx={{ py: 2.5 }}
       >
-        <FabricFormRow>
-          <FabricFormTextField<Profile> name="name" label="Name" autoComplete="name" />
-          <FabricFormTextField<Profile>
+        <AjrakFormRow>
+          <AjrakFormTextField<Profile> name="name" label="Name" autoComplete="name" />
+          <AjrakFormTextField<Profile>
             name="email"
             label="Email"
             type="email"
             autoComplete="email"
           />
-        </FabricFormRow>
-        <FabricFormActions disableUntilDirty onCancel={() => form.reset()} />
-      </FabricForm>
-    </FabricSettingsGroup>
+        </AjrakFormRow>
+        <AjrakFormActions disableUntilDirty onCancel={() => form.reset()} />
+      </AjrakForm>
+    </AjrakSettingsGroup>
   );
 }
 
 function Appearance() {
   const mode = useSafeThemeMode();
   return (
-    <FabricSettingsGroup title="Theme">
-      <FabricSettingsRow label="Mode" description="System follows your device's setting.">
-        <FabricToggleButtonGroup
+    <AjrakSettingsGroup title="Theme">
+      <AjrakSettingsRow label="Mode" description="System follows your device's setting.">
+        <AjrakToggleButtonGroup
           aria-label="Mode"
           size="small"
           value={mode?.mode ?? "system"}
@@ -75,23 +75,23 @@ function Appearance() {
             { value: "system", label: "System" },
           ]}
         />
-      </FabricSettingsRow>
-    </FabricSettingsGroup>
+      </AjrakSettingsRow>
+    </AjrakSettingsGroup>
   );
 }
 
 function Notifications() {
   const [digest, setDigest] = useState(true);
   return (
-    <FabricSettingsGroup title="Email">
-      <FabricSettingsRow
+    <AjrakSettingsGroup title="Email">
+      <AjrakSettingsRow
         label="Weekly digest"
         description="A summary of your projects every Monday."
         htmlFor="digest"
       >
-        <FabricSwitch id="digest" checked={digest} onChange={() => setDigest((v) => !v)} />
-      </FabricSettingsRow>
-    </FabricSettingsGroup>
+        <AjrakSwitch id="digest" checked={digest} onChange={() => setDigest((v) => !v)} />
+      </AjrakSettingsRow>
+    </AjrakSettingsGroup>
   );
 }
 
@@ -110,7 +110,7 @@ const SECTIONS = [
 export function SettingsPage({ section }: { section?: string }) {
   const { navigate } = useRouter();
   return (
-    <FabricSettingsPage
+    <AjrakSettingsPage
       title="Settings"
       sections={SECTIONS}
       section={SECTIONS.find((s) => s.id === section)?.id ?? "profile"}

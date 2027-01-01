@@ -49,7 +49,7 @@ function SystemModeIcon() {
   );
 }
 
-export function FabricThemeModeSwitcher() {
+export function AjrakThemeModeSwitcher() {
   const { mode, setMode } = useThemeMode();
 
   const nextMode = mode === "light" ? "dark" : mode === "dark" ? "system" : "light";
