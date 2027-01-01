@@ -34,10 +34,10 @@ function vendorChunk(id: string) {
   return CHUNKS.find(([, test]) => test.test(id))?.[0];
 }
 
-// Served from GitHub Pages at https://ahmedbilal5.github.io/ajrak/: the landing page at
+// Served from GitHub Pages at https://ajrak.js.org/: the landing page at
 // the root, the docs under docs/, and Storybook under storybook/ (added by the Pages build).
 export default defineConfig({
-  base: process.env.SITE_BASE ?? "/ajrak/",
+  base: process.env.SITE_BASE ?? "/",
   plugins: [
     {
       enforce: "pre",

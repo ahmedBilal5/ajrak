@@ -15,7 +15,7 @@ export function slugOf(path: string): string {
     .replace(/\.mdx$/, "");
 }
 
-/** The page slug for a URL path: `/ajrak/docs/foundations/installation/` → `foundations/installation`. */
+/** The page slug for a URL path: `/docs/foundations/installation/` → `foundations/installation`. */
 export function slugFromPath(pathname: string, base: string): string {
   return pathname
     .slice(`${base}docs`.length)

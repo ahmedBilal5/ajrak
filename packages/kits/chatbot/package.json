@@ -4,7 +4,7 @@
   "description": "Floating AI assistant launcher and chat panel for Ajrak apps. Backend-agnostic.",
   "license": "MIT",
   "author": "Ahmed Bilal",
-  "homepage": "https://ahmedbilal5.github.io/ajrak/",
+  "homepage": "https://ajrak.js.org/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ahmedBilal5/ajrak.git",

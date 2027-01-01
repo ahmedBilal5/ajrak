@@ -1,6 +1,6 @@
 # @ajrak/create-app
 
-Start a React app with [Ajrak](https://ahmedbilal5.github.io/ajrak/), a free design system on MUI.
+Start a React app with [Ajrak](https://ajrak.js.org/), a free design system on MUI.
 
 ```bash
 npm create @ajrak/app@latest my-app
@@ -24,7 +24,7 @@ A Vite and TypeScript app with Ajrak's theme, the app shell (sidebar and top bar
 
 Sample data lives in memory behind one hook, ready to swap for your API. A small hash router keeps it free of extra dependencies. Every package it installs is free and MIT licensed.
 
-See the [docs](https://ahmedbilal5.github.io/ajrak/docs/examples/starter-app/) for a tour.
+See the [docs](https://ajrak.js.org/docs/examples/starter-app/) for a tour.
 
 ## License
 

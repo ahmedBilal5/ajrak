@@ -2,7 +2,7 @@
 
 Ajrak's MUI theme with light and dark color schemes, `AjrakDesignSystemProvider`, `createAjrakTheme` for your own brand, and color-mode hooks.
 
-Part of [Ajrak](https://ahmedbilal5.github.io/ajrak/), a free, open-source design system on top of MUI.
+Part of [Ajrak](https://ajrak.js.org/), a free, open-source design system on top of MUI.
 
 ```bash
 pnpm add @ajrak/theme @mui/material @emotion/react @emotion/styled
@@ -16,7 +16,7 @@ import { AjrakDesignSystemProvider } from "@ajrak/theme";
 </AjrakDesignSystemProvider>;
 ```
 
-Documentation: [https://ahmedbilal5.github.io/ajrak/docs/foundations/theming/](https://ahmedbilal5.github.io/ajrak/docs/foundations/theming/)
+Documentation: [https://ajrak.js.org/docs/foundations/theming/](https://ajrak.js.org/docs/foundations/theming/)
 
 ## License
 

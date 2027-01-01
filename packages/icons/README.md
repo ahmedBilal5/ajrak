@@ -24,7 +24,7 @@ import Description from "@ajrak/icons/Description";
 - Only the icons you import are bundled (about 0.4 KB gzipped each).
 - Every `@mui/icons-material/<Name>` path also exists as `@ajrak/icons/<Name>`. When a Ajrak icon has the same name, the Ajrak (weight 300) version wins.
 
-Browse and search every icon: [Icons](https://ahmedbilal5.github.io/ajrak/docs/foundations/icons/).
+Browse and search every icon: [Icons](https://ajrak.js.org/docs/foundations/icons/).
 
 ## Adding an icon (in this repository)
 

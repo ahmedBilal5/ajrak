@@ -4,7 +4,7 @@
   "description": "Layout and text primitives for Ajrak: Flex, Stack, Inline, Grid, Text, Surface.",
   "license": "MIT",
   "author": "Ahmed Bilal",
-  "homepage": "https://ahmedbilal5.github.io/ajrak/",
+  "homepage": "https://ajrak.js.org/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ahmedBilal5/ajrak.git",

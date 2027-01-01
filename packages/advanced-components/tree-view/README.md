@@ -2,13 +2,13 @@
 
 The free MUI X Tree View with Ajrak styling.
 
-Part of [Ajrak](https://ahmedbilal5.github.io/ajrak/), a free, open-source design system on top of MUI.
+Part of [Ajrak](https://ajrak.js.org/), a free, open-source design system on top of MUI.
 
 ```bash
 pnpm add @ajrak/tree-view @mui/x-tree-view @mui/material @emotion/react @emotion/styled
 ```
 
-Set up the theme first: see [Installation](https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/).
+Set up the theme first: see [Installation](https://ajrak.js.org/docs/foundations/installation/).
 
 ```tsx
 import { AjrakTreeView } from "@ajrak/tree-view";
@@ -20,7 +20,7 @@ import { AjrakTreeView } from "@ajrak/tree-view";
 />;
 ```
 
-Documentation: [https://ahmedbilal5.github.io/ajrak/docs/advanced-components/tree-view/](https://ahmedbilal5.github.io/ajrak/docs/advanced-components/tree-view/)
+Documentation: [https://ajrak.js.org/docs/advanced-components/tree-view/](https://ajrak.js.org/docs/advanced-components/tree-view/)
 
 ## License
 

@@ -8,10 +8,10 @@
 </p>
 
 <p align="center">
-  <a href="https://ahmedbilal5.github.io/ajrak/">Website</a> ·
-  <a href="https://ahmedbilal5.github.io/ajrak/docs/">Documentation</a> ·
-  <a href="https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/">Installation</a> ·
-  <a href="https://ahmedbilal5.github.io/ajrak/storybook/">Storybook</a> ·
+  <a href="https://ajrak.js.org/">Website</a> ·
+  <a href="https://ajrak.js.org/docs/">Documentation</a> ·
+  <a href="https://ajrak.js.org/docs/foundations/installation/">Installation</a> ·
+  <a href="https://ajrak.js.org/storybook/">Storybook</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
@@ -31,7 +31,7 @@ Ajrak gives your React app a consistent look and the screens most products need,
 
 Everything is MIT licensed. Ajrak uses only free MUI packages, so you never need an MUI X license key.
 
-The name comes from ajrak, the block-printed cloth of Sindh, and the logo is the eight-pointed star printed on it. Ajrak was called Fabric until 0.10, with packages under `@fabric-kit`; [Moving from Fabric](https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/#moving-from-fabric) lists what to rename.
+The name comes from ajrak, the block-printed cloth of Sindh, and the logo is the eight-pointed star printed on it. Ajrak was called Fabric until 0.10, with packages under `@fabric-kit`; [Moving from Fabric](https://ajrak.js.org/docs/foundations/installation/#moving-from-fabric) lists what to rename.
 
 ## Quick start
 
@@ -64,7 +64,7 @@ export function App() {
 }
 ```
 
-The [installation guide](https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/) covers Next.js, dark mode, fonts and troubleshooting.
+The [installation guide](https://ajrak.js.org/docs/foundations/installation/) covers Next.js, dark mode, fonts and troubleshooting.
 
 ## Packages
 
@@ -91,7 +91,7 @@ The [installation guide](https://ahmedbilal5.github.io/ajrak/docs/foundations/in
 
 ## Example app
 
-[`apps/admin`](apps/admin) is a complete admin app built only from Ajrak: a dashboard, a customer list, detail and edit pages, and settings, over mock data. [Try it live](https://ahmedbilal5.github.io/ajrak/admin/).
+[`apps/admin`](apps/admin) is a complete admin app built only from Ajrak: a dashboard, a customer list, detail and edit pages, and settings, over mock data. [Try it live](https://ajrak.js.org/admin/).
 
 ## Development
 

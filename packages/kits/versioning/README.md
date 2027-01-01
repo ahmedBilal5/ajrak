@@ -2,13 +2,13 @@
 
 A version history drawer: published versions and autosaves on a timeline, with preview, rename, restore, duplicate and delete. Works with any backend.
 
-Part of [Ajrak](https://ahmedbilal5.github.io/ajrak/), a free, open-source design system on top of MUI.
+Part of [Ajrak](https://ajrak.js.org/), a free, open-source design system on top of MUI.
 
 ```bash
 pnpm add @ajrak/versioning @mui/material @mui/lab @emotion/react @emotion/styled
 ```
 
-Set up the theme first: see [Installation](https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/).
+Set up the theme first: see [Installation](https://ajrak.js.org/docs/foundations/installation/).
 
 ```tsx
 import { AjrakVersionHistoryDrawer } from "@ajrak/versioning";
@@ -21,7 +21,7 @@ import { AjrakVersionHistoryDrawer } from "@ajrak/versioning";
 />;
 ```
 
-Documentation: [https://ahmedbilal5.github.io/ajrak/docs/kits/version-history/](https://ahmedbilal5.github.io/ajrak/docs/kits/version-history/)
+Documentation: [https://ajrak.js.org/docs/kits/version-history/](https://ajrak.js.org/docs/kits/version-history/)
 
 ## License
 

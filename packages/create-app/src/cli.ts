@@ -67,7 +67,7 @@ async function main() {
       `  ${pm} install`,
       `  ${run} dev`,
       "",
-      "Docs: https://ahmedbilal5.github.io/ajrak/docs/",
+      "Docs: https://ajrak.js.org/docs/",
       "",
     ].join("\n"),
   );
