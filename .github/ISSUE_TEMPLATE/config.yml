@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Documentation
-    url: https://ahmedbilal5.github.io/ajrak/docs/
+    url: https://ajrak.js.org/docs/
     about: Guides, component docs and live examples.

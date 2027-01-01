@@ -2,13 +2,13 @@
 
 Bar, line, area, pie and sparkline charts, a chart card with a Chart/Table switch, and stat cards, built on the free MIT tier of MUI X Charts. Colors come from the theme, so brand themes and dark mode apply, and every chart has a table view for screen readers.
 
-Part of [Ajrak](https://ahmedbilal5.github.io/ajrak/), a free, open-source design system on top of MUI.
+Part of [Ajrak](https://ajrak.js.org/), a free, open-source design system on top of MUI.
 
 ```bash
 pnpm add @ajrak/charts @mui/x-charts @mui/material @emotion/react @emotion/styled
 ```
 
-Set up the theme first: see [Installation](https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/).
+Set up the theme first: see [Installation](https://ajrak.js.org/docs/foundations/installation/).
 
 ```tsx
 import { AjrakBarChart, AjrakChartCard, AjrakStatCard } from "@ajrak/charts";
@@ -30,7 +30,7 @@ import { AjrakBarChart, AjrakChartCard, AjrakStatCard } from "@ajrak/charts";
 
 Series colors come from `theme.palette.chart.categorical`. Change them with `createAjrakTheme` from `@ajrak/theme`.
 
-Documentation: [https://ahmedbilal5.github.io/ajrak/docs/charts/overview/](https://ahmedbilal5.github.io/ajrak/docs/charts/overview/)
+Documentation: [https://ajrak.js.org/docs/charts/overview/](https://ajrak.js.org/docs/charts/overview/)
 
 ## License
 

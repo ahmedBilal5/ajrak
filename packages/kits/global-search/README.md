@@ -6,7 +6,7 @@ A grouped, command-palette style search box and a matching "View all results" pa
 pnpm add @ajrak/global-search @ajrak/components @ajrak/datagrid @mui/material @mui/x-data-grid @emotion/react @emotion/styled
 ```
 
-Set up the theme first: see [Installation](https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/).
+Set up the theme first: see [Installation](https://ajrak.js.org/docs/foundations/installation/).
 
 ## Search box
 
@@ -47,4 +47,4 @@ import { AjrakViewAllSearchResults } from "@ajrak/global-search";
 />;
 ```
 
-Documentation: [https://ahmedbilal5.github.io/ajrak/docs/kits/global-search/](https://ahmedbilal5.github.io/ajrak/docs/kits/global-search/)
+Documentation: [https://ajrak.js.org/docs/kits/global-search/](https://ajrak.js.org/docs/kits/global-search/)

@@ -11,6 +11,6 @@ import { createAjrakTheme } from "@ajrak/theme";
  *     },
  *   })
  *
- * See https://ahmedbilal5.github.io/ajrak/docs/foundations/theming/
+ * See https://ajrak.js.org/docs/foundations/theming/
  */
 export const theme = createAjrakTheme();

@@ -4,7 +4,7 @@
   "description": "Start a React app with Ajrak: the app shell, a theme, and a dashboard, list, detail, form and settings page. Run `npm create @ajrak/app@latest`.",
   "license": "MIT",
   "author": "Ahmed Bilal",
-  "homepage": "https://ahmedbilal5.github.io/ajrak/",
+  "homepage": "https://ajrak.js.org/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ahmedBilal5/ajrak.git",

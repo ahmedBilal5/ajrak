@@ -2,13 +2,13 @@
 
 A node-based workflow canvas on React Flow: nodes, edges, handles, toolbars, a node palette and validation.
 
-Part of [Ajrak](https://ahmedbilal5.github.io/ajrak/), a free, open-source design system on top of MUI.
+Part of [Ajrak](https://ajrak.js.org/), a free, open-source design system on top of MUI.
 
 ```bash
 pnpm add @ajrak/canvas-builder @xyflow/react react-dnd react-dnd-html5-backend @mui/material @emotion/react @emotion/styled
 ```
 
-Set up the theme first: see [Installation](https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/).
+Set up the theme first: see [Installation](https://ajrak.js.org/docs/foundations/installation/).
 
 ```tsx
 import { AjrakCanvasBuilder } from "@ajrak/canvas-builder";
@@ -29,7 +29,7 @@ import { HTML5Backend } from "react-dnd-html5-backend";
 </DndProvider>;
 ```
 
-Documentation: [https://ahmedbilal5.github.io/ajrak/docs/kits/canvas-builder/](https://ahmedbilal5.github.io/ajrak/docs/kits/canvas-builder/)
+Documentation: [https://ajrak.js.org/docs/kits/canvas-builder/](https://ajrak.js.org/docs/kits/canvas-builder/)
 
 ## License
 

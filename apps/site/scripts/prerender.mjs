@@ -7,8 +7,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const server = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
-const SITE = "https://ahmedbilal5.github.io";
-const base = process.env.SITE_BASE ?? "/ajrak/";
+const SITE = "https://ajrak.js.org";
+const base = process.env.SITE_BASE ?? "/";
 
 const esc = (s) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

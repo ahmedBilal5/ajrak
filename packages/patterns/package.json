@@ -4,7 +4,7 @@
   "description": "Whole-page patterns for Ajrak apps: list, detail, form, settings, dashboard and system pages (404, 403, 500, maintenance), built from Ajrak components and kits.",
   "license": "MIT",
   "author": "Ahmed Bilal",
-  "homepage": "https://ahmedbilal5.github.io/ajrak/",
+  "homepage": "https://ajrak.js.org/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ahmedBilal5/ajrak.git",

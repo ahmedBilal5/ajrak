@@ -10,13 +10,13 @@ Whole pages for Ajrak apps, assembled from Ajrak components and kits:
 - `AjrakDashboardPage`, `AjrakDashboardGrid` and `AjrakDashboardItem`: a header, one date-range filter row and a responsive widget grid for stat cards and charts from `@ajrak/charts`.
 - `AjrakSystemPage`: 404, 403, no-access, server-error and maintenance pages.
 
-Part of [Ajrak](https://ahmedbilal5.github.io/ajrak/), a free, open-source design system on top of MUI.
+Part of [Ajrak](https://ajrak.js.org/), a free, open-source design system on top of MUI.
 
 ```bash
 pnpm add @ajrak/patterns @mui/material @mui/x-data-grid @mui/x-date-pickers react-hook-form @emotion/react @emotion/styled
 ```
 
-Set up the theme first: see [Installation](https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/).
+Set up the theme first: see [Installation](https://ajrak.js.org/docs/foundations/installation/).
 
 ```tsx
 import { AjrakSystemPage } from "@ajrak/patterns";
@@ -24,7 +24,7 @@ import { AjrakSystemPage } from "@ajrak/patterns";
 <AjrakSystemPage kind="not-found" homeHref="/" />;
 ```
 
-Documentation: [https://ahmedbilal5.github.io/ajrak/docs/patterns/list-page/](https://ahmedbilal5.github.io/ajrak/docs/patterns/list-page/)
+Documentation: [https://ajrak.js.org/docs/patterns/list-page/](https://ajrak.js.org/docs/patterns/list-page/)
 
 ## License
 

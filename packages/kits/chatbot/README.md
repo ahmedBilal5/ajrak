@@ -1,12 +1,12 @@
 # @ajrak/chatbot
 
-A floating assistant launcher and chat panel for React apps using [Ajrak](https://ahmedbilal5.github.io/ajrak/). Works with any backend: you provide one async function.
+A floating assistant launcher and chat panel for React apps using [Ajrak](https://ajrak.js.org/). Works with any backend: you provide one async function.
 
 ```bash
 pnpm add @ajrak/chatbot @ajrak/theme @mui/material @emotion/react @emotion/styled
 ```
 
-Set up the theme first: see [Installation](https://ahmedbilal5.github.io/ajrak/docs/foundations/installation/).
+Set up the theme first: see [Installation](https://ajrak.js.org/docs/foundations/installation/).
 
 ```tsx
 import { AjrakChatbot, readTextStream } from "@ajrak/chatbot";
@@ -32,7 +32,7 @@ Features: token streaming, a stop button, starter suggestions, source links, err
 | `isAbortError`         | helper    | True for the error thrown when a request is aborted.            |
 | `AjrakChatbot*` types  | types     | Props, messages, sources, labels and the `onSend` handler type. |
 
-Full docs: [Kits → Chatbot](https://ahmedbilal5.github.io/ajrak/docs/kits/chatbot/).
+Full docs: [Kits → Chatbot](https://ajrak.js.org/docs/kits/chatbot/).
 
 ## License
 

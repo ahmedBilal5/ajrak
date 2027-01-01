@@ -1,7 +1,7 @@
 // Combines the landing site, the example admin app and Storybook into one GitHub Pages artifact:
-//   _site/        <- apps/site/dist (served at /ajrak/; its docs pages at /ajrak/docs/)
-//   _site/admin/  <- apps/admin/dist (served at /ajrak/admin/)
-//   _site/storybook/ <- storybook-static (served at /ajrak/storybook/)
+//   _site/        <- apps/site/dist (served at /; its docs pages at /docs/)
+//   _site/admin/  <- apps/admin/dist (served at /admin/)
+//   _site/storybook/ <- storybook-static (served at /storybook/)
 import { cpSync, existsSync, rmSync, writeFileSync } from "node:fs";
 
 const out = "_site";

@@ -43,7 +43,7 @@ apps/admin                    the example admin app
 docs/                         the roadmap
 ```
 
-Each layer may use the layers above it in that list, never below; `icons` and `hooks` can be used by any layer from primitives up. Kits never depend on each other. [CLAUDE.md](CLAUDE.md) has the full rules and the quality bar for components, and the [contribution guidelines](https://ahmedbilal5.github.io/ajrak/docs/foundations/contributing/) cover API design, docs and the review checklist.
+Each layer may use the layers above it in that list, never below; `icons` and `hooks` can be used by any layer from primitives up. Kits never depend on each other. [CLAUDE.md](CLAUDE.md) has the full rules and the quality bar for components, and the [contribution guidelines](https://ajrak.js.org/docs/foundations/contributing/) cover API design, docs and the review checklist.
 
 ## Making a change
 
