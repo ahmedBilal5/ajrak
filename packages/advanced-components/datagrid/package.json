@@ -1,6 +1,6 @@
 {
   "name": "@ajrak/datagrid",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Ajrak data grid, a styled wrapper around the MIT-licensed MUI X Data Grid.",
   "license": "MIT",
   "author": "Ahmed Bilal",

@@ -1,5 +1,21 @@
 # @ajrak/components
 
+## 0.10.0
+
+### Minor Changes
+
+- 9da10ab: `AjrakMenu` looks like an ordinary menu by default: 36px rows, regular-weight labels, a 24px icon slot and a 180px minimum width. The previous look, with 40px rows, semi-bold labels and a 32px icon slot for app icons, is now the `appMenu` prop, which the top bar's app switcher uses. To keep the old look on another menu, pass `appMenu`.
+- d8bc5ab: Fabric is now Ajrak. The packages moved from `@fabric-kit/*` to `@ajrak/*`, and every `Fabric` name is now `Ajrak`: `FabricButton` is `AjrakButton`, `createFabricTheme` is `createAjrakTheme`, and CSS classes and variables that started with `Fabric` or `--fabric-` start with `Ajrak` and `--ajrak-`. The saved light/dark choice moved from `fabric-theme-mode` to `ajrak-theme-mode`. Nothing else changed. See "Moving from Fabric" on the installation page for the commands.
+
+### Patch Changes
+
+- Updated dependencies [d8bc5ab]
+  - @ajrak/design-tokens@0.10.0
+  - @ajrak/hooks@0.10.0
+  - @ajrak/icons@0.10.0
+  - @ajrak/primitives@0.10.0
+  - @ajrak/theme@0.10.0
+
 ## 0.9.0
 
 ### Patch Changes

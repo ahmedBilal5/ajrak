@@ -1,5 +1,17 @@
 # @ajrak/primitives
 
+## 0.10.0
+
+### Minor Changes
+
+- d8bc5ab: Fabric is now Ajrak. The packages moved from `@fabric-kit/*` to `@ajrak/*`, and every `Fabric` name is now `Ajrak`: `FabricButton` is `AjrakButton`, `createFabricTheme` is `createAjrakTheme`, and CSS classes and variables that started with `Fabric` or `--fabric-` start with `Ajrak` and `--ajrak-`. The saved light/dark choice moved from `fabric-theme-mode` to `ajrak-theme-mode`. Nothing else changed. See "Moving from Fabric" on the installation page for the commands.
+
+### Patch Changes
+
+- Updated dependencies [d8bc5ab]
+  - @ajrak/design-tokens@0.10.0
+  - @ajrak/theme@0.10.0
+
 ## 0.9.0
 
 ### Patch Changes

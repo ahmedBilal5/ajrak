@@ -1,6 +1,6 @@
 {
   "name": "@ajrak/icons",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Tree-shakeable icon set for Ajrak, based on Google Material Symbols.",
   "license": "MIT",
   "author": "Ahmed Bilal",

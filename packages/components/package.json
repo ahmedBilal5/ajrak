@@ -1,6 +1,6 @@
 {
   "name": "@ajrak/components",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Ajrak components: polished, accessible wrappers around MUI with consistent defaults.",
   "license": "MIT",
   "author": "Ahmed Bilal",

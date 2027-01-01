@@ -1,6 +1,6 @@
 {
   "name": "@ajrak/date-picker",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Ajrak date, time and date-range pickers built on the free MUI X Date Pickers.",
   "license": "MIT",
   "author": "Ahmed Bilal",

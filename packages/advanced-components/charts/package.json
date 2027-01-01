@@ -1,6 +1,6 @@
 {
   "name": "@ajrak/charts",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Ajrak charts, stat cards and sparklines built on the free MUI X Charts.",
   "license": "MIT",
   "author": "Ahmed Bilal",
